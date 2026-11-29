@@ -5,26 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#09090b" />
-    <title>AIR²Aim Admin</title>
+    <title>AIR²Aim Admin — Executive Console</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
       :root {
         color-scheme: dark;
-        font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+        font-family: "Inter", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
         color: #f4f4f5;
         background: #09090b;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
         --bg: #09090b;
-        --panel: #111115;
-        --panel-2: #18181d;
+        --panel: #111114;
+        --panel-2: #18181c;
+        --panel-3: #202026;
         --line: #27272a;
         --ink: #f4f4f5;
         --muted: #a1a1aa;
+        --dim: #71717a;
         --blue: #3b82f6;
         --blue-deep: #2563eb;
-        --blue-soft: rgba(59, 130, 246, 0.16);
+        --blue-soft: rgba(59, 130, 246, 0.14);
+        --emerald: #10b981;
+        --amber: #f59e0b;
+        --red: #ef4444;
       }
 
       * {
@@ -50,12 +55,13 @@
         font: inherit;
       }
 
-      /* 登录门禁层 */
+      /* =========================================================
+         登录页（方案 B：左侧精密表单 + 右侧克制呼吸感品牌视窗）
+         ========================================================= */
       .auth-gate {
         display: grid;
+        grid-template-columns: minmax(420px, 480px) minmax(0, 1fr);
         min-height: 100dvh;
-        place-items: center;
-        padding: 20px 16px;
         background: #09090b;
       }
 
@@ -63,100 +69,219 @@
         display: none;
       }
 
-      .auth-card {
-        width: 100%;
-        max-width: 400px;
-        padding: 24px 22px;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--panel);
-      }
-
-      .auth-top {
+      .auth-left {
+        position: relative;
         display: flex;
-        align-items: flex-start;
+        flex-direction: column;
         justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 18px;
+        padding: 28px 44px 32px;
+        border-right: 1px solid var(--line);
+        background:
+          radial-gradient(circle at 18% 0%, rgba(59, 130, 246, 0.08), transparent 46%),
+          #09090b;
       }
 
-      .auth-brand {
+      .auth-header-bar {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 12px;
-        min-width: 0;
+      }
+
+      .auth-brand-mini {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .auth-brand-mini img {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .auth-brand-mini-name {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .auth-brand-mini-tag {
+        padding: 2px 7px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
 
       .auth-lang-btn {
-        flex: 0 0 auto;
-        height: 28px;
-        padding: 0 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 30px;
+        padding: 0 11px;
         border: 1px solid var(--line);
         border-radius: 999px;
-        background: var(--panel-2);
+        background: var(--panel);
         color: var(--ink);
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 600;
         cursor: pointer;
         transition: border-color 0.15s ease, background-color 0.15s ease;
       }
 
       .auth-lang-btn:hover {
         border-color: #3f3f46;
-        background: #222228;
+        background: var(--panel-2);
+      }
+
+      .auth-form-wrap {
+        width: 100%;
+        max-width: 360px;
+        margin: auto 0;
+        padding: 24px 0;
+      }
+
+      .auth-status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 10px;
+        margin-bottom: 16px;
+        border: 1px solid rgba(59, 130, 246, 0.28);
+        border-radius: 999px;
+        background: rgba(59, 130, 246, 0.09);
+        color: #93c5fd;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+
+      .auth-status-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #3b82f6;
+        box-shadow: 0 0 8px #3b82f6;
       }
 
       .auth-title {
         margin: 0;
-        font-size: 20px;
+        font-size: 26px;
         font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
         color: var(--ink);
       }
 
       .auth-sub {
-        margin: 4px 0 0;
-        font-size: 12px;
+        margin: 8px 0 0;
+        font-size: 13px;
+        line-height: 1.55;
         color: var(--muted);
       }
 
       .auth-field {
         display: flex;
         flex-direction: column;
-        gap: 6px;
-        margin-top: 14px;
+        gap: 7px;
+        margin-top: 18px;
+      }
+
+      .auth-input-shell {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .auth-input-icon {
+        position: absolute;
+        left: 12px;
+        width: 16px;
+        height: 16px;
+        color: var(--dim);
+        pointer-events: none;
+        transition: color 0.15s ease;
       }
 
       .auth-input {
-        height: 42px;
-        padding: 0 12px;
+        width: 100%;
+        height: 44px;
+        padding: 0 38px 0 38px;
         border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--panel-2);
+        border-radius: 10px;
+        background: var(--panel);
         color: var(--ink);
-        font-size: 14px;
+        font-size: 13.5px;
         outline: none;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+      }
+
+      .auth-input::placeholder {
+        color: #52525b;
       }
 
       .auth-input:focus {
         border-color: var(--blue);
+        background: var(--panel-2);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+      }
+
+      .auth-input-shell:focus-within .auth-input-icon {
+        color: #93c5fd;
+      }
+
+      .pwd-toggle {
+        position: absolute;
+        right: 8px;
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--dim);
+        cursor: pointer;
+      }
+
+      .pwd-toggle:hover {
+        background: var(--panel-2);
+        color: var(--ink);
       }
 
       .auth-submit {
+        position: relative;
         width: 100%;
-        height: 42px;
-        margin-top: 18px;
-        border: 0;
-        border-radius: 8px;
-        background: var(--blue);
+        height: 44px;
+        margin-top: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+        background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.22) inset,
+          0 10px 24px -8px rgba(37, 99, 235, 0.65);
         color: #ffffff;
         font-size: 14px;
-        font-weight: 700;
+        font-weight: 600;
+        letter-spacing: -0.01em;
         cursor: pointer;
-        transition: background-color 0.15s ease;
+        transition: transform 0.12s ease, filter 0.15s ease;
       }
 
       .auth-submit:hover:not(:disabled) {
-        background: var(--blue-deep);
+        filter: brightness(1.07);
+        transform: translateY(-1px);
+      }
+
+      .auth-submit:active:not(:disabled) {
+        transform: translateY(0);
       }
 
       .auth-submit:disabled {
@@ -165,14 +290,15 @@
       }
 
       .auth-error {
-        margin-top: 12px;
+        margin-top: 14px;
         padding: 10px 12px;
-        border-radius: 8px;
-        background: rgba(239, 68, 68, 0.12);
-        border: 1px solid rgba(239, 68, 68, 0.35);
+        border-radius: 10px;
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.32);
         color: #fca5a5;
         font-size: 12px;
-        font-weight: 600;
+        line-height: 1.45;
+        font-weight: 500;
         word-break: break-word;
       }
 
@@ -180,9 +306,183 @@
         display: none;
       }
 
+      .auth-foot-note {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        color: var(--dim);
+      }
+
+      .auth-foot-note svg {
+        width: 14px;
+        height: 14px;
+        flex: 0 0 auto;
+        color: #52525b;
+      }
+
+      /* 右侧精简版品牌与核心指标展示视窗（去除了杂乱标签与多余装饰） */
+      .auth-right {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 48px 56px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 72% 24%, rgba(59, 130, 246, 0.14), transparent 46%),
+          #0b0b0e;
+      }
+
+      .auth-right::before {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 26px 26px;
+        mask-image: radial-gradient(circle at 55% 50%, #000 22%, transparent 74%);
+        -webkit-mask-image: radial-gradient(circle at 55% 50%, #000 22%, transparent 74%);
+        pointer-events: none;
+        content: "";
+      }
+
+      .showcase-center {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      .showcase-kicker {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #60a5fa;
+        margin-bottom: 14px;
+      }
+
+      .showcase-headline {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.24;
+        color: #fafafa;
+      }
+
+      .showcase-desc {
+        margin: 14px 0 32px;
+        font-size: 14px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .preview-window {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(24, 24, 29, 0.9) 0%, rgba(15, 15, 19, 0.95) 100%);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.1) inset,
+          0 28px 64px -16px rgba(0, 0, 0, 0.85);
+        overflow: hidden;
+      }
+
+      .preview-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .preview-dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .preview-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #27272a;
+      }
+
+      .preview-url {
+        font-size: 11px;
+        color: var(--dim);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .preview-body {
+        padding: 18px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .preview-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .preview-metric-card {
+        padding: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 10px;
+        background: rgba(9, 9, 11, 0.65);
+      }
+
+      .preview-metric-label {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .preview-metric-val {
+        margin-top: 6px;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #f4f4f5;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .preview-metric-sub {
+        margin-top: 4px;
+        font-size: 11px;
+        color: #34d399;
+      }
+
+      .preview-visual-box {
+        padding: 14px 16px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 10px;
+        background: rgba(9, 9, 11, 0.72);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .preview-visual-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #e4e4e7;
+      }
+
+      .preview-visual-sub {
+        margin-top: 4px;
+        font-size: 11.5px;
+        color: var(--dim);
+      }
+
+      /* =========================================================
+         主后台全局高定深色布局（全语言严格跟随当前切换语言）
+         ========================================================= */
       .app {
         display: grid;
-        grid-template-columns: 260px minmax(0, 1fr);
+        grid-template-columns: 256px minmax(0, 1fr);
         min-height: 100dvh;
         transition: grid-template-columns 0.2s ease;
       }
@@ -192,12 +492,12 @@
       }
 
       .app.sidebar-collapsed {
-        grid-template-columns: 80px minmax(0, 1fr);
+        grid-template-columns: 78px minmax(0, 1fr);
       }
 
       .app.sidebar-collapsed .sidebar {
-        padding-right: 14px;
-        padding-left: 14px;
+        padding-right: 12px;
+        padding-left: 12px;
       }
 
       .app.sidebar-collapsed .brand {
@@ -221,7 +521,7 @@
         padding: 20px 16px;
         overflow: hidden;
         border-right: 1px solid var(--line);
-        background: var(--panel);
+        background: #0c0c0f;
       }
 
       .brand {
@@ -233,9 +533,10 @@
       }
 
       .brand-mark {
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
         border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
         flex: 0 0 auto;
       }
 
@@ -249,31 +550,41 @@
       .brand-name {
         margin: 0;
         color: var(--ink);
-        font-size: 18px;
+        font-size: 17px;
         font-weight: 700;
         line-height: 1;
         letter-spacing: -0.03em;
         white-space: nowrap;
       }
 
+      .brand-ver {
+        padding: 2px 6px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--panel);
+        color: var(--dim);
+        font-size: 10px;
+        font-weight: 600;
+      }
+
       .nav {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 5px;
         margin-top: 18px;
       }
 
       .nav-item {
         display: flex;
         width: 100%;
-        min-height: 42px;
+        min-height: 40px;
         align-items: center;
-        padding: 0 14px;
+        padding: 0 13px;
         border: 1px solid transparent;
-        border-radius: 10px;
+        border-radius: 9px;
         background: transparent;
-        color: #71717a;
-        font-size: 14px;
+        color: #52525b;
+        font-size: 13.5px;
         font-weight: 500;
         line-height: 1.2;
         text-align: left;
@@ -282,7 +593,7 @@
       }
 
       .nav-item:disabled {
-        opacity: 0.55;
+        opacity: 0.6;
       }
 
       .nav-icon {
@@ -290,35 +601,23 @@
         width: 18px;
         height: 18px;
         flex: 0 0 18px;
-        margin-right: 12px;
+        margin-right: 11px;
         place-items: center;
       }
 
       .nav-icon svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      .app.sidebar-collapsed .nav {
-        gap: 8px;
+        width: 17px;
+        height: 17px;
       }
 
       .app.sidebar-collapsed .nav-item {
-        min-height: 46px;
+        min-height: 44px;
         justify-content: center;
         padding: 0;
       }
 
       .app.sidebar-collapsed .nav-icon {
-        width: 20px;
-        height: 20px;
-        flex-basis: 20px;
         margin-right: 0;
-      }
-
-      .app.sidebar-collapsed .nav-icon svg {
-        width: 20px;
-        height: 20px;
       }
 
       .app.sidebar-collapsed .nav-label {
@@ -336,16 +635,11 @@
         color: #ffffff;
       }
 
-      .nav-item--enabled:focus-visible {
-        outline: 2px solid var(--blue);
-        outline-offset: 2px;
-      }
-
       .nav-item--active {
         border-color: rgba(59, 130, 246, 0.35);
-        background: var(--blue-soft);
+        background: linear-gradient(90deg, rgba(59, 130, 246, 0.18) 0%, rgba(59, 130, 246, 0.06) 100%);
         color: #93c5fd;
-        font-weight: 700;
+        font-weight: 600;
       }
 
       .sidebar-footer {
@@ -356,10 +650,10 @@
       }
 
       .session-box {
-        padding: 10px 12px;
+        padding: 11px 12px;
         border: 1px solid var(--line);
         border-radius: 10px;
-        background: var(--panel-2);
+        background: var(--panel);
         font-size: 11px;
         color: var(--muted);
       }
@@ -367,7 +661,7 @@
       .session-email {
         display: block;
         color: var(--ink);
-        font-weight: 700;
+        font-weight: 600;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -378,7 +672,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        margin-top: 6px;
+        margin-top: 7px;
       }
 
       .signout-btn {
@@ -388,7 +682,7 @@
         background: rgba(239, 68, 68, 0.12);
         color: #fca5a5;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 600;
         cursor: pointer;
       }
 
@@ -399,16 +693,16 @@
       .sidebar-toggle {
         display: flex;
         width: 100%;
-        min-height: 38px;
+        min-height: 36px;
         align-items: center;
         gap: 8px;
         padding: 0 12px;
         border: 1px solid var(--line);
-        border-radius: 10px;
-        background: var(--panel-2);
+        border-radius: 9px;
+        background: var(--panel);
         color: var(--muted);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
         text-align: left;
         white-space: nowrap;
         cursor: pointer;
@@ -417,21 +711,21 @@
 
       .sidebar-toggle:hover {
         border-color: #3f3f46;
-        background: #222228;
+        background: var(--panel-2);
         color: var(--ink);
       }
 
       .sidebar-toggle-icon {
         display: grid;
-        width: 18px;
-        height: 18px;
-        flex: 0 0 18px;
+        width: 16px;
+        height: 16px;
+        flex: 0 0 16px;
         place-items: center;
       }
 
       .sidebar-toggle-icon svg {
-        width: 16px;
-        height: 16px;
+        width: 15px;
+        height: 15px;
         transition: transform 0.2s ease;
       }
 
@@ -452,13 +746,15 @@
         position: relative;
         min-width: 0;
         overflow: hidden;
-        background: var(--bg);
+        background:
+          radial-gradient(circle at 85% 0%, rgba(59, 130, 246, 0.06), transparent 36%),
+          var(--bg);
       }
 
       .workspace {
         position: relative;
         z-index: 1;
-        padding: 28px 28px 36px;
+        padding: 26px 28px 38px;
       }
 
       .workspace[hidden] {
@@ -470,16 +766,22 @@
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        margin-bottom: 20px;
+        margin-bottom: 18px;
+      }
+
+      .workspace-head-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
       }
 
       .workspace-title {
         margin: 0;
         color: var(--ink);
-        font-size: 24px;
+        font-size: 22px;
         font-weight: 700;
         line-height: 1.2;
-        letter-spacing: -0.02em;
+        letter-spacing: -0.025em;
       }
 
       .snapshot-badge {
@@ -491,8 +793,8 @@
         border-radius: 999px;
         background: var(--panel);
         color: var(--muted);
-        font-size: 12px;
-        font-weight: 700;
+        font-size: 11.5px;
+        font-weight: 600;
         white-space: nowrap;
       }
 
@@ -515,13 +817,52 @@
       }
 
       .snapshot-badge--live {
-        border-color: rgba(34, 197, 94, 0.35);
-        background: rgba(34, 197, 94, 0.12);
-        color: #86efac;
+        border-color: rgba(16, 185, 129, 0.35);
+        background: rgba(16, 185, 129, 0.12);
+        color: #6ee7b7;
       }
 
       .snapshot-badge--live::before {
-        background: #22c55e;
+        background: #10b981;
+        box-shadow: 0 0 8px #10b981;
+      }
+
+      /* 顶部 4 张路演级 KPI 概览卡 */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .kpi-card {
+        position: relative;
+        padding: 15px 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(24, 24, 28, 0.85) 0%, rgba(17, 17, 20, 0.95) 100%);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+      }
+
+      .kpi-label {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .kpi-value {
+        margin-top: 7px;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .kpi-sub {
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--dim);
       }
 
       .table-panel {
@@ -529,6 +870,7 @@
         border: 1px solid var(--line);
         border-radius: 14px;
         background: var(--panel);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
       }
 
       .snapshot-bar {
@@ -536,17 +878,17 @@
         align-items: center;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 14px;
-        padding: 14px 18px;
+        gap: 12px;
+        padding: 12px 16px;
         border-bottom: 1px solid var(--line);
-        background: var(--panel);
+        background: rgba(24, 24, 28, 0.55);
       }
 
       .snapshot-actions {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 8px;
       }
 
       .file-input {
@@ -564,16 +906,16 @@
       .snapshot-button,
       .mode-toggle {
         display: inline-flex;
-        height: 36px;
+        height: 34px;
         align-items: center;
         justify-content: center;
-        padding: 0 13px;
+        padding: 0 12px;
         border: 1px solid var(--line);
         border-radius: 8px;
         background: var(--panel-2);
         color: var(--ink);
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 600;
         white-space: nowrap;
         cursor: pointer;
         transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
@@ -582,7 +924,7 @@
       .snapshot-button:hover:not(:disabled),
       .mode-toggle:hover:not(:disabled) {
         border-color: #3f3f46;
-        background: #23232a;
+        background: var(--panel-3);
       }
 
       .snapshot-button:disabled {
@@ -602,8 +944,8 @@
         flex-wrap: wrap;
         align-items: center;
         justify-content: flex-end;
-        gap: 6px 16px;
-        color: var(--muted);
+        gap: 6px 14px;
+        color: var(--dim);
         font-size: 11px;
         text-align: right;
       }
@@ -615,10 +957,10 @@
       }
 
       .snapshot-message {
-        padding: 10px 18px;
+        padding: 9px 16px;
         border-bottom: 1px solid var(--line);
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 500;
       }
 
       .snapshot-message[hidden] {
@@ -626,8 +968,8 @@
       }
 
       .snapshot-message--success {
-        background: rgba(34, 197, 94, 0.12);
-        color: #86efac;
+        background: rgba(16, 185, 129, 0.12);
+        color: #6ee7b7;
       }
 
       .snapshot-message--error {
@@ -640,8 +982,8 @@
         align-items: flex-end;
         justify-content: space-between;
         flex-wrap: wrap;
-        gap: 14px;
-        padding: 16px 18px;
+        gap: 12px;
+        padding: 14px 16px;
         border-bottom: 1px solid var(--line);
         background: var(--panel);
       }
@@ -650,47 +992,47 @@
         display: flex;
         align-items: flex-end;
         flex-wrap: wrap;
-        gap: 12px;
+        gap: 10px;
         min-width: 0;
       }
 
       .control {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 5px;
       }
 
       .control-label {
         color: var(--muted);
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: 0.02em;
       }
 
       .search-input,
       .status-select {
-        height: 36px;
+        height: 35px;
         border: 1px solid var(--line);
         border-radius: 8px;
         outline: none;
         background: var(--panel-2);
         color: var(--ink);
-        font-size: 13px;
+        font-size: 12.5px;
         transition: border-color 0.15s ease;
       }
 
       .search-input {
-        width: 280px;
-        padding: 0 12px;
+        width: 270px;
+        padding: 0 11px;
       }
 
       .search-input::placeholder {
-        color: #71717a;
+        color: #52525b;
       }
 
       .status-select {
-        min-width: 140px;
-        padding: 0 32px 0 12px;
+        min-width: 136px;
+        padding: 0 30px 0 11px;
         cursor: pointer;
       }
 
@@ -700,15 +1042,15 @@
       }
 
       .results-count {
-        padding-bottom: 8px;
-        color: var(--muted);
+        padding-bottom: 7px;
+        color: var(--dim);
         font-size: 12px;
         white-space: nowrap;
       }
 
       .table-scroll {
         overflow-x: auto;
-        scrollbar-color: #3f3f46 #111115;
+        scrollbar-color: #3f3f46 #111114;
         scrollbar-width: thin;
       }
 
@@ -716,7 +1058,7 @@
         width: 2465px;
         table-layout: fixed;
         border-collapse: collapse;
-        font-size: 13px;
+        font-size: 12.5px;
         white-space: nowrap;
       }
 
@@ -724,15 +1066,15 @@
         position: relative;
         padding: 0;
         border-bottom: 1px solid var(--line);
-        background: #15151a;
+        background: #141418;
         text-align: left;
       }
 
       .user-table th.is-index {
-        padding: 12px 14px;
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 400;
+        padding: 11px 12px;
+        color: var(--dim);
+        font-size: 11.5px;
+        font-weight: 500;
         text-align: center;
       }
 
@@ -742,13 +1084,13 @@
         min-width: 0;
         align-items: center;
         gap: 6px;
-        padding: 12px 14px;
+        padding: 11px 13px;
         overflow: hidden;
         border: 0;
         background: transparent;
         color: var(--muted);
-        font-size: 12px;
-        font-weight: 400;
+        font-size: 11.5px;
+        font-weight: 500;
         text-align: left;
         white-space: nowrap;
         cursor: pointer;
@@ -767,8 +1109,8 @@
 
       .sort-arrow {
         flex: 0 0 auto;
-        color: #71717a;
-        font-size: 11px;
+        color: #52525b;
+        font-size: 10.5px;
         line-height: 1;
       }
 
@@ -818,9 +1160,9 @@
       }
 
       .user-table tbody td {
-        padding: 13px 14px;
+        padding: 12px 13px;
         overflow: hidden;
-        border-bottom: 1px solid #1f1f24;
+        border-bottom: 1px solid #1c1c21;
         color: #e4e4e7;
         text-overflow: ellipsis;
         vertical-align: middle;
@@ -835,15 +1177,15 @@
       }
 
       .index-cell {
-        color: #71717a;
+        color: var(--dim);
         font-variant-numeric: tabular-nums;
         text-align: center;
       }
 
       .user-id {
         color: #d4d4d8;
-        font-weight: 400;
-        font-variant-numeric: tabular-nums;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
       }
 
       .email-cell {
@@ -851,7 +1193,7 @@
       }
 
       .missing-cell {
-        color: #71717a;
+        color: #52525b;
       }
 
       .numeric {
@@ -860,26 +1202,26 @@
       }
 
       .cost-value {
-        color: #86efac;
-        font-weight: 400;
+        color: #6ee7b7;
       }
 
       .status-pill {
         display: inline-flex;
         align-items: center;
+        gap: 5px;
         padding: 3px 9px;
         border: 1px solid transparent;
         border-radius: 999px;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 600;
         line-height: 1.2;
       }
 
       .status-pill--active,
       .status-pill--resolved {
-        border-color: rgba(34, 197, 94, 0.35);
-        background: rgba(34, 197, 94, 0.14);
-        color: #86efac;
+        border-color: rgba(16, 185, 129, 0.35);
+        background: rgba(16, 185, 129, 0.14);
+        color: #6ee7b7;
       }
 
       .status-pill--trial,
@@ -912,7 +1254,7 @@
       .feedback-list {
         display: grid;
         gap: 12px;
-        padding: 18px;
+        padding: 16px;
       }
 
       .feedback-card {
@@ -954,7 +1296,7 @@
 
       .note-input {
         flex: 1 1 260px;
-        height: 36px;
+        height: 35px;
         padding: 0 10px;
         border: 1px solid var(--line);
         border-radius: 8px;
@@ -969,14 +1311,14 @@
       }
 
       .save-btn {
-        height: 36px;
+        height: 35px;
         padding: 0 14px;
         border: 1px solid rgba(59, 130, 246, 0.4);
         border-radius: 8px;
         background: var(--blue-soft);
         color: #93c5fd;
         font-size: 12px;
-        font-weight: 700;
+        font-weight: 600;
         cursor: pointer;
       }
 
@@ -1077,45 +1419,32 @@
         border: 0;
       }
 
-      @media (max-width: 1080px) {
-        .app {
-          grid-template-columns: 228px minmax(0, 1fr);
+      @media (max-width: 960px) {
+        .auth-gate {
+          grid-template-columns: 1fr;
         }
-
-        .sidebar {
-          padding-right: 14px;
-          padding-left: 14px;
+        .auth-right {
+          display: none;
         }
-
-        .workspace {
-          padding: 24px 20px 32px;
+        .auth-left {
+          padding: 24px 20px;
+          border-right: 0;
         }
-
-        .search-input {
-          width: 240px;
+        .auth-form-wrap {
+          max-width: 100%;
         }
-
-        .snapshot-bar {
-          align-items: flex-start;
-          flex-direction: column;
-          gap: 10px;
-        }
-
-        .snapshot-meta {
-          justify-content: flex-start;
-          text-align: left;
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
       @media (max-width: 640px) {
-        .auth-card {
-          padding: 20px 16px;
+        .kpi-grid {
+          grid-template-columns: 1fr;
         }
-
         .workspace {
           padding: 18px 14px 28px;
         }
-
         .search-input {
           width: 100%;
         }
@@ -1123,47 +1452,148 @@
     </style>
   </head>
   <body>
-    <!-- 登录门禁 -->
+    <!-- 登录门禁（方案 B：严格单语纯净界面 + 克制品牌展示视窗） -->
     <section class="auth-gate" id="authGate" aria-label="Admin sign in">
-      <form class="auth-card" id="loginForm">
-        <div class="auth-top">
-          <div class="auth-brand">
-            <img class="brand-mark" src="/admin/assets/app-icon.png" alt="" width="40" height="40" />
-            <div>
-              <h1 class="auth-title">AIR²Aim Admin</h1>
-              <p class="auth-sub" id="authSub">Supabase 管理员登录与白名单校验</p>
-            </div>
+      <!-- 左侧：精密登录表单 -->
+      <div class="auth-left">
+        <div class="auth-header-bar">
+          <div class="auth-brand-mini">
+            <img src="./assets/app-icon.png" alt="" width="30" height="30" />
+            <span class="auth-brand-mini-name">AIR²Aim</span>
+            <span class="auth-brand-mini-tag" id="authBrandTag">Console</span>
           </div>
-          <button class="auth-lang-btn" id="authLangBtn" type="button">EN</button>
+          <button class="auth-lang-btn" id="authLangBtn" type="button" aria-label="Switch language">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3.6 9h16.8M3.6 15h16.8"></path>
+              <path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"></path>
+            </svg>
+            <span id="authLangLabel">EN</span>
+          </button>
         </div>
 
-        <label class="auth-field" for="loginEmail">
-          <span class="control-label" id="loginEmailLabel">管理员邮箱</span>
-          <input class="auth-input" id="loginEmail" type="email" required autocomplete="email" placeholder="admin@air2aim.com" />
-        </label>
+        <!-- novalidate 交由自定义全语言校验，杜绝浏览器混合语言原生气泡 -->
+        <form class="auth-form-wrap" id="loginForm" novalidate>
+          <div class="auth-status-pill">
+            <span class="auth-status-dot" aria-hidden="true"></span>
+            <span id="authStatusBadge">RESTRICTED · ADMIN WHITELIST</span>
+          </div>
 
-        <label class="auth-field" for="loginPassword">
-          <span class="control-label" id="loginPasswordLabel">密码</span>
-          <input class="auth-input" id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" />
-        </label>
+          <h1 class="auth-title" id="authTitle">Sign in to Console</h1>
+          <p class="auth-sub" id="authSub">Access AIR²Aim operational telemetry, user metrics, and feedback workflows.</p>
 
-        <button class="auth-submit" id="loginSubmit" type="submit">登录后台</button>
-        <div class="auth-error" id="authError" role="alert" hidden></div>
-      </form>
+          <label class="auth-field" for="loginEmail">
+            <span class="control-label" id="loginEmailLabel">Admin Email</span>
+            <div class="auth-input-shell">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                <path d="m3.5 7 8.5 6 8.5-6"></path>
+              </svg>
+              <input class="auth-input" id="loginEmail" type="email" autocomplete="email" placeholder="admin@air2aim.com" />
+            </div>
+          </label>
+
+          <label class="auth-field" for="loginPassword">
+            <span class="control-label" id="loginPasswordLabel">Password</span>
+            <div class="auth-input-shell">
+              <svg class="auth-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="9" rx="2.5"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+              <input class="auth-input" id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••••••" />
+              <button class="pwd-toggle" id="pwdToggleBtn" type="button" aria-label="Show password">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"></path>
+                  <circle cx="12" cy="12" r="2.8"></circle>
+                </svg>
+              </button>
+            </div>
+          </label>
+
+          <button class="auth-submit" id="loginSubmit" type="submit">Enter Console</button>
+          <div class="auth-error" id="authError" role="alert" hidden></div>
+        </form>
+
+        <div class="auth-foot-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+          </svg>
+          <span id="authFootText">Protected by Supabase Auth &amp; Row-Level Whitelist Policy</span>
+        </div>
+      </div>
+
+      <!-- 右侧：留白呼吸感品牌展示视窗（精简干净，无多余标签） -->
+      <aside class="auth-right" aria-hidden="true">
+        <div class="showcase-center">
+          <div class="showcase-kicker" id="showcaseKicker">VOICE-FIRST STRUCTURED INTELLIGENCE</div>
+          <h2 class="showcase-headline" id="showcaseHeadline">From low-friction voice capture to measurable structured execution.</h2>
+          <p class="showcase-desc" id="showcaseDesc">Monitor global user adoption, structured schema retention, reminder execution, and LLM token unit economics in one unified executive console.</p>
+
+          <div class="preview-window">
+            <div class="preview-bar">
+              <div class="preview-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-url">air2aim.com / admin</div>
+              <div id="previewRlsBadge" style="font-size:10.5px; color:#6ee7b7; font-weight:600;">● RLS VERIFIED</div>
+            </div>
+            <div class="preview-body">
+              <div class="preview-metrics">
+                <div class="preview-metric-card">
+                  <div class="preview-metric-label" id="pvMetric1Label">Capture Friction</div>
+                  <div class="preview-metric-val">&lt; 1.2s</div>
+                  <div class="preview-metric-sub" id="pvMetric1Sub">Voice-first instant trigger</div>
+                </div>
+                <div class="preview-metric-card">
+                  <div class="preview-metric-label" id="pvMetric2Label">Structured Schemas</div>
+                  <div class="preview-metric-val" id="pvMetric2Val">Schemas</div>
+                  <div class="preview-metric-sub" id="pvMetric2Sub">Domain-constrained AI</div>
+                </div>
+                <div class="preview-metric-card">
+                  <div class="preview-metric-label" id="pvMetric3Label">Global Locales</div>
+                  <div class="preview-metric-val" id="pvMetric3Val">5 Languages</div>
+                  <div class="preview-metric-sub">EN · ZH · RU · FR · ES</div>
+                </div>
+              </div>
+
+              <div class="preview-visual-box">
+                <div>
+                  <div class="preview-visual-title" id="pvVisualTitle">Signal-to-Structure Engine</div>
+                  <div class="preview-visual-sub" id="pvVisualSub">Ambient voice stream → Constrained schema → Deterministic reminder</div>
+                </div>
+                <svg width="160" height="44" viewBox="0 0 160 44" fill="none">
+                  <defs>
+                    <linearGradient id="peakGrad" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.2" />
+                      <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#10b981" stop-opacity="0.35" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M4 35 H32 L52 13 L66 26 L84 7 L106 35 H156" stroke="url(#peakGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="52" cy="13" r="2.5" fill="#93c5fd" />
+                  <circle cx="84" cy="7" r="3" fill="#60a5fa" />
+                  <circle cx="106" cy="35" r="2" fill="#34d399" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
     </section>
 
-    <!-- 主后台 -->
+    <!-- 主后台（全语言随切换按钮严格统一） -->
     <div class="app" id="adminApp" hidden>
       <aside class="sidebar" id="adminSidebar">
         <div class="brand">
-          <img class="brand-mark" src="./assets/app-icon.png" alt="" width="40" height="40" />
+          <img class="brand-mark" src="./assets/app-icon.png" alt="" width="38" height="38" />
           <div class="brand-copy">
             <h1 class="brand-name">AIR²Aim</h1>
+            <span class="brand-ver" id="sidebarBrandVer">Admin</span>
           </div>
         </div>
 
         <nav class="nav" aria-label="Admin sections">
-          <button class="nav-item" type="button" disabled aria-label="Dashboard" title="Dashboard (Phase 2)">
+          <button class="nav-item" type="button" disabled aria-label="Dashboard">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
                 <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
@@ -1172,10 +1602,10 @@
                 <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
               </svg>
             </span>
-            <span class="nav-label">Dashboard</span>
+            <span class="nav-label" id="navDashboardLabel">Dashboard</span>
           </button>
 
-          <button class="nav-item nav-item--enabled nav-item--active" id="operationsNav" type="button" aria-label="Users" title="Users" aria-controls="operationsWorkspace" aria-expanded="true" aria-current="page">
+          <button class="nav-item nav-item--enabled nav-item--active" id="operationsNav" type="button" aria-controls="operationsWorkspace" aria-expanded="true" aria-current="page">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="9" cy="8" r="3.2" />
@@ -1184,10 +1614,10 @@
                 <path d="M17.2 14.4c1.8.5 2.9 2.3 3.1 4.6" />
               </svg>
             </span>
-            <span class="nav-label">Users</span>
+            <span class="nav-label" id="navUsersLabel">Users</span>
           </button>
 
-          <button class="nav-item" type="button" disabled aria-label="Activation" title="Activation (Next: APK Sync)">
+          <button class="nav-item" type="button" disabled aria-label="Activation">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="8" cy="8" r="3.5" />
@@ -1196,20 +1626,20 @@
                 <path d="m17 17 2.2-2.2" />
               </svg>
             </span>
-            <span class="nav-label">Activation</span>
+            <span class="nav-label" id="navActivationLabel">Activation</span>
           </button>
 
-          <button class="nav-item nav-item--enabled" id="feedbackNav" type="button" aria-label="Feedback" title="Feedback" aria-controls="feedbackWorkspace" aria-expanded="false">
+          <button class="nav-item nav-item--enabled" id="feedbackNav" type="button" aria-controls="feedbackWorkspace" aria-expanded="false">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 14.5a3 3 0 0 1-3 3H9l-5 3v-3.7a3 3 0 0 1-1-2.3v-7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3v7Z" />
                 <path d="M7.5 9.5h9M7.5 12.5h6" />
               </svg>
             </span>
-            <span class="nav-label">Feedback</span>
+            <span class="nav-label" id="navFeedbackLabel">Feedback</span>
           </button>
 
-          <button class="nav-item" type="button" disabled aria-label="Versions" title="Versions">
+          <button class="nav-item" type="button" disabled aria-label="Versions">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m12 3 8.5 4.5L12 12 3.5 7.5 12 3Z" />
@@ -1217,10 +1647,10 @@
                 <path d="m3.5 16.5 8.5 4.5 8.5-4.5" />
               </svg>
             </span>
-            <span class="nav-label">Versions</span>
+            <span class="nav-label" id="navVersionsLabel">Versions</span>
           </button>
 
-          <button class="nav-item" type="button" disabled aria-label="Settings" title="Settings">
+          <button class="nav-item" type="button" disabled aria-label="Settings">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
                 <path d="M4 7h16M4 17h16" />
@@ -1228,10 +1658,10 @@
                 <circle cx="15" cy="17" r="2.2" fill="currentColor" stroke="none" />
               </svg>
             </span>
-            <span class="nav-label">Settings</span>
+            <span class="nav-label" id="navSettingsLabel">Settings</span>
           </button>
 
-          <button class="nav-item nav-item--enabled" id="kolNav" type="button" aria-label="KOL Rules" title="KOL Rules" aria-controls="kolWorkspace" aria-expanded="false">
+          <button class="nav-item nav-item--enabled" id="kolNav" type="button" aria-controls="kolWorkspace" aria-expanded="false">
             <span class="nav-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="8" r="3" />
@@ -1240,7 +1670,7 @@
                 <path d="M14 6 20 0" />
               </svg>
             </span>
-            <span class="nav-label">KOL Rules</span>
+            <span class="nav-label" id="navKolLabel">KOL Rules</span>
           </button>
         </nav>
 
@@ -1248,18 +1678,18 @@
           <div class="session-box">
             <span class="session-email" id="adminEmailLabel">—</span>
             <div class="session-actions">
-              <span>Verified Admin</span>
-              <button class="signout-btn" id="signOutBtn" type="button">退出</button>
+              <span id="verifiedAdminLabel">Verified Admin</span>
+              <button class="signout-btn" id="signOutBtn" type="button">Sign Out</button>
             </div>
           </div>
 
-          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-controls="adminSidebar" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-controls="adminSidebar" aria-expanded="true">
             <span class="sidebar-toggle-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m14 6-6 6 6 6" />
               </svg>
             </span>
-            <span class="sidebar-toggle-label">Collapse</span>
+            <span class="sidebar-toggle-label" id="sidebarToggleLabel">Collapse</span>
           </button>
         </div>
       </aside>
@@ -1269,15 +1699,42 @@
         <section class="workspace" id="operationsWorkspace" aria-labelledby="operationsTitle">
           <header class="workspace-head">
             <h2 class="workspace-title" id="operationsTitle">User Operations</h2>
-            <span class="snapshot-badge" id="snapshotBadge">No Data</span>
+            <div class="workspace-head-right">
+              <button class="auth-lang-btn" id="mainLangBtn" type="button">EN</button>
+              <span class="snapshot-badge" id="snapshotBadge">No Data</span>
+            </div>
           </header>
+
+          <!-- 4 张路演级核心 KPI 概览卡 -->
+          <div class="kpi-grid" aria-label="Key metrics overview">
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiUsersLabel">Total Users</div>
+              <div class="kpi-value" id="kpiTotalUsers">—</div>
+              <div class="kpi-sub" id="kpiActiveUsers">Active: —</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiRecordsLabel">Structured Records</div>
+              <div class="kpi-value" id="kpiTotalRecords">—</div>
+              <div class="kpi-sub" id="kpiTotalReminders">Reminders: —</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiTokensLabel">AI Token Usage</div>
+              <div class="kpi-value" id="kpiTotalTokens">—</div>
+              <div class="kpi-sub" id="kpiTotalCalls">AI Calls: —</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiCostLabel">Estimated API Cost</div>
+              <div class="kpi-value" id="kpiTotalCost">—</div>
+              <div class="kpi-sub" id="kpiAvgCost">Avg / User: —</div>
+            </div>
+          </div>
 
           <section class="table-panel" aria-label="User operations data">
             <div class="snapshot-bar">
               <div class="snapshot-actions">
                 <button class="snapshot-button" id="syncUsersBtn" type="button">Sync Supabase</button>
                 <input class="file-input" id="snapshotFile" type="file" accept=".json,application/json" />
-                <label class="snapshot-button" for="snapshotFile">Load Snapshot</label>
+                <label class="snapshot-button" id="loadSnapshotLabel" for="snapshotFile">Load Snapshot</label>
                 <button class="mode-toggle" id="presentationToggle" type="button" aria-pressed="false">Presentation Mode</button>
               </div>
               <div class="snapshot-meta">
@@ -1290,13 +1747,13 @@
             <div class="toolbar">
               <div class="toolbar-controls">
                 <label class="control">
-                  <span class="control-label" for="userSearch">Search</span>
+                  <span class="control-label" id="userSearchLabel" for="userSearch">Search</span>
                   <input class="search-input" id="userSearch" type="search" placeholder="Search user number, UUID, email, country, or city" autocomplete="off" />
                 </label>
                 <label class="control">
-                  <span class="control-label" for="statusFilter">Status</span>
+                  <span class="control-label" id="statusFilterLabel" for="statusFilter">Status</span>
                   <select class="status-select" id="statusFilter">
-                    <option value="">All statuses</option>
+                    <option value="" id="optAllStatuses">All statuses</option>
                     <option value="Active">Active</option>
                     <option value="Trial">Trial</option>
                     <option value="Pending">Pending</option>
@@ -1307,11 +1764,10 @@
               <span class="results-count" id="resultsCount" aria-live="polite">No data loaded</span>
             </div>
 
-            <div class="table-scroll" tabindex="0" aria-label="User data table, horizontally scrollable">
+            <div class="table-scroll" tabindex="0">
               <table class="user-table">
-                <caption class="sr-only">User operations data table</caption>
                 <colgroup>
-                  <col data-column="index" style="width: 64px" />
+                  <col data-column="index" style="width: 60px" />
                   <col data-column="customId" style="width: 190px" />
                   <col data-column="id" style="width: 300px" />
                   <col data-column="email" style="width: 250px" />
@@ -1332,24 +1788,24 @@
                 </colgroup>
                 <thead>
                   <tr>
-                    <th scope="col" class="is-index">序号</th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="customId"><span>User Number</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="id"><span>UUID</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="email"><span>Email</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="invitedBy"><span>Invited By</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="registeredAt"><span>Registered</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="lastSignInAt"><span>Last Sign-in</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="userIp"><span>User IP</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="country"><span>Country</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="city"><span>City</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="language"><span>Language</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="device"><span>Device</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="records"><span>Records</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="reminders"><span>Reminders</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="aiCalls"><span>AI Calls</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="tokens"><span>Token Usage</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="cost"><span>Est. Cost</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
-                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="status"><span>Account Status</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" class="is-index">#</th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="customId"><span data-col-label="customId">User Number</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="id"><span data-col-label="id">UUID</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="email"><span data-col-label="email">Email</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="invitedBy"><span data-col-label="invitedBy">Invited By</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="registeredAt"><span data-col-label="registeredAt">Registered</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="lastSignInAt"><span data-col-label="lastSignInAt">Last Sign-in</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="userIp"><span data-col-label="userIp">User IP</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="country"><span data-col-label="country">Country</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="city"><span data-col-label="city">City</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="language"><span data-col-label="language">Language</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="device"><span data-col-label="device">Device</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="records"><span data-col-label="records">Records</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="reminders"><span data-col-label="reminders">Reminders</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="aiCalls"><span data-col-label="aiCalls">AI Calls</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="tokens"><span data-col-label="tokens">Token Usage</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" class="is-numeric" aria-sort="none"><button class="sort-button" type="button" data-sort="cost"><span data-col-label="cost">Est. Cost</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
+                    <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="status"><span data-col-label="status">Account Status</span><span class="sort-arrow" aria-hidden="true">↕</span></button></th>
                   </tr>
                 </thead>
                 <tbody id="userRows"></tbody>
@@ -1362,7 +1818,10 @@
         <section class="workspace" id="feedbackWorkspace" hidden aria-labelledby="feedbackTitle">
           <header class="workspace-head">
             <h2 class="workspace-title" id="feedbackTitle">User Feedback</h2>
-            <span class="snapshot-badge snapshot-badge--live" id="feedbackBadge">Supabase Live</span>
+            <div class="workspace-head-right">
+              <button class="auth-lang-btn" id="feedbackLangBtn" type="button">EN</button>
+              <span class="snapshot-badge snapshot-badge--live" id="feedbackBadge">Supabase Live</span>
+            </div>
           </header>
 
           <section class="table-panel" aria-label="User feedback list">
@@ -1379,16 +1838,16 @@
             <div class="toolbar">
               <div class="toolbar-controls">
                 <label class="control">
-                  <span class="control-label" for="feedbackSearch">Search</span>
+                  <span class="control-label" id="feedbackSearchLabel" for="feedbackSearch">Search</span>
                   <input class="search-input" id="feedbackSearch" type="search" placeholder="Search email, content, or note" autocomplete="off" />
                 </label>
                 <label class="control">
-                  <span class="control-label" for="feedbackStatusFilter">Follow-up Status</span>
+                  <span class="control-label" id="feedbackStatusLabel" for="feedbackStatusFilter">Follow-up Status</span>
                   <select class="status-select" id="feedbackStatusFilter">
-                    <option value="">All statuses</option>
-                    <option value="new">New (未处理)</option>
-                    <option value="reviewed">Reviewed (跟进中)</option>
-                    <option value="resolved">Resolved (已解决)</option>
+                    <option value="" id="fbOptAll">All statuses</option>
+                    <option value="new" id="fbOptNew">New</option>
+                    <option value="reviewed" id="fbOptReviewed">Reviewed</option>
+                    <option value="resolved" id="fbOptResolved">Resolved</option>
                   </select>
                 </label>
               </div>
@@ -1402,7 +1861,10 @@
         <section class="workspace" id="kolWorkspace" hidden aria-labelledby="kolTitle">
           <header class="workspace-head">
             <h2 class="workspace-title" id="kolTitle">KOL Rules</h2>
-            <span class="snapshot-badge">Draft</span>
+            <div class="workspace-head-right">
+              <button class="auth-lang-btn" id="kolLangBtn" type="button">EN</button>
+              <span class="snapshot-badge" id="kolDraftBadge">Draft</span>
+            </div>
           </header>
           <section class="table-panel" aria-label="KOL Rules">
             <div style="padding:12px 16px 0 16px;">
@@ -1415,11 +1877,11 @@
             <div class="kol-panels">
               <div class="kol-panel-box" id="kolPanel-en" role="tabpanel" aria-labelledby="kolTab-en">
                 <div>
-                  <h3 class="kol-title">AIR²Aim Partner & Commission Framework</h3>
+                  <h3 class="kol-title">AIR²Aim Partner &amp; Commission Framework</h3>
                   <div class="kol-banner">Working Draft — Certain terms remain under discussion and do not constitute binding partnership commitments.</div>
                 </div>
                 <details class="kol-detail" open>
-                  <summary>R01 — User IDs & Referral Codes <span>(Status: Principles Confirmed)</span></summary>
+                  <summary>R01 — User IDs &amp; Referral Codes <span>(Status: Principles Confirmed)</span></summary>
                   <div class="kol-detail-body">Each user receives a permanent 16-digit user ID and a unique 8-character referral code. Referral codes are separate from paid activation codes.</div>
                 </details>
                 <details class="kol-detail">
@@ -1489,7 +1951,7 @@
       let snapshotUsers = []
       let feedbackItems = []
       let dataLoaded = false
-      let dataMode = 'none' // 'none' | 'live' | 'snapshot'
+      let dataMode = 'none'
       let presentationMode = false
       let snapshotMeta = {
         generatedAt: null,
@@ -1517,44 +1979,270 @@
       const loginForm = document.getElementById('loginForm')
       const loginEmail = document.getElementById('loginEmail')
       const loginPassword = document.getElementById('loginPassword')
+      const pwdToggleBtn = document.getElementById('pwdToggleBtn')
       const loginSubmit = document.getElementById('loginSubmit')
       const authError = document.getElementById('authError')
-      const authSub = document.getElementById('authSub')
-      const loginEmailLabel = document.getElementById('loginEmailLabel')
-      const loginPasswordLabel = document.getElementById('loginPasswordLabel')
       const authLangBtn = document.getElementById('authLangBtn')
+      const authLangLabel = document.getElementById('authLangLabel')
+      const mainLangBtn = document.getElementById('mainLangBtn')
+      const feedbackLangBtn = document.getElementById('feedbackLangBtn')
+      const kolLangBtn = document.getElementById('kolLangBtn')
 
       const adminApp = document.getElementById('adminApp')
       const adminEmailLabel = document.getElementById('adminEmailLabel')
       const signOutBtn = document.getElementById('signOutBtn')
 
-      // === 登录页语言自动检测（跟随浏览器/系统语言）与手动中英切换 ===
-      const AUTH_TEXT = {
+      // === 密码显示/隐藏切换 ===
+      pwdToggleBtn.addEventListener('click', () => {
+        const isPwd = loginPassword.type === 'password'
+        loginPassword.type = isPwd ? 'text' : 'password'
+      })
+
+      // === 全站严格单语词典（中文模式下全纯中文，英文模式下全纯英文，绝不混排） ===
+      const I18N = {
         zh: {
-          sub: 'Supabase 管理员登录与白名单校验',
-          email: '管理员邮箱',
-          password: '密码',
-          submit: '登录后台',
-          submitting: '验证中...',
-          btn: 'EN',
-          errConfig: '请先在代码顶部填写正确的 SUPABASE_URL 与 SUPABASE_ANON_KEY。',
-          errWhitelistCheck: '白名单校验失败: ',
-          errNotInWhitelist: '该账号不在 admin_users 管理员白名单中，已拒绝访问。',
-          errLoginFail: '登录失败',
-          errSessionFail: '会话校验失败'
+          langSwitch: 'EN',
+          brandTag: '控制台',
+          authBadge: '内部控制台 · 管理员白名单验证',
+          authTitle: '登录控制台',
+          authSub: '使用授权管理员账号访问 AIR²Aim 核心运营数据与反馈系统。',
+          emailLabel: '管理员邮箱',
+          emailPlaceholder: '请输入管理员邮箱',
+          pwdLabel: '访问密码',
+          pwdPlaceholder: '请输入访问密码',
+          submit: '进入管理后台',
+          submitting: '正在验证身份...',
+          footText: '受安全认证与管理员白名单策略保护',
+          // 右侧展示区（纯中文）
+          kicker: '语音优先 · 结构化智能闭环',
+          headline: '从低摩擦语音捕捉，到可衡量的结构化行动闭环。',
+          desc: '实时监测全球用户活跃度、结构化“思维体”记录沉淀、提醒履约与大模型资源效率，为产品迭代与商业增长提供统一数据底座。',
+          rlsBadge: '● 权限已校验',
+          pvMetric1Label: '记录触发响应',
+          pvMetric1Sub: '语音优先即时唤醒',
+          pvMetric2Label: '核心载体',
+          pvMetric2Val: '思维体',
+          pvMetric2Sub: '垂直领域结构化约束',
+          pvMetric3Label: '全球语言支持',
+          pvMetric3Val: '五种语言',
+          pvVisualTitle: '信号到结构化引擎',
+          pvVisualSub: '自然语音流 → 领域结构化提取 → 确定性提醒执行',
+          // 校验与错误提示（纯中文）
+          errEmptyEmail: '请输入管理员邮箱。',
+          errInvalidEmail: '请输入有效的邮箱地址格式。',
+          errEmptyPassword: '请输入访问密码。',
+          errConfig: '系统未配置有效的服务连接参数。',
+          errWhitelistCheck: '白名单校验失败：',
+          errNotInWhitelist: '该账号不在管理员白名单中，已拒绝访问。',
+          errLoginFail: '登录失败，请检查邮箱或密码是否正确。',
+          errSessionFail: '会话校验失败，请重新登录。',
+          // 主后台导航与操作（纯中文）
+          sidebarAdmin: '管理后台',
+          navDashboard: '数据总览',
+          navUsers: '用户运营',
+          navActivation: '激活码',
+          navFeedback: '用户反馈',
+          navVersions: '版本管理',
+          navSettings: '系统设置',
+          navKol: '推广规则',
+          verifiedAdmin: '已验证管理员',
+          signOut: '退出登录',
+          collapse: '收起侧边栏',
+          expand: '展开侧边栏',
+          operationsTitle: '用户运营',
+          kpiUsers: '总用户数',
+          kpiActiveSub: (active, trial) => `活跃：${active} · 试用：${trial}`,
+          kpiRecords: '结构化记录',
+          kpiRemindersSub: (rem) => `提醒数：${rem}`,
+          kpiTokens: '模型令牌消耗',
+          kpiCallsSub: (calls) => `调用次数：${calls}`,
+          kpiCost: '预估接口成本',
+          kpiAvgSub: (avg) => `人均成本：$${avg}`,
+          badgeNoData: '暂无数据',
+          badgeLive: '云端实时',
+          badgeTest: '测试快照',
+          badgeSnapshot: '已加载快照',
+          syncBtn: '同步云端数据',
+          loadSnapshot: '加载本地快照',
+          presModeOff: '演示脱敏模式',
+          presModeOn: '演示脱敏：已开启',
+          generatedPrefix: '生成时间：',
+          sourcePrefix: '数据来源：',
+          searchLabel: '搜索',
+          searchPlaceholder: '搜索用户编号、唯一标识、邮箱、国家或城市',
+          statusLabel: '账号状态',
+          allStatuses: '全部状态',
+          noDataLoaded: '尚未加载数据',
+          usersCount: (visible, total) =>
+            visible === total ? `共 ${total} 位用户` : `显示 ${visible} / ${total} 位用户`,
+          emptyTablePrompt: '点击“同步云端数据”拉取最新记录，或加载本地快照文件。',
+          noUserRecords: '暂无用户记录',
+          noMatchingUsers: '未找到匹配的用户',
+          syncSuccess: (n) => `已同步 ${n} 条用户与模型消耗记录。`,
+          syncError: (msg) => `同步失败：${msg}`,
+          snapshotSuccess: (isTest, n, name) =>
+            `${isTest ? '测试快照' : '数据快照'}已加载：共 ${n} 位用户（${name}）。`,
+          snapshotRejected: (msg) => `快照加载失败：${msg}`,
+          cols: {
+            customId: '用户编号',
+            id: '唯一标识',
+            email: '邮箱',
+            invitedBy: '邀请人',
+            registeredAt: '注册时间',
+            lastSignInAt: '最近登录',
+            userIp: '登录地址',
+            country: '国家',
+            city: '城市',
+            language: '语言',
+            device: '设备型号',
+            records: '记录数',
+            reminders: '提醒数',
+            aiCalls: '调用次数',
+            tokens: '令牌用量',
+            cost: '预估成本',
+            status: '账号状态'
+          },
+          feedbackTitle: '用户反馈',
+          refreshFeedback: '刷新反馈',
+          feedbackCount: (f, t) => `共 ${f} / ${t} 条`,
+          fbSearchPlaceholder: '搜索邮箱、反馈内容或内部备注',
+          fbStatusLabel: '跟进状态',
+          fbAll: '全部状态',
+          fbNew: '未处理',
+          fbReviewed: '跟进中',
+          fbResolved: '已解决',
+          fbEmpty: '暂无符合条件的反馈记录',
+          fbAnonymous: '匿名 / 未填邮箱',
+          fbNotePlaceholder: '输入内部处理备注（如：已邮件回复 / 已纳入下个版本）',
+          fbSave: '保存',
+          fbSavedMsg: '反馈处理状态与备注已保存。',
+          fbSaveErr: (msg) => `保存失败：${msg}`,
+          fbSyncSuccess: (n) => `已刷新 ${n} 条用户反馈。`,
+          fbSyncErr: (msg) => `读取反馈失败：${msg}`,
+          kolTitle: '推广规则',
+          kolDraft: '草案'
         },
         en: {
-          sub: 'Supabase Admin Sign-In & Whitelist Check',
-          email: 'Admin Email',
-          password: 'Password',
-          submit: 'Sign In',
-          submitting: 'Signing in...',
-          btn: '中文',
-          errConfig: 'Please configure valid SUPABASE_URL and SUPABASE_ANON_KEY in code first.',
-          errWhitelistCheck: 'Whitelist check failed: ',
-          errNotInWhitelist: 'This account is not in the admin_users whitelist. Access denied.',
-          errLoginFail: 'Sign-in failed',
-          errSessionFail: 'Session verification failed'
+          langSwitch: '中文',
+          brandTag: 'Console',
+          authBadge: 'RESTRICTED · ADMIN WHITELIST',
+          authTitle: 'Sign in to Console',
+          authSub: 'Access AIR²Aim operational telemetry, user metrics, and feedback workflows.',
+          emailLabel: 'Admin Email',
+          emailPlaceholder: 'admin@air2aim.com',
+          pwdLabel: 'Password',
+          pwdPlaceholder: 'Enter your password',
+          submit: 'Enter Console',
+          submitting: 'Verifying access...',
+          footText: 'Protected by Supabase Auth & Row-Level Whitelist Policy',
+          // 右侧展示区（纯英文）
+          kicker: 'VOICE-FIRST STRUCTURED INTELLIGENCE',
+          headline: 'From low-friction voice capture to measurable structured execution.',
+          desc: 'Monitor global user adoption, structured schema retention, reminder execution, and LLM token unit economics in one unified executive console.',
+          rlsBadge: '● RLS VERIFIED',
+          pvMetric1Label: 'Capture Friction',
+          pvMetric1Sub: 'Voice-first instant trigger',
+          pvMetric2Label: 'Core Architecture',
+          pvMetric2Val: 'Schemas',
+          pvMetric2Sub: 'Domain-constrained AI',
+          pvMetric3Label: 'Global Locales',
+          pvMetric3Val: '5 Languages',
+          pvVisualTitle: 'Signal-to-Structure Engine',
+          pvVisualSub: 'Ambient voice stream → Constrained schema → Deterministic reminder',
+          // 校验与错误提示（纯英文）
+          errEmptyEmail: 'Please enter your admin email address.',
+          errInvalidEmail: 'Please enter a valid email address.',
+          errEmptyPassword: 'Please enter your password.',
+          errConfig: 'Service connection parameters are not configured.',
+          errWhitelistCheck: 'Whitelist verification failed: ',
+          errNotInWhitelist: 'This account is not in the admin whitelist. Access denied.',
+          errLoginFail: 'Sign-in failed. Please verify your email and password.',
+          errSessionFail: 'Session verification failed. Please sign in again.',
+          // 主后台导航与操作（纯英文）
+          sidebarAdmin: 'Admin',
+          navDashboard: 'Dashboard',
+          navUsers: 'Users',
+          navActivation: 'Activation',
+          navFeedback: 'Feedback',
+          navVersions: 'Versions',
+          navSettings: 'Settings',
+          navKol: 'KOL Rules',
+          verifiedAdmin: 'Verified Admin',
+          signOut: 'Sign Out',
+          collapse: 'Collapse',
+          expand: 'Expand',
+          operationsTitle: 'User Operations',
+          kpiUsers: 'Total Users',
+          kpiActiveSub: (active, trial) => `Active: ${active} · Trial: ${trial}`,
+          kpiRecords: 'Structured Records',
+          kpiRemindersSub: (rem) => `Reminders: ${rem}`,
+          kpiTokens: 'AI Token Usage',
+          kpiCallsSub: (calls) => `AI Calls: ${calls}`,
+          kpiCost: 'Estimated API Cost',
+          kpiAvgSub: (avg) => `Avg / User: $${avg}`,
+          badgeNoData: 'No Data',
+          badgeLive: 'Supabase Live',
+          badgeTest: 'Test Snapshot',
+          badgeSnapshot: 'Snapshot Loaded',
+          syncBtn: 'Sync Supabase',
+          loadSnapshot: 'Load Snapshot',
+          presModeOff: 'Presentation Mode',
+          presModeOn: 'Presentation Mode: On',
+          generatedPrefix: 'Generated: ',
+          sourcePrefix: 'Source: ',
+          searchLabel: 'Search',
+          searchPlaceholder: 'Search user number, UUID, email, country, or city',
+          statusLabel: 'Status',
+          allStatuses: 'All statuses',
+          noDataLoaded: 'No data loaded',
+          usersCount: (visible, total) =>
+            visible === total ? `${total} users` : `${visible} of ${total} users`,
+          emptyTablePrompt: 'Click Sync Supabase to load live records, or select a local JSON snapshot.',
+          noUserRecords: 'No user records found',
+          noMatchingUsers: 'No matching users',
+          syncSuccess: (n) => `Synced ${n} user and API usage records.`,
+          syncError: (msg) => `Sync failed: ${msg}`,
+          snapshotSuccess: (isTest, n, name) =>
+            `${isTest ? 'Test snapshot' : 'Snapshot'} loaded: ${n} users from ${name}.`,
+          snapshotRejected: (msg) => `Snapshot rejected: ${msg}`,
+          cols: {
+            customId: 'User Number',
+            id: 'UUID',
+            email: 'Email',
+            invitedBy: 'Invited By',
+            registeredAt: 'Registered',
+            lastSignInAt: 'Last Sign-in',
+            userIp: 'User IP',
+            country: 'Country',
+            city: 'City',
+            language: 'Language',
+            device: 'Device',
+            records: 'Records',
+            reminders: 'Reminders',
+            aiCalls: 'AI Calls',
+            tokens: 'Token Usage',
+            cost: 'Est. Cost',
+            status: 'Account Status'
+          },
+          feedbackTitle: 'User Feedback',
+          refreshFeedback: 'Refresh Feedback',
+          feedbackCount: (f, t) => `${f} / ${t} items`,
+          fbSearchPlaceholder: 'Search email, content, or note',
+          fbStatusLabel: 'Follow-up Status',
+          fbAll: 'All statuses',
+          fbNew: 'New',
+          fbReviewed: 'Reviewed',
+          fbResolved: 'Resolved',
+          fbEmpty: 'No matching feedback records',
+          fbAnonymous: 'Anonymous / No email',
+          fbNotePlaceholder: 'Internal note (e.g. replied via email / queued for next build)',
+          fbSave: 'Save',
+          fbSavedMsg: 'Feedback status and note saved.',
+          fbSaveErr: (msg) => `Save failed: ${msg}`,
+          fbSyncSuccess: (n) => `Refreshed ${n} feedback items.`,
+          fbSyncErr: (msg) => `Failed to load feedback: ${msg}`,
+          kolTitle: 'KOL Rules',
+          kolDraft: 'Draft'
         }
       }
 
@@ -1566,24 +2254,8 @@
       }
 
       let adminLang = detectInitialLang()
-
-      function renderAuthLang(isSubmitting = false) {
-        const t = AUTH_TEXT[adminLang]
-        document.documentElement.lang = adminLang === 'zh' ? 'zh-CN' : 'en'
-        authSub.textContent = t.sub
-        loginEmailLabel.textContent = t.email
-        loginPasswordLabel.textContent = t.password
-        loginSubmit.textContent = isSubmitting ? t.submitting : t.submit
-        authLangBtn.textContent = t.btn
-      }
-
-      authLangBtn.addEventListener('click', () => {
-        adminLang = adminLang === 'zh' ? 'en' : 'zh'
-        localStorage.setItem('air2aim_admin_lang', adminLang)
-        renderAuthLang(loginSubmit.disabled)
-      })
-
-      renderAuthLang()
+      let currentAuthErrorKey = null
+      let currentAuthErrorExtra = ''
 
       const app = document.querySelector('.app')
       const sidebarToggle = document.getElementById('sidebarToggle')
@@ -1617,6 +2289,112 @@
       const feedbackMessage = document.getElementById('feedbackMessage')
       const feedbackCountMeta = document.getElementById('feedbackCountMeta')
 
+      function applyLanguage(isSubmitting = false) {
+        const t = I18N[adminLang]
+        document.documentElement.lang = adminLang === 'zh' ? 'zh-CN' : 'en'
+
+        // 语言切换按钮
+        authLangLabel.textContent = t.langSwitch
+        mainLangBtn.textContent = t.langSwitch
+        feedbackLangBtn.textContent = t.langSwitch
+        kolLangBtn.textContent = t.langSwitch
+
+        // 登录页左侧
+        document.getElementById('authBrandTag').textContent = t.brandTag
+        document.getElementById('authStatusBadge').textContent = t.authBadge
+        document.getElementById('authTitle').textContent = t.authTitle
+        document.getElementById('authSub').textContent = t.authSub
+        document.getElementById('loginEmailLabel').textContent = t.emailLabel
+        loginEmail.placeholder = t.emailPlaceholder
+        document.getElementById('loginPasswordLabel').textContent = t.pwdLabel
+        loginPassword.placeholder = t.pwdPlaceholder
+        loginSubmit.textContent = isSubmitting ? t.submitting : t.submit
+        document.getElementById('authFootText').textContent = t.footText
+
+        // 登录页右侧
+        document.getElementById('showcaseKicker').textContent = t.kicker
+        document.getElementById('showcaseHeadline').textContent = t.headline
+        document.getElementById('showcaseDesc').textContent = t.desc
+        document.getElementById('previewRlsBadge').textContent = t.rlsBadge
+        document.getElementById('pvMetric1Label').textContent = t.pvMetric1Label
+        document.getElementById('pvMetric1Sub').textContent = t.pvMetric1Sub
+        document.getElementById('pvMetric2Label').textContent = t.pvMetric2Label
+        document.getElementById('pvMetric2Val').textContent = t.pvMetric2Val
+        document.getElementById('pvMetric2Sub').textContent = t.pvMetric2Sub
+        document.getElementById('pvMetric3Label').textContent = t.pvMetric3Label
+        document.getElementById('pvMetric3Val').textContent = t.pvMetric3Val
+        document.getElementById('pvVisualTitle').textContent = t.pvVisualTitle
+        document.getElementById('pvVisualSub').textContent = t.pvVisualSub
+
+        // 如果当前正显示登录错误提示，切换语言时实时翻译错误文案
+        if (!authError.hidden && currentAuthErrorKey) {
+          renderAuthError()
+        }
+
+        // 侧边栏与主后台
+        document.getElementById('sidebarBrandVer').textContent = t.sidebarAdmin
+        document.getElementById('navDashboardLabel').textContent = t.navDashboard
+        document.getElementById('navUsersLabel').textContent = t.navUsers
+        document.getElementById('navActivationLabel').textContent = t.navActivation
+        document.getElementById('navFeedbackLabel').textContent = t.navFeedback
+        document.getElementById('navVersionsLabel').textContent = t.navVersions
+        document.getElementById('navSettingsLabel').textContent = t.navSettings
+        document.getElementById('navKolLabel').textContent = t.navKol
+        document.getElementById('verifiedAdminLabel').textContent = t.verifiedAdmin
+        signOutBtn.textContent = t.signOut
+        const isCollapsed = app.classList.contains('sidebar-collapsed')
+        document.getElementById('sidebarToggleLabel').textContent = isCollapsed ? t.expand : t.collapse
+
+        // 用户运营页
+        document.getElementById('operationsTitle').textContent = t.operationsTitle
+        document.getElementById('kpiUsersLabel').textContent = t.kpiUsers
+        document.getElementById('kpiRecordsLabel').textContent = t.kpiRecords
+        document.getElementById('kpiTokensLabel').textContent = t.kpiTokens
+        document.getElementById('kpiCostLabel').textContent = t.kpiCost
+        syncUsersBtn.textContent = t.syncBtn
+        document.getElementById('loadSnapshotLabel').textContent = t.loadSnapshot
+        document.getElementById('userSearchLabel').textContent = t.searchLabel
+        searchInput.placeholder = t.searchPlaceholder
+        document.getElementById('statusFilterLabel').textContent = t.statusLabel
+        document.getElementById('optAllStatuses').textContent = t.allStatuses
+
+        // 表头语言同步
+        document.querySelectorAll('[data-col-label]').forEach((el) => {
+          const k = el.dataset.colLabel
+          if (t.cols[k]) el.textContent = t.cols[k]
+        })
+
+        // 反馈页
+        document.getElementById('feedbackTitle').textContent = t.feedbackTitle
+        syncFeedbackBtn.textContent = t.refreshFeedback
+        document.getElementById('feedbackSearchLabel').textContent = t.searchLabel
+        feedbackSearch.placeholder = t.fbSearchPlaceholder
+        document.getElementById('feedbackStatusLabel').textContent = t.fbStatusLabel
+        document.getElementById('fbOptAll').textContent = t.fbAll
+        document.getElementById('fbOptNew').textContent = t.fbNew
+        document.getElementById('fbOptReviewed').textContent = t.fbReviewed
+        document.getElementById('fbOptResolved').textContent = t.fbResolved
+
+        // KOL 页
+        document.getElementById('kolTitle').textContent = t.kolTitle
+        document.getElementById('kolDraftBadge').textContent = t.kolDraft
+
+        updateSnapshotMeta()
+        renderUsers()
+        renderFeedback()
+      }
+
+      function toggleLanguage() {
+        adminLang = adminLang === 'zh' ? 'en' : 'zh'
+        localStorage.setItem('air2aim_admin_lang', adminLang)
+        applyLanguage(loginSubmit.disabled)
+      }
+
+      authLangBtn.addEventListener('click', toggleLanguage)
+      mainLangBtn.addEventListener('click', toggleLanguage)
+      feedbackLangBtn.addEventListener('click', toggleLanguage)
+      kolLangBtn.addEventListener('click', toggleLanguage)
+
       const columnMinWidths = {
         customId: 180,
         id: 240,
@@ -1644,17 +2422,29 @@
         sortDirection: 'asc'
       }
 
-      function showAuthError(msg) {
+      function renderAuthError() {
+        const t = I18N[adminLang]
         authError.hidden = false
-        authError.textContent = msg
+        if (currentAuthErrorKey && t[currentAuthErrorKey]) {
+          authError.textContent = t[currentAuthErrorKey] + (currentAuthErrorExtra || '')
+        } else {
+          authError.textContent = currentAuthErrorExtra || t.errLoginFail
+        }
+      }
+
+      function showAuthErrorByKey(key, extra = '') {
+        currentAuthErrorKey = key
+        currentAuthErrorExtra = extra
+        renderAuthError()
       }
 
       function hideAuthError() {
+        currentAuthErrorKey = null
+        currentAuthErrorExtra = ''
         authError.hidden = true
         authError.textContent = ''
       }
 
-      // 校验当前登录用户是否在 public.admin_users 白名单中
       async function verifyAdminWhitelist(user) {
         if (!supabaseClient || !user) return false
         const { data, error } = await supabaseClient
@@ -1664,7 +2454,7 @@
           .maybeSingle()
 
         if (error) {
-          throw new Error(`${AUTH_TEXT[adminLang].errWhitelistCheck}${error.message}`)
+          throw { key: 'errWhitelistCheck', extra: error.message }
         }
         return Boolean(data)
       }
@@ -1673,7 +2463,7 @@
         const isAllowed = await verifyAdminWhitelist(session.user)
         if (!isAllowed) {
           await supabaseClient.auth.signOut()
-          throw new Error(AUTH_TEXT[adminLang].errNotInWhitelist)
+          throw { key: 'errNotInWhitelist', extra: '' }
         }
         hideAuthError()
         authGate.hidden = true
@@ -1682,35 +2472,61 @@
         await Promise.all([syncUsersFromSupabase(true), syncFeedbackFromSupabase(true)])
       }
 
-      function exitToLoginGate(errorMessage = '') {
+      function exitToLoginGate(errObj = null) {
         adminApp.hidden = true
         authGate.hidden = false
-        if (errorMessage) {
-          showAuthError(errorMessage)
+        if (errObj) {
+          if (errObj.key) {
+            showAuthErrorByKey(errObj.key, errObj.extra || '')
+          } else {
+            showAuthErrorByKey('errLoginFail')
+          }
         }
       }
 
+      // === 自定义表单校验 + 登录提交（彻底杜绝中英文混合原生提示） ===
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault()
         hideAuthError()
-        if (!supabaseClient) {
-          showAuthError(AUTH_TEXT[adminLang].errConfig)
+
+        const emailVal = loginEmail.value.trim()
+        const pwdVal = loginPassword.value
+
+        if (!emailVal) {
+          showAuthErrorByKey('errEmptyEmail')
+          loginEmail.focus()
           return
         }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          showAuthErrorByKey('errInvalidEmail')
+          loginEmail.focus()
+          return
+        }
+        if (!pwdVal) {
+          showAuthErrorByKey('errEmptyPassword')
+          loginPassword.focus()
+          return
+        }
+
+        if (!supabaseClient) {
+          showAuthErrorByKey('errConfig')
+          return
+        }
+
         loginSubmit.disabled = true
-        renderAuthLang(true)
+        applyLanguage(true)
         try {
           const { data, error } = await supabaseClient.auth.signInWithPassword({
-            email: loginEmail.value.trim(),
-            password: loginPassword.value
+            email: emailVal,
+            password: pwdVal
           })
-          if (error) throw error
+          if (error) throw { key: 'errLoginFail' }
           await enterAuthenticatedAdmin(data.session)
         } catch (err) {
-          exitToLoginGate(err instanceof Error ? err.message : AUTH_TEXT[adminLang].errLoginFail)
+          exitToLoginGate(err && err.key ? err : { key: 'errLoginFail' })
         } finally {
           loginSubmit.disabled = false
-          renderAuthLang(false)
+          applyLanguage(false)
         }
       })
 
@@ -1718,10 +2534,10 @@
         if (supabaseClient) {
           await supabaseClient.auth.signOut()
         }
+        hideAuthError()
         exitToLoginGate()
       })
 
-      // 表格列宽拖拽与宽度计算
       function updateTableWidth() {
         const totalWidth = [...tableCols.values()].reduce((total, column) => {
           return total + parseFloat(column.style.width)
@@ -1739,7 +2555,6 @@
           handle.className = 'column-resizer'
           handle.dataset.column = columnKey
           handle.dataset.minWidth = String(columnMinWidths[columnKey] || 90)
-          handle.title = 'Drag to resize column'
           handle.setAttribute('aria-hidden', 'true')
           header.appendChild(handle)
         })
@@ -1878,26 +2693,71 @@
         return value == null || value === '' ? null : mask
       }
 
-      function updateSnapshotMeta() {
-        snapshotGenerated.textContent = `Generated: ${formatDateTime(snapshotMeta.generatedAt) || '—'}`
-        snapshotSource.textContent = `Source: ${snapshotMeta.source || '—'}`
+      function updateKpiSummary() {
+        const t = I18N[adminLang]
+        const elUsers = document.getElementById('kpiTotalUsers')
+        const elActive = document.getElementById('kpiActiveUsers')
+        const elRecords = document.getElementById('kpiTotalRecords')
+        const elReminders = document.getElementById('kpiTotalReminders')
+        const elTokens = document.getElementById('kpiTotalTokens')
+        const elCalls = document.getElementById('kpiTotalCalls')
+        const elCost = document.getElementById('kpiTotalCost')
+        const elAvg = document.getElementById('kpiAvgCost')
 
         if (!dataLoaded) {
-          snapshotBadge.textContent = 'No Data'
+          elUsers.textContent = '—'
+          elActive.textContent = t.kpiActiveSub('—', '—')
+          elRecords.textContent = '—'
+          elReminders.textContent = t.kpiRemindersSub('—')
+          elTokens.textContent = '—'
+          elCalls.textContent = t.kpiCallsSub('—')
+          elCost.textContent = '—'
+          elAvg.textContent = t.kpiAvgSub('—')
+          return
+        }
+
+        const total = snapshotUsers.length
+        const activeCount = snapshotUsers.filter((u) => u.status === 'Active').length
+        const trialCount = snapshotUsers.filter((u) => u.status === 'Trial').length
+        const recordsSum = snapshotUsers.reduce((acc, u) => acc + (u.records || 0), 0)
+        const remindersSum = snapshotUsers.reduce((acc, u) => acc + (u.reminders || 0), 0)
+        const tokensSum = snapshotUsers.reduce((acc, u) => acc + (u.tokens || 0), 0)
+        const callsSum = snapshotUsers.reduce((acc, u) => acc + (u.aiCalls || 0), 0)
+        const costSum = snapshotUsers.reduce((acc, u) => acc + (u.cost || 0), 0)
+
+        elUsers.textContent = numberFormatter.format(total)
+        elActive.textContent = t.kpiActiveSub(numberFormatter.format(activeCount), numberFormatter.format(trialCount))
+        elRecords.textContent = numberFormatter.format(recordsSum)
+        elReminders.textContent = t.kpiRemindersSub(numberFormatter.format(remindersSum))
+        elTokens.textContent = numberFormatter.format(tokensSum)
+        elCalls.textContent = t.kpiCallsSub(numberFormatter.format(callsSum))
+        elCost.textContent = `$${costSum.toFixed(4)}`
+        elAvg.textContent = t.kpiAvgSub(total > 0 ? (costSum / total).toFixed(4) : '0.0000')
+      }
+
+      function updateSnapshotMeta() {
+        const t = I18N[adminLang]
+        snapshotGenerated.textContent = `${t.generatedPrefix}${formatDateTime(snapshotMeta.generatedAt) || '—'}`
+        snapshotSource.textContent = `${t.sourcePrefix}${snapshotMeta.source || '—'}`
+        document.getElementById('feedbackBadge').textContent = t.badgeLive
+
+        if (!dataLoaded) {
+          snapshotBadge.textContent = t.badgeNoData
           snapshotBadge.className = 'snapshot-badge'
         } else if (dataMode === 'live') {
-          snapshotBadge.textContent = 'Supabase Live'
+          snapshotBadge.textContent = t.badgeLive
           snapshotBadge.className = 'snapshot-badge snapshot-badge--live'
         } else if (snapshotMeta.testData) {
-          snapshotBadge.textContent = 'Test Snapshot'
+          snapshotBadge.textContent = t.badgeTest
           snapshotBadge.className = 'snapshot-badge snapshot-badge--test'
         } else {
-          snapshotBadge.textContent = 'Snapshot Loaded'
+          snapshotBadge.textContent = t.badgeSnapshot
           snapshotBadge.className = 'snapshot-badge snapshot-badge--live'
         }
 
-        presentationToggle.textContent = presentationMode ? 'Presentation Mode: On' : 'Presentation Mode'
+        presentationToggle.textContent = presentationMode ? t.presModeOn : t.presModeOff
         presentationToggle.setAttribute('aria-pressed', String(presentationMode))
+        updateKpiSummary()
       }
 
       function showSnapshotMessage(type, message) {
@@ -1926,8 +2786,9 @@
       }
 
       async function syncUsersFromSupabase(silent = false) {
+        const t = I18N[adminLang]
         if (!supabaseClient) {
-          if (!silent) showSnapshotMessage('error', '未配置 Supabase 客户端。')
+          if (!silent) showSnapshotMessage('error', t.errConfig)
           return
         }
         syncUsersBtn.disabled = true
@@ -1951,21 +2812,22 @@
           updateSnapshotMeta()
           renderUsers()
           if (!silent) {
-            showSnapshotMessage('success', `已同步 ${snapshotUsers.length} 条用户与 API 消耗记录。`)
+            showSnapshotMessage('success', t.syncSuccess(snapshotUsers.length))
           }
         } catch (err) {
-          showSnapshotMessage('error', `同步失败: ${err instanceof Error ? err.message : '未知错误'}`)
+          showSnapshotMessage('error', t.syncError(err instanceof Error ? err.message : 'Error'))
         } finally {
           syncUsersBtn.disabled = false
         }
       }
 
       async function loadSnapshotFile(file) {
+        const t = I18N[adminLang]
         let payload
         try {
           payload = JSON.parse(await file.text())
         } catch {
-          throw new Error('file is not valid JSON')
+          throw new Error('invalid JSON')
         }
 
         const users = validateSnapshot(payload)
@@ -1981,10 +2843,7 @@
         resetTableState()
         updateSnapshotMeta()
         renderUsers()
-        showSnapshotMessage(
-          'success',
-          `${snapshotMeta.testData ? 'Test snapshot' : 'Snapshot'} loaded: ${users.length} users from ${file.name}.`
-        )
+        showSnapshotMessage('success', t.snapshotSuccess(snapshotMeta.testData, users.length, file.name))
       }
 
       function compareUsers(a, b) {
@@ -2024,11 +2883,12 @@
       }
 
       function renderUsers() {
+        const t = I18N[adminLang]
         if (!dataLoaded) {
           userRows.replaceChildren()
-          resultsCount.textContent = 'No data loaded'
+          resultsCount.textContent = t.noDataLoaded
           const row = document.createElement('tr')
-          const cell = appendCell(row, '点击 Sync Supabase 拉取云端数据，或选择本地 JSON 快照。', 'empty-cell')
+          const cell = appendCell(row, t.emptyTablePrompt, 'empty-cell')
           cell.colSpan = tableCols.size
           userRows.appendChild(row)
           return
@@ -2045,16 +2905,13 @@
         }
 
         userRows.replaceChildren()
-        resultsCount.textContent =
-          visibleUsers.length === snapshotUsers.length
-            ? `${snapshotUsers.length} users`
-            : `${visibleUsers.length} of ${snapshotUsers.length} users`
+        resultsCount.textContent = t.usersCount(visibleUsers.length, snapshotUsers.length)
 
         if (!visibleUsers.length) {
           const row = document.createElement('tr')
           const cell = appendCell(
             row,
-            snapshotUsers.length === 0 ? '暂无用户记录' : '无匹配用户',
+            snapshotUsers.length === 0 ? t.noUserRecords : t.noMatchingUsers,
             'empty-cell'
           )
           cell.colSpan = tableCols.size
@@ -2095,7 +2952,7 @@
         })
       }
 
-      // === 用户反馈模块（读取 & 更新状态/备注）===
+      // === 用户反馈模块 ===
       function showFeedbackMessage(type, text) {
         feedbackMessage.hidden = false
         feedbackMessage.className = `snapshot-message snapshot-message--${type}`
@@ -2103,6 +2960,7 @@
       }
 
       async function syncFeedbackFromSupabase(silent = false) {
+        const t = I18N[adminLang]
         if (!supabaseClient) return
         syncFeedbackBtn.disabled = true
         try {
@@ -2115,16 +2973,17 @@
           feedbackItems = data || []
           renderFeedback()
           if (!silent) {
-            showFeedbackMessage('success', `已刷新 ${feedbackItems.length} 条用户反馈。`)
+            showFeedbackMessage('success', t.fbSyncSuccess(feedbackItems.length))
           }
         } catch (err) {
-          showFeedbackMessage('error', `读取反馈失败: ${err instanceof Error ? err.message : '未知错误'}`)
+          showFeedbackMessage('error', t.fbSyncErr(err instanceof Error ? err.message : 'Error'))
         } finally {
           syncFeedbackBtn.disabled = false
         }
       }
 
       async function updateFeedbackItem(id, adminStatus, adminNote) {
+        const t = I18N[adminLang]
         if (!supabaseClient) return
         const { error } = await supabaseClient
           .from('user_feedback')
@@ -2135,7 +2994,7 @@
           .eq('id', id)
 
         if (error) {
-          showFeedbackMessage('error', `保存失败: ${error.message}`)
+          showFeedbackMessage('error', t.fbSaveErr(error.message))
           return
         }
         const target = feedbackItems.find((item) => item.id === id)
@@ -2144,10 +3003,11 @@
           target.admin_note = adminNote
         }
         renderFeedback()
-        showFeedbackMessage('success', '反馈处理状态与备注已保存。')
+        showFeedbackMessage('success', t.fbSavedMsg)
       }
 
       function renderFeedback() {
+        const t = I18N[adminLang]
         const q = normalize(feedbackSearch.value.trim())
         const st = feedbackStatusFilter.value
 
@@ -2159,15 +3019,21 @@
           return statusMatch && hay.includes(q)
         })
 
-        feedbackCountMeta.textContent = `${filtered.length} / ${feedbackItems.length} items`
+        feedbackCountMeta.textContent = t.feedbackCount(filtered.length, feedbackItems.length)
         feedbackList.replaceChildren()
 
         if (!filtered.length) {
           const empty = document.createElement('div')
           empty.className = 'empty-cell'
-          empty.textContent = '暂无符合条件的反馈记录'
+          empty.textContent = t.fbEmpty
           feedbackList.appendChild(empty)
           return
+        }
+
+        const statusLabels = {
+          new: t.fbNew,
+          reviewed: t.fbReviewed,
+          resolved: t.fbResolved
         }
 
         filtered.forEach((item) => {
@@ -2175,7 +3041,7 @@
           card.className = 'feedback-card'
 
           const currentStatus = item.admin_status || 'new'
-          const contact = item.email || item.user_email || '匿名 / 未填邮箱'
+          const contact = item.email || item.user_email || t.fbAnonymous
           const content = item.message || item.content || JSON.stringify(item)
           const timeText = formatDateTime(item.created_at) || item.created_at || '—'
 
@@ -2188,7 +3054,7 @@
 
           const badge = document.createElement('span')
           badge.className = `status-pill ${statusClasses[currentStatus] || 'status-pill--new'}`
-          badge.textContent = currentStatus
+          badge.textContent = statusLabels[currentStatus] || currentStatus
 
           top.append(meta, badge)
 
@@ -2204,7 +3070,7 @@
           ;['new', 'reviewed', 'resolved'].forEach((val) => {
             const opt = document.createElement('option')
             opt.value = val
-            opt.textContent = val
+            opt.textContent = statusLabels[val]
             opt.selected = val === currentStatus
             select.appendChild(opt)
           })
@@ -2212,13 +3078,13 @@
           const noteInput = document.createElement('input')
           noteInput.className = 'note-input'
           noteInput.type = 'text'
-          noteInput.placeholder = '内部处理备注（如：已邮件回复 / 已记录到 v1.0.77）'
+          noteInput.placeholder = t.fbNotePlaceholder
           noteInput.value = item.admin_note || ''
 
           const saveBtn = document.createElement('button')
           saveBtn.className = 'save-btn'
           saveBtn.type = 'button'
-          saveBtn.textContent = '保存'
+          saveBtn.textContent = t.fbSave
           saveBtn.addEventListener('click', () => {
             updateFeedbackItem(item.id, select.value, noteInput.value.trim())
           })
@@ -2263,13 +3129,14 @@
       feedbackStatusFilter.addEventListener('change', renderFeedback)
 
       snapshotFile.addEventListener('change', async () => {
+        const t = I18N[adminLang]
         const file = snapshotFile.files?.[0]
         if (!file) return
         try {
           await loadSnapshotFile(file)
         } catch (error) {
           const message = error instanceof Error ? error.message : 'unknown error'
-          showSnapshotMessage('error', `Snapshot rejected: ${message}`)
+          showSnapshotMessage('error', t.snapshotRejected(message))
         } finally {
           snapshotFile.value = ''
         }
@@ -2283,11 +3150,10 @@
       })
 
       sidebarToggle.addEventListener('click', () => {
+        const t = I18N[adminLang]
         const collapsed = app.classList.toggle('sidebar-collapsed')
-        const nextLabel = collapsed ? 'Expand sidebar' : 'Collapse sidebar'
         sidebarToggle.setAttribute('aria-expanded', String(!collapsed))
-        sidebarToggle.setAttribute('aria-label', nextLabel)
-        sidebarToggle.title = nextLabel
+        document.getElementById('sidebarToggleLabel').textContent = collapsed ? t.expand : t.collapse
       })
 
       const kolTabs = document.querySelectorAll('.kol-tab')
@@ -2342,12 +3208,11 @@
       // 初始化
       setupColumnResizing()
       updateTableWidth()
-      updateSnapshotMeta()
-      renderUsers()
+      applyLanguage()
 
       ;(async () => {
         if (!supabaseClient) {
-          exitToLoginGate(AUTH_TEXT[adminLang].errConfig)
+          exitToLoginGate({ key: 'errConfig' })
           return
         }
         const { data } = await supabaseClient.auth.getSession()
@@ -2355,7 +3220,7 @@
           try {
             await enterAuthenticatedAdmin(data.session)
           } catch (err) {
-            exitToLoginGate(err instanceof Error ? err.message : AUTH_TEXT[adminLang].errSessionFail)
+            exitToLoginGate(err && err.key ? err : { key: 'errSessionFail' })
           }
         } else {
           exitToLoginGate()
