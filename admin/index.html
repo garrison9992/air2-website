@@ -4,26 +4,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f4f8fd" />
+    <meta name="theme-color" content="#09090b" />
     <title>AIR²Aim Admin</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
       :root {
-        color-scheme: light;
+        color-scheme: dark;
         font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
-        color: #172033;
-        background: #f4f8fd;
+        color: #f4f4f5;
+        background: #09090b;
         font-synthesis: none;
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
-        --blue: #1677ff;
-        --blue-deep: #0b4fb3;
-        --blue-soft: #eaf2ff;
-        --ink: #172033;
-        --nav: #8e99aa;
-        --nav-bg: #f7f9fc;
-        --line: #e4ebf5;
-        --surface: rgba(255, 255, 255, 0.92);
+        --bg: #09090b;
+        --panel: #111115;
+        --panel-2: #18181d;
+        --line: #27272a;
+        --ink: #f4f4f5;
+        --muted: #a1a1aa;
+        --blue: #3b82f6;
+        --blue-deep: #2563eb;
+        --blue-soft: rgba(59, 130, 246, 0.16);
       }
 
       * {
@@ -37,11 +38,10 @@
 
       body {
         margin: 0;
-        min-width: 960px;
-        background:
-          radial-gradient(circle at 82% 12%, rgba(22, 119, 255, 0.12), transparent 28%),
-          radial-gradient(circle at 58% 92%, rgba(91, 166, 255, 0.1), transparent 34%),
-          #f4f8fd;
+        min-width: 0;
+        overflow-x: hidden;
+        background: var(--bg);
+        color: var(--ink);
       }
 
       button,
@@ -53,13 +53,10 @@
       /* 登录门禁层 */
       .auth-gate {
         display: grid;
-        min-height: 100vh;
+        min-height: 100dvh;
         place-items: center;
-        padding: 24px;
-        background-image:
-          linear-gradient(rgba(22, 119, 255, 0.045) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(22, 119, 255, 0.045) 1px, transparent 1px);
-        background-size: 44px 44px;
+        padding: 20px 16px;
+        background: #09090b;
       }
 
       .auth-gate[hidden] {
@@ -69,18 +66,44 @@
       .auth-card {
         width: 100%;
         max-width: 400px;
-        padding: 28px;
-        border: 1px solid rgba(214, 226, 242, 0.95);
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 18px 45px rgba(39, 83, 145, 0.1);
+        padding: 24px 22px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--panel);
+      }
+
+      .auth-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 18px;
       }
 
       .auth-brand {
         display: flex;
         align-items: center;
         gap: 12px;
-        margin-bottom: 18px;
+        min-width: 0;
+      }
+
+      .auth-lang-btn {
+        flex: 0 0 auto;
+        height: 28px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--panel-2);
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+
+      .auth-lang-btn:hover {
+        border-color: #3f3f46;
+        background: #222228;
       }
 
       .auth-title {
@@ -93,7 +116,7 @@
       .auth-sub {
         margin: 4px 0 0;
         font-size: 12px;
-        color: #718097;
+        color: var(--muted);
       }
 
       .auth-field {
@@ -104,30 +127,29 @@
       }
 
       .auth-input {
-        height: 40px;
+        height: 42px;
         padding: 0 12px;
-        border: 1px solid #dbe5f2;
+        border: 1px solid var(--line);
         border-radius: 8px;
-        background: #ffffff;
+        background: var(--panel-2);
         color: var(--ink);
-        font-size: 13px;
+        font-size: 14px;
         outline: none;
       }
 
       .auth-input:focus {
         border-color: var(--blue);
-        box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12);
       }
 
       .auth-submit {
         width: 100%;
-        height: 40px;
+        height: 42px;
         margin-top: 18px;
         border: 0;
         border-radius: 8px;
         background: var(--blue);
         color: #ffffff;
-        font-size: 13px;
+        font-size: 14px;
         font-weight: 700;
         cursor: pointer;
         transition: background-color 0.15s ease;
@@ -138,7 +160,7 @@
       }
 
       .auth-submit:disabled {
-        opacity: 0.65;
+        opacity: 0.6;
         cursor: not-allowed;
       }
 
@@ -146,11 +168,12 @@
         margin-top: 12px;
         padding: 10px 12px;
         border-radius: 8px;
-        background: #fff5f3;
-        border: 1px solid #f7cbc4;
-        color: #b33a2b;
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.35);
+        color: #fca5a5;
         font-size: 12px;
         font-weight: 600;
+        word-break: break-word;
       }
 
       .auth-error[hidden] {
@@ -159,8 +182,8 @@
 
       .app {
         display: grid;
-        grid-template-columns: 268px minmax(0, 1fr);
-        min-height: 100vh;
+        grid-template-columns: 260px minmax(0, 1fr);
+        min-height: 100dvh;
         transition: grid-template-columns 0.2s ease;
       }
 
@@ -169,7 +192,7 @@
       }
 
       .app.sidebar-collapsed {
-        grid-template-columns: 84px minmax(0, 1fr);
+        grid-template-columns: 80px minmax(0, 1fr);
       }
 
       .app.sidebar-collapsed .sidebar {
@@ -194,33 +217,26 @@
         top: 0;
         display: flex;
         flex-direction: column;
-        height: 100vh;
-        padding: 24px 20px;
+        height: 100dvh;
+        padding: 20px 16px;
         overflow: hidden;
         border-right: 1px solid var(--line);
-        background: var(--surface);
-        backdrop-filter: blur(18px);
+        background: var(--panel);
       }
 
       .brand {
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 2px 8px 20px;
+        padding: 0 6px 18px;
         border-bottom: 1px solid var(--line);
       }
 
       .brand-mark {
-        position: relative;
-        display: grid;
         width: 40px;
         height: 40px;
+        border-radius: 10px;
         flex: 0 0 auto;
-        place-items: center;
-        border-radius: 12px;
-        background: linear-gradient(145deg, #2b8bff, #0a4fae);
-        box-shadow: 0 8px 22px rgba(22, 119, 255, 0.26);
-        color: #ffffff;
       }
 
       .brand-copy {
@@ -233,30 +249,30 @@
       .brand-name {
         margin: 0;
         color: var(--ink);
-        font-size: 19px;
+        font-size: 18px;
         font-weight: 700;
         line-height: 1;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.03em;
         white-space: nowrap;
       }
 
       .nav {
         display: flex;
         flex-direction: column;
-        gap: 7px;
-        margin-top: 22px;
+        gap: 6px;
+        margin-top: 18px;
       }
 
       .nav-item {
         display: flex;
         width: 100%;
-        min-height: 44px;
+        min-height: 42px;
         align-items: center;
-        padding: 0 15px;
+        padding: 0 14px;
         border: 1px solid transparent;
         border-radius: 10px;
-        background: var(--nav-bg);
-        color: var(--nav);
+        background: transparent;
+        color: #71717a;
         font-size: 14px;
         font-weight: 500;
         line-height: 1.2;
@@ -266,7 +282,7 @@
       }
 
       .nav-item:disabled {
-        opacity: 0.65;
+        opacity: 0.55;
       }
 
       .nav-icon {
@@ -288,7 +304,7 @@
       }
 
       .app.sidebar-collapsed .nav-item {
-        min-height: 48px;
+        min-height: 46px;
         justify-content: center;
         padding: 0;
       }
@@ -309,67 +325,26 @@
         display: none;
       }
 
-      .canvas {
-        position: relative;
-        min-width: 0;
-        overflow: hidden;
-        background-image:
-          linear-gradient(rgba(22, 119, 255, 0.045) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(22, 119, 255, 0.045) 1px, transparent 1px);
-        background-size: 44px 44px;
-      }
-
-      .canvas::before {
-        position: absolute;
-        top: 72px;
-        right: 7%;
-        width: 340px;
-        height: 340px;
-        border: 1px solid rgba(22, 119, 255, 0.14);
-        border-radius: 50%;
-        box-shadow:
-          0 0 0 48px rgba(22, 119, 255, 0.025),
-          0 0 0 96px rgba(22, 119, 255, 0.018);
-        content: "";
-        pointer-events: none;
-      }
-
-      .canvas::after {
-        position: absolute;
-        right: -120px;
-        bottom: -150px;
-        width: 540px;
-        height: 540px;
-        border: 1px solid rgba(22, 119, 255, 0.09);
-        border-radius: 50%;
-        content: "";
-        pointer-events: none;
-      }
-
       .nav-item--enabled {
-        border-color: #dbe8fb;
-        background: #fbfdff;
-        color: #315f97;
+        color: #d4d4d8;
         cursor: pointer;
         transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
       }
 
       .nav-item--enabled:hover {
-        border-color: #bfd8ff;
-        background: var(--blue-soft);
-        color: var(--blue-deep);
+        background: var(--panel-2);
+        color: #ffffff;
       }
 
       .nav-item--enabled:focus-visible {
-        outline: 3px solid rgba(22, 119, 255, 0.25);
+        outline: 2px solid var(--blue);
         outline-offset: 2px;
       }
 
       .nav-item--active {
-        border-color: #c9ddff;
+        border-color: rgba(59, 130, 246, 0.35);
         background: var(--blue-soft);
-        box-shadow: inset 3px 0 0 var(--blue);
-        color: var(--blue-deep);
+        color: #93c5fd;
         font-weight: 700;
       }
 
@@ -384,9 +359,9 @@
         padding: 10px 12px;
         border: 1px solid var(--line);
         border-radius: 10px;
-        background: #f9fbff;
+        background: var(--panel-2);
         font-size: 11px;
-        color: #65758c;
+        color: var(--muted);
       }
 
       .session-email {
@@ -408,31 +383,30 @@
 
       .signout-btn {
         padding: 3px 8px;
-        border: 1px solid #dbe5f2;
+        border: 1px solid rgba(239, 68, 68, 0.35);
         border-radius: 6px;
-        background: #ffffff;
-        color: #b33a2b;
+        background: rgba(239, 68, 68, 0.12);
+        color: #fca5a5;
         font-size: 11px;
         font-weight: 700;
         cursor: pointer;
       }
 
       .signout-btn:hover {
-        background: #fff5f3;
-        border-color: #f7cbc4;
+        background: rgba(239, 68, 68, 0.22);
       }
 
       .sidebar-toggle {
         display: flex;
         width: 100%;
-        min-height: 40px;
+        min-height: 38px;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         padding: 0 12px;
         border: 1px solid var(--line);
         border-radius: 10px;
-        background: #fbfdff;
-        color: #718097;
+        background: var(--panel-2);
+        color: var(--muted);
         font-size: 12px;
         font-weight: 600;
         text-align: left;
@@ -442,9 +416,9 @@
       }
 
       .sidebar-toggle:hover {
-        border-color: #d3e2f7;
-        background: var(--blue-soft);
-        color: var(--blue-deep);
+        border-color: #3f3f46;
+        background: #222228;
+        color: var(--ink);
       }
 
       .sidebar-toggle-icon {
@@ -474,10 +448,17 @@
         display: none;
       }
 
+      .canvas {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
       .workspace {
         position: relative;
         z-index: 1;
-        padding: 34px 36px 42px;
+        padding: 28px 28px 36px;
       }
 
       .workspace[hidden] {
@@ -486,30 +467,30 @@
 
       .workspace-head {
         display: flex;
-        align-items: flex-end;
+        align-items: center;
         justify-content: space-between;
-        gap: 20px;
-        margin-bottom: 22px;
+        gap: 16px;
+        margin-bottom: 20px;
       }
 
       .workspace-title {
         margin: 0;
         color: var(--ink);
-        font-size: 28px;
+        font-size: 24px;
         font-weight: 700;
         line-height: 1.2;
-        letter-spacing: -0.025em;
+        letter-spacing: -0.02em;
       }
 
       .snapshot-badge {
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        padding: 7px 11px;
-        border: 1px solid #dfe7f1;
+        padding: 6px 11px;
+        border: 1px solid var(--line);
         border-radius: 999px;
-        background: #f7f9fc;
-        color: #718097;
+        background: var(--panel);
+        color: var(--muted);
         font-size: 12px;
         font-weight: 700;
         white-space: nowrap;
@@ -519,46 +500,46 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #9aa7b8;
+        background: #71717a;
         content: "";
       }
 
       .snapshot-badge--test {
-        border-color: #f0d59d;
-        background: #fff8e8;
-        color: #8a5b09;
+        border-color: rgba(245, 158, 11, 0.35);
+        background: rgba(245, 158, 11, 0.12);
+        color: #fcd34d;
       }
 
       .snapshot-badge--test::before {
-        background: #e0a325;
+        background: #f59e0b;
       }
 
       .snapshot-badge--live {
-        border-color: #ccebd8;
-        background: #eefaf2;
-        color: #237447;
+        border-color: rgba(34, 197, 94, 0.35);
+        background: rgba(34, 197, 94, 0.12);
+        color: #86efac;
       }
 
       .snapshot-badge--live::before {
-        background: #2c9a61;
+        background: #22c55e;
       }
 
       .table-panel {
         overflow: hidden;
-        border: 1px solid rgba(214, 226, 242, 0.95);
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 18px 45px rgba(39, 83, 145, 0.08);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--panel);
       }
 
       .snapshot-bar {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 20px;
-        padding: 14px 20px;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 14px 18px;
         border-bottom: 1px solid var(--line);
-        background: rgba(252, 254, 255, 0.96);
+        background: var(--panel);
       }
 
       .snapshot-actions {
@@ -587,10 +568,10 @@
         align-items: center;
         justify-content: center;
         padding: 0 13px;
-        border: 1px solid #dbe5f2;
+        border: 1px solid var(--line);
         border-radius: 8px;
-        background: #ffffff;
-        color: #315f97;
+        background: var(--panel-2);
+        color: var(--ink);
         font-size: 12px;
         font-weight: 700;
         white-space: nowrap;
@@ -600,20 +581,19 @@
 
       .snapshot-button:hover:not(:disabled),
       .mode-toggle:hover:not(:disabled) {
-        border-color: #bfd8ff;
-        background: var(--blue-soft);
-        color: var(--blue-deep);
+        border-color: #3f3f46;
+        background: #23232a;
       }
 
       .snapshot-button:disabled {
-        opacity: 0.6;
+        opacity: 0.55;
         cursor: not-allowed;
       }
 
       .mode-toggle[aria-pressed="true"] {
-        border-color: #c9ddff;
-        background: #eef5ff;
-        color: var(--blue-deep);
+        border-color: rgba(59, 130, 246, 0.45);
+        background: var(--blue-soft);
+        color: #93c5fd;
       }
 
       .snapshot-meta {
@@ -623,7 +603,7 @@
         align-items: center;
         justify-content: flex-end;
         gap: 6px 16px;
-        color: #8592a5;
+        color: var(--muted);
         font-size: 11px;
         text-align: right;
       }
@@ -635,7 +615,7 @@
       }
 
       .snapshot-message {
-        padding: 10px 20px;
+        padding: 10px 18px;
         border-bottom: 1px solid var(--line);
         font-size: 12px;
         font-weight: 600;
@@ -646,23 +626,24 @@
       }
 
       .snapshot-message--success {
-        background: #f1fbf5;
-        color: #237447;
+        background: rgba(34, 197, 94, 0.12);
+        color: #86efac;
       }
 
       .snapshot-message--error {
-        background: #fff5f3;
-        color: #b33a2b;
+        background: rgba(239, 68, 68, 0.12);
+        color: #fca5a5;
       }
 
       .toolbar {
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 20px;
-        padding: 18px 20px;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 16px 18px;
         border-bottom: 1px solid var(--line);
-        background: rgba(249, 252, 255, 0.9);
+        background: var(--panel);
       }
 
       .toolbar-controls {
@@ -680,7 +661,7 @@
       }
 
       .control-label {
-        color: #77859a;
+        color: var(--muted);
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.02em;
@@ -688,47 +669,46 @@
 
       .search-input,
       .status-select {
-        height: 38px;
-        border: 1px solid #dbe5f2;
+        height: 36px;
+        border: 1px solid var(--line);
         border-radius: 8px;
         outline: none;
-        background: #ffffff;
+        background: var(--panel-2);
         color: var(--ink);
         font-size: 13px;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        transition: border-color 0.15s ease;
       }
 
       .search-input {
-        width: 286px;
+        width: 280px;
         padding: 0 12px;
       }
 
       .search-input::placeholder {
-        color: #a3adbb;
+        color: #71717a;
       }
 
       .status-select {
         min-width: 140px;
-        padding: 0 34px 0 12px;
+        padding: 0 32px 0 12px;
         cursor: pointer;
       }
 
       .search-input:focus,
       .status-select:focus {
         border-color: var(--blue);
-        box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12);
       }
 
       .results-count {
-        padding-bottom: 10px;
-        color: #8995a7;
+        padding-bottom: 8px;
+        color: var(--muted);
         font-size: 12px;
         white-space: nowrap;
       }
 
       .table-scroll {
         overflow-x: auto;
-        scrollbar-color: #c8d7ea #f5f8fc;
+        scrollbar-color: #3f3f46 #111115;
         scrollbar-width: thin;
       }
 
@@ -744,13 +724,13 @@
         position: relative;
         padding: 0;
         border-bottom: 1px solid var(--line);
-        background: #f7faff;
+        background: #15151a;
         text-align: left;
       }
 
       .user-table th.is-index {
         padding: 12px 14px;
-        color: #65758c;
+        color: var(--muted);
         font-size: 12px;
         font-weight: 400;
         text-align: center;
@@ -766,7 +746,7 @@
         overflow: hidden;
         border: 0;
         background: transparent;
-        color: #65758c;
+        color: var(--muted);
         font-size: 12px;
         font-weight: 400;
         text-align: left;
@@ -781,13 +761,13 @@
       }
 
       .sort-button:hover {
-        background: #eef5ff;
-        color: var(--blue-deep);
+        background: var(--panel-2);
+        color: #ffffff;
       }
 
       .sort-arrow {
         flex: 0 0 auto;
-        color: #aeb9c8;
+        color: #71717a;
         font-size: 11px;
         line-height: 1;
       }
@@ -829,7 +809,7 @@
       .user-table th[aria-sort="descending"] .sort-button,
       .user-table th[aria-sort="ascending"] .sort-arrow,
       .user-table th[aria-sort="descending"] .sort-arrow {
-        color: var(--blue-deep);
+        color: #93c5fd;
       }
 
       .user-table th.is-numeric .sort-button {
@@ -838,10 +818,10 @@
       }
 
       .user-table tbody td {
-        padding: 14px;
+        padding: 13px 14px;
         overflow: hidden;
-        border-bottom: 1px solid #edf2f9;
-        color: #4b586d;
+        border-bottom: 1px solid #1f1f24;
+        color: #e4e4e7;
         text-overflow: ellipsis;
         vertical-align: middle;
       }
@@ -851,27 +831,27 @@
       }
 
       .user-table tbody tr:hover {
-        background: #f9fbff;
+        background: #16161b;
       }
 
       .index-cell {
-        color: #8592a5;
+        color: #71717a;
         font-variant-numeric: tabular-nums;
         text-align: center;
       }
 
       .user-id {
-        color: #22436d;
+        color: #d4d4d8;
         font-weight: 400;
         font-variant-numeric: tabular-nums;
       }
 
       .email-cell {
-        color: #315f97;
+        color: #93c5fd;
       }
 
       .missing-cell {
-        color: #9aa6b6;
+        color: #71717a;
       }
 
       .numeric {
@@ -880,51 +860,51 @@
       }
 
       .cost-value {
-        color: #14579d;
+        color: #86efac;
         font-weight: 400;
       }
 
       .status-pill {
         display: inline-flex;
         align-items: center;
-        padding: 4px 9px;
+        padding: 3px 9px;
         border: 1px solid transparent;
         border-radius: 999px;
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 700;
         line-height: 1.2;
       }
 
       .status-pill--active,
       .status-pill--resolved {
-        border-color: #ccebd8;
-        background: #eefaf2;
-        color: #237447;
+        border-color: rgba(34, 197, 94, 0.35);
+        background: rgba(34, 197, 94, 0.14);
+        color: #86efac;
       }
 
       .status-pill--trial,
       .status-pill--reviewed {
-        border-color: #d3e5ff;
-        background: #eef6ff;
-        color: #1261b8;
+        border-color: rgba(59, 130, 246, 0.35);
+        background: rgba(59, 130, 246, 0.16);
+        color: #93c5fd;
       }
 
       .status-pill--pending,
       .status-pill--new {
-        border-color: #f0dfbb;
-        background: #fff8e9;
-        color: #906216;
+        border-color: rgba(245, 158, 11, 0.35);
+        background: rgba(245, 158, 11, 0.16);
+        color: #fcd34d;
       }
 
       .status-pill--disabled {
-        border-color: #e2e7ee;
-        background: #f4f6f9;
-        color: #7c8797;
+        border-color: #3f3f46;
+        background: rgba(161, 161, 170, 0.14);
+        color: #a1a1aa;
       }
 
       .empty-cell {
-        padding: 38px 18px !important;
-        color: #8995a7 !important;
+        padding: 36px 18px !important;
+        color: var(--muted) !important;
         text-align: center;
       }
 
@@ -932,14 +912,14 @@
       .feedback-list {
         display: grid;
         gap: 12px;
-        padding: 18px 20px;
+        padding: 18px;
       }
 
       .feedback-card {
         padding: 14px 16px;
         border: 1px solid var(--line);
         border-radius: 12px;
-        background: #ffffff;
+        background: var(--panel-2);
       }
 
       .feedback-top {
@@ -953,7 +933,7 @@
 
       .feedback-meta {
         font-size: 12px;
-        color: #65758c;
+        color: var(--muted);
       }
 
       .feedback-body {
@@ -974,21 +954,27 @@
 
       .note-input {
         flex: 1 1 260px;
-        height: 34px;
+        height: 36px;
         padding: 0 10px;
-        border: 1px solid #dbe5f2;
+        border: 1px solid var(--line);
         border-radius: 8px;
+        background: var(--panel);
         font-size: 12px;
         color: var(--ink);
+        outline: none;
+      }
+
+      .note-input:focus {
+        border-color: var(--blue);
       }
 
       .save-btn {
-        height: 34px;
-        padding: 0 12px;
-        border: 1px solid #c9ddff;
+        height: 36px;
+        padding: 0 14px;
+        border: 1px solid rgba(59, 130, 246, 0.4);
         border-radius: 8px;
         background: var(--blue-soft);
-        color: var(--blue-deep);
+        color: #93c5fd;
         font-size: 12px;
         font-weight: 700;
         cursor: pointer;
@@ -997,6 +983,86 @@
       .save-btn:hover {
         background: var(--blue);
         color: #ffffff;
+      }
+
+      /* KOL 深色适配 */
+      .kol-tabs {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .kol-tab {
+        border: none;
+        background: transparent;
+        padding: 8px 14px;
+        font-weight: 600;
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      .kol-tab[aria-selected="true"] {
+        color: #93c5fd;
+        border-bottom: 2px solid var(--blue);
+      }
+
+      .kol-panel-box {
+        padding: 16px 18px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .kol-title {
+        margin: 0 0 6px 0;
+        color: var(--ink);
+      }
+
+      .kol-banner {
+        color: #fcd34d;
+        background: rgba(245, 158, 11, 0.12);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+
+      .kol-detail summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .kol-detail summary span {
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .kol-detail-body {
+        margin: 10px 0 0 0;
+        color: #d4d4d8;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .kol-demo-card {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: var(--panel-2);
+      }
+
+      .kol-demo-card-title {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .kol-demo-card-list {
+        margin-top: 8px;
+        display: grid;
+        gap: 6px;
+        color: #d4d4d8;
+        font-size: 13px;
       }
 
       .sr-only {
@@ -1013,16 +1079,16 @@
 
       @media (max-width: 1080px) {
         .app {
-          grid-template-columns: 238px minmax(0, 1fr);
+          grid-template-columns: 228px minmax(0, 1fr);
         }
 
         .sidebar {
-          padding-right: 16px;
-          padding-left: 16px;
+          padding-right: 14px;
+          padding-left: 14px;
         }
 
         .workspace {
-          padding: 28px 24px 36px;
+          padding: 24px 20px 32px;
         }
 
         .search-input {
@@ -1040,27 +1106,44 @@
           text-align: left;
         }
       }
+
+      @media (max-width: 640px) {
+        .auth-card {
+          padding: 20px 16px;
+        }
+
+        .workspace {
+          padding: 18px 14px 28px;
+        }
+
+        .search-input {
+          width: 100%;
+        }
+      }
     </style>
   </head>
   <body>
     <!-- 登录门禁 -->
     <section class="auth-gate" id="authGate" aria-label="Admin sign in">
       <form class="auth-card" id="loginForm">
-        <div class="auth-brand">
-          <img class="brand-mark" src="/admin/assets/app-icon.png" alt="" width="40" height="40" />
-          <div>
-            <h1 class="auth-title">AIR²Aim Admin</h1>
-            <p class="auth-sub">Supabase 管理员登录与白名单校验</p>
+        <div class="auth-top">
+          <div class="auth-brand">
+            <img class="brand-mark" src="/admin/assets/app-icon.png" alt="" width="40" height="40" />
+            <div>
+              <h1 class="auth-title">AIR²Aim Admin</h1>
+              <p class="auth-sub" id="authSub">Supabase 管理员登录与白名单校验</p>
+            </div>
           </div>
+          <button class="auth-lang-btn" id="authLangBtn" type="button">EN</button>
         </div>
 
-        <label class="auth-field">
-          <span class="control-label" for="loginEmail">管理员邮箱</span>
+        <label class="auth-field" for="loginEmail">
+          <span class="control-label" id="loginEmailLabel">管理员邮箱</span>
           <input class="auth-input" id="loginEmail" type="email" required autocomplete="email" placeholder="admin@air2aim.com" />
         </label>
 
-        <label class="auth-field">
-          <span class="control-label" for="loginPassword">密码</span>
+        <label class="auth-field" for="loginPassword">
+          <span class="control-label" id="loginPasswordLabel">密码</span>
           <input class="auth-input" id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" />
         </label>
 
@@ -1323,58 +1406,58 @@
           </header>
           <section class="table-panel" aria-label="KOL Rules">
             <div style="padding:12px 16px 0 16px;">
-              <div class="kol-tabs" role="tablist" aria-label="KOL Rules Tabs" style="display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid #d7dbe8;">
-                <button class="kol-tab" id="kolTab-en" role="tab" aria-selected="true" aria-controls="kolPanel-en" type="button" style="border:none; background:transparent; padding:8px 14px; font-weight:600; color:#1f2a4d; border-bottom:2px solid #1f2a4d;">EN</button>
-                <button class="kol-tab" id="kolTab-cn" role="tab" aria-selected="false" aria-controls="kolPanel-cn" type="button" style="border:none; background:transparent; padding:8px 14px; font-weight:600; color:#6b748d;">CN</button>
-                <button class="kol-tab" id="kolTab-demo" role="tab" aria-selected="false" aria-controls="kolPanel-demo" type="button" style="border:none; background:transparent; padding:8px 14px; font-weight:600; color:#6b748d;">KOL Admin Demo</button>
+              <div class="kol-tabs" role="tablist" aria-label="KOL Rules Tabs">
+                <button class="kol-tab" id="kolTab-en" role="tab" aria-selected="true" aria-controls="kolPanel-en" type="button">EN</button>
+                <button class="kol-tab" id="kolTab-cn" role="tab" aria-selected="false" aria-controls="kolPanel-cn" type="button">CN</button>
+                <button class="kol-tab" id="kolTab-demo" role="tab" aria-selected="false" aria-controls="kolPanel-demo" type="button">KOL Admin Demo</button>
               </div>
             </div>
             <div class="kol-panels">
-              <div id="kolPanel-en" role="tabpanel" aria-labelledby="kolTab-en" style="padding:16px 18px; display:grid; gap:12px;">
+              <div class="kol-panel-box" id="kolPanel-en" role="tabpanel" aria-labelledby="kolTab-en">
                 <div>
-                  <h3 style="margin:0 0 6px 0; color:#172033;">AIR²Aim Partner & Commission Framework</h3>
-                  <div style="color:#92400e; background:#fff7ed; border:1px solid #fde68a; padding:10px 12px; border-radius:8px;">Working Draft — Certain terms remain under discussion and do not constitute binding partnership commitments.</div>
+                  <h3 class="kol-title">AIR²Aim Partner & Commission Framework</h3>
+                  <div class="kol-banner">Working Draft — Certain terms remain under discussion and do not constitute binding partnership commitments.</div>
                 </div>
-                <details open>
-                  <summary style="cursor:pointer; font-weight:600; color:#172033;">R01 — User IDs & Referral Codes <span style="color:#6b748d; font-weight:500;">(Status: Principles Confirmed)</span></summary>
-                  <div style="margin:10px 0 0 0; color:#42506b;">Each user receives a permanent 16-digit user ID and a unique 8-character referral code. Referral codes are separate from paid activation codes.</div>
+                <details class="kol-detail" open>
+                  <summary>R01 — User IDs & Referral Codes <span>(Status: Principles Confirmed)</span></summary>
+                  <div class="kol-detail-body">Each user receives a permanent 16-digit user ID and a unique 8-character referral code. Referral codes are separate from paid activation codes.</div>
                 </details>
-                <details>
-                  <summary style="cursor:pointer; font-weight:600; color:#172033;">R03 — Six-Month Declining Commissions <span style="color:#6b748d; font-weight:500;">(Status: Discussed and Confirmed)</span></summary>
-                  <div style="margin:10px 0 0 0; color:#42506b;">Month 1: 35%. Month 2: 30%. Month 3: 25%. Month 4: 20%. Month 5: 15%. Month 6: 10%. Month 7 onward: 0%. Renewals do not extend the six-month commission window.</div>
+                <details class="kol-detail">
+                  <summary>R03 — Six-Month Declining Commissions <span>(Status: Discussed and Confirmed)</span></summary>
+                  <div class="kol-detail-body">Month 1: 35%. Month 2: 30%. Month 3: 25%. Month 4: 20%. Month 5: 15%. Month 6: 10%. Month 7 onward: 0%. Renewals do not extend the six-month commission window.</div>
                 </details>
               </div>
-              <div id="kolPanel-cn" role="tabpanel" aria-labelledby="kolTab-cn" style="display:none; padding:16px 18px; gap:12px;">
+              <div class="kol-panel-box" id="kolPanel-cn" role="tabpanel" aria-labelledby="kolTab-cn" style="display:none;">
                 <div>
-                  <h3 style="margin:0 0 6px 0; color:#172033;">AIR²Aim 合作伙伴与佣金框架草案</h3>
-                  <div style="color:#92400e; background:#fff7ed; border:1px solid #fde68a; padding:10px 12px; border-radius:8px;">内部商业规则草案，部分条款待定，不构成正式合作承诺。</div>
+                  <h3 class="kol-title">AIR²Aim 合作伙伴与佣金框架草案</h3>
+                  <div class="kol-banner">内部商业规则草案，部分条款待定，不构成正式合作承诺。</div>
                 </div>
-                <details open>
-                  <summary style="cursor:pointer; font-weight:600; color:#172033;">R01 — 用户编号与邀请码 <span style="color:#6b748d; font-weight:500;">（原则已确定）</span></summary>
-                  <div style="margin:10px 0 0 0; color:#42506b;">永久 16 位用户编号；唯一 8 位邀请码；推荐邀请码与付费激活码分离。</div>
+                <details class="kol-detail" open>
+                  <summary>R01 — 用户编号与邀请码 <span>（原则已确定）</span></summary>
+                  <div class="kol-detail-body">永久 16 位用户编号；唯一 8 位邀请码；推荐邀请码与付费激活码分离。</div>
                 </details>
-                <details>
-                  <summary style="cursor:pointer; font-weight:600; color:#172033;">R03 — 六个月递减佣金 <span style="color:#6b748d; font-weight:500;">（已讨论确认）</span></summary>
-                  <div style="margin:10px 0 0 0; color:#42506b;">第 1 月 35% 至第 6 月 10%，第 7 月起 0%，续费不延长六个月窗口。</div>
+                <details class="kol-detail">
+                  <summary>R03 — 六个月递减佣金 <span>（已讨论确认）</span></summary>
+                  <div class="kol-detail-body">第 1 月 35% 至第 6 月 10%，第 7 月起 0%，续费不延长六个月窗口。</div>
                 </details>
               </div>
-              <div id="kolPanel-demo" role="tabpanel" aria-labelledby="kolTab-demo" style="display:none; padding:16px 18px; gap:16px;">
+              <div class="kol-panel-box" id="kolPanel-demo" role="tabpanel" aria-labelledby="kolTab-demo" style="display:none;">
                 <div>
-                  <h3 style="margin:0 0 6px 0; color:#172033;">AIR²Aim Partner Dashboard Preview</h3>
-                  <div style="color:#dc2626; font-weight:600;">DEMO DATA — For Illustration Only</div>
+                  <h3 class="kol-title">AIR²Aim Partner Dashboard Preview</h3>
+                  <div style="color:#fca5a5; font-weight:600; font-size:13px;">DEMO DATA — For Illustration Only</div>
                 </div>
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:12px;">
-                  <div style="border:1px solid #d7dbe8; border-radius:10px; padding:12px 14px;">
-                    <div style="font-weight:600; color:#172033;">Overview (Demo)</div>
-                    <div style="margin-top:8px; display:grid; gap:6px; color:#42506b;">
+                  <div class="kol-demo-card">
+                    <div class="kol-demo-card-title">Overview (Demo)</div>
+                    <div class="kol-demo-card-list">
                       <div>Total Referrals: 128</div>
                       <div>Active Trials: 76</div>
                       <div>Paid Users: 24</div>
                     </div>
                   </div>
-                  <div style="border:1px solid #d7dbe8; border-radius:10px; padding:12px 14px;">
-                    <div style="font-weight:600; color:#172033;">Commission (Demo)</div>
-                    <div style="margin-top:8px; display:grid; gap:6px; color:#42506b;">
+                  <div class="kol-demo-card">
+                    <div class="kol-demo-card-title">Commission (Demo)</div>
+                    <div class="kol-demo-card-list">
                       <div>Estimated: $186.50</div>
                       <div>Pending: $92.40</div>
                       <div>Settled: $68.20</div>
@@ -1389,7 +1472,7 @@
     </div>
 
     <script>
-      // === 1. 替换为你的 Supabase 项目信息（仅用 anon public key）===
+      // === Supabase 项目信息（仅用 anon public key）===
       const SUPABASE_URL = 'https://lfeamcnozuicrofdpwwm.supabase.co'
       const SUPABASE_ANON_KEY = 'sb_publishable_b56uyFoPowyjQ_dj-8tO-w_tVffk_Jb'
 
@@ -1436,9 +1519,71 @@
       const loginPassword = document.getElementById('loginPassword')
       const loginSubmit = document.getElementById('loginSubmit')
       const authError = document.getElementById('authError')
+      const authSub = document.getElementById('authSub')
+      const loginEmailLabel = document.getElementById('loginEmailLabel')
+      const loginPasswordLabel = document.getElementById('loginPasswordLabel')
+      const authLangBtn = document.getElementById('authLangBtn')
+
       const adminApp = document.getElementById('adminApp')
       const adminEmailLabel = document.getElementById('adminEmailLabel')
       const signOutBtn = document.getElementById('signOutBtn')
+
+      // === 登录页语言自动检测（跟随浏览器/系统语言）与手动中英切换 ===
+      const AUTH_TEXT = {
+        zh: {
+          sub: 'Supabase 管理员登录与白名单校验',
+          email: '管理员邮箱',
+          password: '密码',
+          submit: '登录后台',
+          submitting: '验证中...',
+          btn: 'EN',
+          errConfig: '请先在代码顶部填写正确的 SUPABASE_URL 与 SUPABASE_ANON_KEY。',
+          errWhitelistCheck: '白名单校验失败: ',
+          errNotInWhitelist: '该账号不在 admin_users 管理员白名单中，已拒绝访问。',
+          errLoginFail: '登录失败',
+          errSessionFail: '会话校验失败'
+        },
+        en: {
+          sub: 'Supabase Admin Sign-In & Whitelist Check',
+          email: 'Admin Email',
+          password: 'Password',
+          submit: 'Sign In',
+          submitting: 'Signing in...',
+          btn: '中文',
+          errConfig: 'Please configure valid SUPABASE_URL and SUPABASE_ANON_KEY in code first.',
+          errWhitelistCheck: 'Whitelist check failed: ',
+          errNotInWhitelist: 'This account is not in the admin_users whitelist. Access denied.',
+          errLoginFail: 'Sign-in failed',
+          errSessionFail: 'Session verification failed'
+        }
+      }
+
+      function detectInitialLang() {
+        const saved = localStorage.getItem('air2aim_admin_lang')
+        if (saved === 'zh' || saved === 'en') return saved
+        const sysLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase()
+        return sysLang.startsWith('zh') ? 'zh' : 'en'
+      }
+
+      let adminLang = detectInitialLang()
+
+      function renderAuthLang(isSubmitting = false) {
+        const t = AUTH_TEXT[adminLang]
+        document.documentElement.lang = adminLang === 'zh' ? 'zh-CN' : 'en'
+        authSub.textContent = t.sub
+        loginEmailLabel.textContent = t.email
+        loginPasswordLabel.textContent = t.password
+        loginSubmit.textContent = isSubmitting ? t.submitting : t.submit
+        authLangBtn.textContent = t.btn
+      }
+
+      authLangBtn.addEventListener('click', () => {
+        adminLang = adminLang === 'zh' ? 'en' : 'zh'
+        localStorage.setItem('air2aim_admin_lang', adminLang)
+        renderAuthLang(loginSubmit.disabled)
+      })
+
+      renderAuthLang()
 
       const app = document.querySelector('.app')
       const sidebarToggle = document.getElementById('sidebarToggle')
@@ -1519,7 +1664,7 @@
           .maybeSingle()
 
         if (error) {
-          throw new Error(`白名单校验失败: ${error.message}`)
+          throw new Error(`${AUTH_TEXT[adminLang].errWhitelistCheck}${error.message}`)
         }
         return Boolean(data)
       }
@@ -1528,7 +1673,7 @@
         const isAllowed = await verifyAdminWhitelist(session.user)
         if (!isAllowed) {
           await supabaseClient.auth.signOut()
-          throw new Error('该账号不在 admin_users 管理员白名单中，已拒绝访问。')
+          throw new Error(AUTH_TEXT[adminLang].errNotInWhitelist)
         }
         hideAuthError()
         authGate.hidden = true
@@ -1549,11 +1694,11 @@
         e.preventDefault()
         hideAuthError()
         if (!supabaseClient) {
-          showAuthError('请先在代码顶部填写正确的 SUPABASE_URL 与 SUPABASE_ANON_KEY。')
+          showAuthError(AUTH_TEXT[adminLang].errConfig)
           return
         }
         loginSubmit.disabled = true
-        loginSubmit.textContent = '验证中...'
+        renderAuthLang(true)
         try {
           const { data, error } = await supabaseClient.auth.signInWithPassword({
             email: loginEmail.value.trim(),
@@ -1562,10 +1707,10 @@
           if (error) throw error
           await enterAuthenticatedAdmin(data.session)
         } catch (err) {
-          exitToLoginGate(err instanceof Error ? err.message : '登录失败')
+          exitToLoginGate(err instanceof Error ? err.message : AUTH_TEXT[adminLang].errLoginFail)
         } finally {
           loginSubmit.disabled = false
-          loginSubmit.textContent = '登录后台'
+          renderAuthLang(false)
         }
       })
 
@@ -2151,12 +2296,8 @@
         tab.addEventListener('click', () => {
           kolTabs.forEach((t) => {
             t.setAttribute('aria-selected', 'false')
-            t.style.color = '#6b748d'
-            t.style.borderBottom = 'none'
           })
           tab.setAttribute('aria-selected', 'true')
-          tab.style.color = '#1f2a4d'
-          tab.style.borderBottom = '2px solid #1f2a4d'
           const targetId = tab.getAttribute('aria-controls')
           kolPanels.forEach((panel) => {
             panel.style.display = panel.id === targetId ? 'grid' : 'none'
@@ -2206,7 +2347,7 @@
 
       ;(async () => {
         if (!supabaseClient) {
-          exitToLoginGate('请在代码中配置 SUPABASE_URL 与 SUPABASE_ANON_KEY 后再使用登录功能。')
+          exitToLoginGate(AUTH_TEXT[adminLang].errConfig)
           return
         }
         const { data } = await supabaseClient.auth.getSession()
@@ -2214,7 +2355,7 @@
           try {
             await enterAuthenticatedAdmin(data.session)
           } catch (err) {
-            exitToLoginGate(err instanceof Error ? err.message : '会话校验失败')
+            exitToLoginGate(err instanceof Error ? err.message : AUTH_TEXT[adminLang].errSessionFail)
           }
         } else {
           exitToLoginGate()
