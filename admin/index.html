@@ -62,7 +62,10 @@
         display: grid;
         grid-template-columns: minmax(420px, 480px) minmax(0, 1fr);
         min-height: 100dvh;
-        background: #09090b;
+        background:
+          radial-gradient(circle at 78% 18%, rgba(59, 130, 246, 0.14), transparent 48%),
+          radial-gradient(circle at 12% 92%, rgba(37, 99, 235, 0.08), transparent 46%),
+          #09090b;
       }
 
       .auth-gate[hidden] {
@@ -75,10 +78,7 @@
         flex-direction: column;
         justify-content: space-between;
         padding: 28px 44px 32px;
-        border-right: 1px solid var(--line);
-        background:
-          radial-gradient(circle at 18% 0%, rgba(59, 130, 246, 0.08), transparent 46%),
-          #09090b;
+        background: transparent;
       }
 
       .auth-header-bar {
@@ -136,43 +136,13 @@
         padding: 24px 0;
       }
 
-      .auth-status-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 4px 10px;
-        margin-bottom: 16px;
-        border: 1px solid rgba(59, 130, 246, 0.28);
-        border-radius: 999px;
-        background: rgba(59, 130, 246, 0.09);
-        color: #93c5fd;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-      }
-
-      .auth-status-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #3b82f6;
-        box-shadow: 0 0 8px #3b82f6;
-      }
-
       .auth-title {
-        margin: 0;
+        margin: 0 0 6px;
         font-size: 28px;
         font-weight: 700;
         letter-spacing: 0.04em;
         line-height: 1.2;
         color: var(--ink);
-      }
-
-      .auth-sub {
-        margin: 8px 0 0;
-        font-size: 13px;
-        line-height: 1.55;
-        color: var(--muted);
       }
 
       .auth-field {
@@ -316,9 +286,7 @@
         justify-content: center;
         padding: 48px 56px;
         overflow: hidden;
-        background:
-          radial-gradient(circle at 72% 24%, rgba(59, 130, 246, 0.14), transparent 46%),
-          #0b0b0e;
+        background: transparent;
       }
 
       .auth-right::before {
@@ -1460,13 +1428,7 @@
 
         <!-- novalidate 交由自定义全语言校验，杜绝浏览器混合语言原生气泡 -->
         <form class="auth-form-wrap" id="loginForm" novalidate>
-          <div class="auth-status-pill">
-            <span class="auth-status-dot" aria-hidden="true"></span>
-            <span id="authStatusBadge">RESTRICTED · ADMIN WHITELIST</span>
-          </div>
-
           <h1 class="auth-title" id="authTitle">CONSOLE</h1>
-          <p class="auth-sub" id="authSub">Access AIR²Aim operational telemetry, user metrics, and feedback workflows.</p>
 
           <label class="auth-field" for="loginEmail" aria-label="Admin Email">
             <div class="auth-input-shell">
@@ -1986,9 +1948,7 @@
       const I18N = {
         zh: {
           langSwitch: 'EN',
-          authBadge: '管理员白名单验证',
           authTitle: '控制台',
-          authSub: '使用授权管理员账号访问 AIR²Aim 核心运营数据与反馈系统。',
           emailPlaceholder: '请输入管理员邮箱',
           pwdPlaceholder: '请输入访问密码',
           submit: '登录',
@@ -2105,9 +2065,7 @@
         },
         en: {
           langSwitch: '中文',
-          authBadge: 'RESTRICTED · ADMIN WHITELIST',
           authTitle: 'CONSOLE',
-          authSub: 'Access AIR²Aim operational telemetry, user metrics, and feedback workflows.',
           emailPlaceholder: 'admin@air2aim.com',
           pwdPlaceholder: 'Enter your password',
           submit: 'Sign in',
@@ -2278,9 +2236,7 @@
         kolLangBtn.textContent = t.langSwitch
 
         // 登录页左侧
-        document.getElementById('authStatusBadge').textContent = t.authBadge
         document.getElementById('authTitle').textContent = t.authTitle
-        document.getElementById('authSub').textContent = t.authSub
         loginEmail.placeholder = t.emailPlaceholder
         loginPassword.placeholder = t.pwdPlaceholder
         loginSubmit.textContent = isSubmitting ? t.submitting : t.submit
