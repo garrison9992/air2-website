@@ -1,10 +1,14 @@
 {
-  "latestVersion": "1.0.76",
+  "latestVersion": "2.0.79",
+  "versionCode": 79,
+  "downloadUrl": "https://github.com/garrison9992/air2-website/releases/download/2.0.79/AIR2Aim_v2.0.79_79_release.apk",
+  "size": 5190966,
+  "sha256": "DD833D5D6EC5AF171390AF65602570E4F13DE29ABFEDC5BAFC3E7884DCFF53F5",
   "notes": {
-    "zh": "优化语音识别，提升系统稳定性。",
-    "en": "Improved speech recognition and overall system stability.",
-    "ru": "Улучшено распознавание речи и повышена стабильность системы.",
-    "fr": "Amélioration de la reconnaissance vocale et de la stabilité du système.",
-    "es": "Mejora del reconocimiento de voz y de la estabilidad del sistema."
+    "zh": "新增应用内版本升级功能。",
+    "en": "Added in-app update functionality.",
+    "ru": "Добавлена функция обновления внутри приложения.",
+    "fr": "Ajout de la fonction de mise à jour intégrée.",
+    "es": "Se añadió la función de actualización dentro de la aplicación."
   }
 }
