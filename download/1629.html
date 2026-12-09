@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AIR²Aim 语音识别测试 — 下载与说明</title>
+    <style>
+        :root {
+            --bg-base: #0e1015;
+            --card-bg: rgba(24, 27, 35, 0.88);
+            --card-border: rgba(255, 255, 255, 0.14);
+            --text-primary: #f8fafc;
+            --text-secondary: rgba(248, 250, 252, 0.78);
+            --text-muted: rgba(248, 250, 252, 0.52);
+            --accent-blue: #3b82f6;
+            --accent-blue-hover: #2563eb;
+            --accent-ok: #34d399;
+            --accent-warn: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.16), transparent 42%),
+                radial-gradient(circle at 85% 82%, rgba(99, 102, 241, 0.12), transparent 45%);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Inter, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 微信内置浏览器引导遮罩 */
+        .wechat-guide-mask {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(8, 10, 14, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 20px 22px;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .wechat-guide-mask.is-visible {
+            display: flex;
+        }
+
+        .wechat-arrow {
+            font-size: 2.2rem;
+            line-height: 1;
+            color: #60a5fa;
+            margin-right: 10px;
+            animation: bounceUpRight 1.1s infinite ease-in-out;
+        }
+
+        @keyframes bounceUpRight {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(4px, -6px); }
+        }
+
+        .wechat-guide-box {
+            width: 100%;
+            max-width: 440px;
+            margin: 14px auto 0 auto;
+            background: rgba(30, 34, 45, 0.96);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .wechat-guide-box h3 {
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .wechat-guide-box p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .wechat-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 0.92rem;
+            color: #ffffff;
+        }
+
+        .wechat-steps li {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 9px 12px;
+        }
+
+        .wechat-dismiss-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            padding: 8px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px 16px 40px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 2px;
+        }
+
+        .brand {
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        .badge-date {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .hero-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 22px 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-card h1 {
+            font-size: clamp(1.42rem, 5vw, 1.8rem);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .hero-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 18px;
+        }
+
+        .download-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--accent-blue);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 13px 18px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-blue-hover);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.99);
+        }
+
+        .btn-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding: 10px 14px;
+            border-radius: 10px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.38);
+            color: #ffffff;
+        }
+
+        .file-meta {
+            margin-top: 10px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .step-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+        }
+
+        .step-list li {
+            padding-left: 2px;
+        }
+
+        .step-list strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .badge-send {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.22);
+            border: 1px solid rgba(96, 165, 250, 0.55);
+            color: #93c5fd;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 1px 8px;
+            border-radius: 6px;
+        }
+
+        /* 朗读测试文本卡片 */
+        .script-box {
+            margin-top: 12px;
+            background: rgba(10, 12, 18, 0.72);
+            border: 1px solid rgba(96, 165, 250, 0.32);
+            border-radius: 12px;
+            padding: 15px 16px;
+        }
+
+        .script-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .script-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #93c5fd;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+            font-size: 0.76rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #ffffff;
+        }
+
+        .copy-btn.copied {
+            border-color: var(--accent-ok);
+            color: var(--accent-ok);
+        }
+
+        .script-content {
+            font-size: 1.02rem;
+            line-height: 1.75;
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .script-content p + p {
+            margin-top: 12px;
+        }
+
+        .repeat-notes {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+        }
+
+        .highlight-tip {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.32);
+            color: #fef3c7;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            margin-top: 6px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 微信内置浏览器拦截引导 -->
+    <div class="wechat-guide-mask" id="wechatGuideMask" role="dialog" aria-modal="true" aria-labelledby="wechatGuideTitle">
+        <div class="wechat-arrow">↗</div>
+        <div class="wechat-guide-box">
+            <h3 id="wechatGuideTitle">请使用手机浏览器打开本页面</h3>
+            <p>微信内置浏览器会限制直接下载 APK 安装包，请按以下步骤操作：</p>
+            <ul class="wechat-steps">
+                <li>1、点击微信右上角的 <strong>...</strong></li>
+                <li>2、选择：<strong>在浏览器打开</strong>（或“用默认浏览器打开”）</li>
+                <li>3、在浏览器中点击蓝色 <strong>下载按钮</strong></li>
+            </ul>
+            <button type="button" class="wechat-dismiss-btn" id="dismissWechatMask">我已在外部浏览器中，关闭提示</button>
+        </div>
+    </div>
+
+    <main class="container">
+        <header class="topbar">
+            <a href="https://air2aim.com/" class="brand">AIR²Aim</a>
+            <span class="badge-date">2026/12/09</span>
+        </header>
+
+        <section class="hero-card">
+            <h1>AIR²Aim 语音识别测试</h1>
+            <p class="hero-desc">本次测试主要验证中国境内网络环境下的语音识别速度和稳定性。</p>
+
+            <div class="download-group">
+                <a class="btn-primary" id="primaryDownloadBtn" href="https://air2aim.com/download/AIR2Aim_079_20261209_1629.apk" download="AIR2Aim_079_20261209_1629.apk">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>下载测试版 APK（079）</span>
+                </a>
+
+                <a class="btn-secondary" id="backupDownloadBtn" href="https://raw.githubusercontent.com/garrison9992/air2-website/main/download/AIR2Aim_079_20261209_1629.apk" download="AIR2Aim_079_20261209_1629.apk">
+                    <span>备用下载通道（GitHub 直链）</span>
+                </a>
+            </div>
+            <div class="file-meta">安装包：AIR2Aim_079_20261209_1629.apk</div>
+        </section>
+
+        <section class="section-card">
+            <h2 class="section-title">一、 请用手机浏览器打开本链接</h2>
+            <ul class="step-list">
+                <li>1、点击微信右上角的 <strong>...</strong></li>
+                <li>2、选择：<strong>用浏览器打开</strong></li>
+                <li>3、点击下载按钮</li>
+            </ul>
+        </section>
+
+        <section class="section-card">
+            <h2 class="section-title">二、测试步骤</h2>
+            <ul class="step-list">
+                <li>1. 下载并安装 APK，如出现安装警示，请确认安装。</li>
+                <li>2. 使用提供的<strong>“账号电邮”</strong>和<strong>“密码”</strong>登录，无需注册。</li>
+                <li>3. 按住麦克风按钮，朗读下面的文字，说完后松手。</li>
+                <li>4. 观察文字回显是否快速、准确、完整。</li>
+                <li>5. 进入 <strong>Diagnosis/诊断</strong> 页面，点击蓝色 <span class="badge-send">发送/Send</span> 按钮，显示发送成功即可。</li>
+                <li>6、测试文本：</li>
+            </ul>
+
+            <div class="script-box">
+                <div class="script-header">
+                    <span class="script-tag">请按住麦克风朗读以下内容</span>
+                    <button type="button" class="copy-btn" id="copyScriptBtn">复制文本</button>
+                </div>
+                <div class="script-content" id="testScriptText">
+                    <p>我们准备星期六上午九点出发，到附近的一个小镇。<br>那里有一家新开的餐厅，据说环境不错，人均消费大约八十五元。</p>
+                    <p>请提醒我，星期五下午五点四十五分，提前确认天气和出行安排。<br>以上内容全部记录完毕，请确认最后一句。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2 class="section-title">三、 重复测试</h2>
+            <div class="repeat-notes">
+                <p>每次测试结束后，从手机最近任务中关闭 APP，再重新打开，重复上述操作。</p>
+                <p>建议测试 <strong>3～5 次</strong>，有条件的话分别使用 <strong>Wi-Fi</strong> 和 <strong>手机移动网络</strong> 测试。</p>
+                <div class="highlight-tip">
+                    无论：识别成功、失败，或等待时间过长，都请点击 <strong>Send</strong> 发送诊断日志。
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div>测试日期：2026/12/09 · 技术支持：<a href="mailto:support@air2aim.com">support@air2aim.com</a></div>
+            <div>AIR²Aim · Anna Intelligence Recorder & Reminder</div>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            const ua = navigator.userAgent || '';
+            const isWeChat = /MicroMessenger/i.test(ua);
+            const wechatMask = document.getElementById('wechatGuideMask');
+            const dismissBtn = document.getElementById('dismissWechatMask');
+            const primaryBtn = document.getElementById('primaryDownloadBtn');
+            const backupBtn = document.getElementById('backupDownloadBtn');
+            const copyBtn = document.getElementById('copyScriptBtn');
+
+            if (isWeChat && wechatMask) {
+                wechatMask.classList.add('is-visible');
+            }
+
+            if (dismissBtn && wechatMask) {
+                dismissBtn.addEventListener('click', function () {
+                    wechatMask.classList.remove('is-visible');
+                });
+            }
+
+            function interceptIfWeChat(e) {
+                if (/MicroMessenger/i.test(navigator.userAgent || '')) {
+                    e.preventDefault();
+                    if (wechatMask) {
+                        wechatMask.classList.add('is-visible');
+                    }
+                }
+            }
+
+            if (primaryBtn) primaryBtn.addEventListener('click', interceptIfWeChat);
+            if (backupBtn) backupBtn.addEventListener('click', interceptIfWeChat);
+
+            if (copyBtn) {
+                copyBtn.addEventListener('click', async function () {
+                    const text = [
+                        '我们准备星期六上午九点出发，到附近的一个小镇。',
+                        '那里有一家新开的餐厅，据说环境不错，人均消费大约八十五元。',
+                        '',
+                        '请提醒我，星期五下午五点四十五分，提前确认天气和出行安排。',
+                        '以上内容全部记录完毕，请确认最后一句。'
+                    ].join('\n');
+
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        copyBtn.textContent = '已复制';
+                        copyBtn.classList.add('copied');
+                        setTimeout(function () {
+                            copyBtn.textContent = '复制文本';
+                            copyBtn.classList.remove('copied');
+                        }, 2000);
+                    } catch (err) {
+                        const range = document.createRange();
+                        const target = document.getElementById('testScriptText');
+                        if (target) {
+                            range.selectNodeContents(target);
+                            const sel = window.getSelection();
+                            sel.removeAllRanges();
+                            sel.addRange(range);
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
