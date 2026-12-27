@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yerevan Chinese Speaking Club | 埃里温中文练习小组</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #faf7f2;
+      --card-bg: #fffdf9;
+      --ink-dark: #2c241e;
+      --ink-muted: #5c5046;
+      --accent-red: #8c2d25;
+      --accent-gold: #b08d57;
+      --border-soft: #e6ddd0;
+      --shadow-card: 0 12px 36px rgba(44, 36, 30, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Armenian', -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      line-height: 1.85;
+      min-height: 100vh;
+      padding: 36px 16px 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 背景古典石柱/廊柱暗纹 SVG */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='240' viewBox='0 0 120 240'%3E%3Cg fill='none' stroke='%23d4c6b0' stroke-width='1'%3E%3Cline x1='24' y1='0' x2='24' y2='240'/%3E%3Cline x1='34' y1='0' x2='34' y2='240'/%3E%3Cline x1='44' y1='0' x2='44' y2='240'/%3E%3Cline x1='54' y1='0' x2='54' y2='240'/%3E%3Cline x1='64' y1='0' x2='64' y2='240'/%3E%3Cpath d='M16 0 L72 0 L68 12 L20 12 Z' stroke='%23c8b79e'/%3E%3Cpath d='M16 240 L72 240 L68 228 L20 228 Z' stroke='%23c8b79e'/%3E%3Cline x1='96' y1='0' x2='96' y2='240' opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 240px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 顶部语言切换栏 */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 6px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: 0 2px 10px rgba(44, 36, 30, 0.04);
+      backdrop-filter: blur(6px);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.03em;
+    }
+
+    .lang-btn:hover {
+      color: var(--accent-red);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(140, 45, 37, 0.25);
+    }
+
+    /* 信函主体卡片 */
+    .letter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 52px 56px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold), var(--accent-red));
+      border-radius: 12px 12px 0 0;
+    }
+
+    /* 固定抬头区 */
+    .letterhead {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 32px;
+    }
+
+    .logo-wrap {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent-gold);
+      background: #f3ede2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(176, 141, 87, 0.18);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-dark);
+      font-family: 'Noto Serif SC', serif;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .logo-fallback .ch {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .logo-fallback .en {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--accent-red);
+      margin-top: 2px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-en {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-zh {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 16px;
+      color: var(--accent-red);
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+
+    /* 收件人信息 */
+    .recipient-line {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    /* 主标题：始终保留中文作为视觉焦点 */
+    .hero-block {
+      margin-bottom: 30px;
+      padding: 18px 22px;
+      background: #f8f3ea;
+      border-left: 4px solid var(--accent-red);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .hero-zh {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--accent-red);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* 正文排版 */
+    .salutation {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--ink-dark);
+    }
+
+    p {
+      margin-bottom: 16px;
+      font-size: 15.5px;
+      color: #362d26;
+      text-align: justify;
+    }
+
+    h2.section-title {
+      font-family: 'Noto Serif SC', 'Playfair Display', 'Noto Sans Armenian', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-red);
+      margin: 28px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2.section-title::before {
+      content: "◆";
+      font-size: 10px;
+      color: var(--accent-gold);
+    }
+
+    /* 署名区 */
+    .signature-block {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .sign-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 6px;
+    }
+
+    .sign-meta {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.8;
+    }
+
+    .sign-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent-red);
+    }
+
+    .sign-meta a:hover {
+      border-bottom-style: solid;
+    }
+
+    /* 底部操作区 */
+    .print-bar {
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    .print-btn {
+      background: transparent;
+      border: 1px solid var(--accent-gold);
+      color: var(--ink-muted);
+      font-size: 13px;
+      padding: 7px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--accent-gold);
+      color: #fff;
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 640px) {
+      body {
+        padding: 18px 10px 40px;
+      }
+      .letter-card {
+        padding: 32px 22px;
+      }
+      .letterhead {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+      }
+      .hero-zh {
+        font-size: 22px;
+      }
+      p {
+        text-align: left;
+      }
+    }
+
+    /* 打印 / 导出 PDF 优化 */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      body::before,
+      .top-bar,
+      .print-bar {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+      }
+      .letter-card {
+        border: none;
+        box-shadow: none;
+        padding: 20px 28px;
+      }
+      .letter-card::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部四语切换按钮 -->
+    <div class="top-bar">
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button class="lang-btn" data-lang="hy" onclick="window.setLanguage('hy', true)">HY</button>
+        <button class="lang-btn" data-lang="ru" onclick="window.setLanguage('ru', true)">RU</button>
+        <button class="lang-btn" data-lang="en" onclick="window.setLanguage('en', true)">EN</button>
+        <button class="lang-btn" data-lang="zh" onclick="window.setLanguage('zh', true)">ZH</button>
+      </div>
+    </div>
+
+    <!-- 单页信函主体 -->
+    <main class="letter-card">
+      <!-- 固定抬头（不随语言切换） -->
+      <header class="letterhead">
+        <div class="logo-wrap">
+          <img
+            src="./ycc_logo.webp"
+            alt="Yerevan Chinese Speaking Club Logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="logo-fallback">
+            <span class="ch">中文</span>
+            <span class="en">SPEAK</span>
+          </div>
+        </div>
+        <div class="brand-titles">
+          <div class="brand-en">Yerevan Chinese Speaking Club</div>
+          <div class="brand-zh">埃里温中文练习小组</div>
+        </div>
+      </header>
+
+      <!-- 收件人 -->
+      <div class="recipient-line" id="txt-recipient"></div>
+
+      <!-- 主标题（中文主标题固定，副标题随语言切换） -->
+      <section class="hero-block">
+        <div class="hero-zh">从一本书开始说中文</div>
+        <div class="hero-sub" id="txt-hero-sub"></div>
+      </section>
+
+      <!-- 称呼与开场白 -->
+      <div class="salutation" id="txt-salutation"></div>
+      <p id="txt-intro"></p>
+
+      <!-- 关于我们 -->
+      <h2 class="section-title" id="txt-about-title"></h2>
+      <p id="txt-about-p1"></p>
+      <p id="txt-about-p2"></p>
+      <p id="txt-about-p3"></p>
+
+      <!-- 此次来访的目的 -->
+      <h2 class="section-title" id="txt-purpose-title"></h2>
+      <p id="txt-purpose-p1"></p>
+      <p id="txt-purpose-p2"></p>
+      <p id="txt-purpose-p3"></p>
+
+      <!-- 署名 -->
+      <footer class="signature-block">
+        <div class="sign-name" id="txt-sign-name"></div>
+        <div class="sign-meta">
+          <div><a href="mailto:yaesansay@proton.me">yaesansay@proton.me</a> · <a href="tel:+37495839992">+374 95 83 9992</a> (WhatsApp)</div>
+          <div id="txt-date"></div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- 打印 / 导出 PDF 按钮 -->
+    <div class="print-bar">
+      <button class="print-btn" id="btn-print" onclick="window.print()">打印 / 导出 PDF</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'ycc_lang';
+      const SUPPORTED = ['hy', 'ru', 'en', 'zh'];
+
+      const CONTENT = {
+        zh: {
+          recipient: '致：亚美尼亚国家儿童图书馆（Khnko Aper National Children’s Library）馆长及外文馆藏服务部「汉语角」负责人',
+          heroSub: '',
+          salutation: '尊敬的馆方同仁：',
+          intro: '您好！我是 Garrison，生活在埃里温，母语是中文。此前到访贵馆时，我注意到了「汉语角」的标识。很想请教，贵馆目前有哪些中文读物和活动，适合想练习中文的读者？',
+          aboutTitle: '关于我们',
+          aboutP1: '最近，我在埃里温发起了一个公益性质的中文口语练习小组（Yerevan Chinese Speaking Club）。',
+          aboutP2: '成立初衷，是希望为正在学习中文的朋友创造更多在日常生活中使用中文的机会。不论中文水平高低，大家都可以在轻松、友好的氛围中大胆开口，在交流与欢笑中共同进步。',
+          aboutP3: '同时，我们也希望以语言为桥梁，增进彼此对中国、亚美尼亚及东亚其他地区文化的了解，让语言练习成为一次双向的文化交流。',
+          purposeTitle: '此次来访的目的',
+          purposeP1: '我想借这次拜访，了解贵馆「汉语角」目前有哪些中文读物和交流活动，以及读者在学习和使用中文时有哪些需求。',
+          purposeP2: '如果方便，能否请您引荐负责「汉语角」的同事？我希望听听馆方的想法，也想请教，贵馆是否欢迎成年中文学习者参与交流，以及我作为一名中文母语志愿者，有哪些可以帮忙的地方。',
+          purposeP3: '感谢您抽出时间，期待有机会与您当面交流。',
+          signName: 'Garrison｜埃里温中文练习小组发起人、志愿主持人',
+          date: '2026年12月27日',
+          printBtn: '打印 / 导出 PDF'
+        },
+        en: {
+          recipient: 'To: Director of Khnko Aper National Children’s Library & Head of the "Chinese Corner" (Foreign Literature Department)',
+          heroSub: 'Starting to Speak Chinese from a Single Book',
+          salutation: 'Dear Library Colleagues,',
+          intro: 'Hello! My name is Garrison. I live in Yerevan and am a native Chinese speaker. During a previous visit to your library, I noticed the sign for the "Chinese Corner." I would love to ask what Chinese books and activities are currently available for readers who wish to practice Chinese.',
+          aboutTitle: 'About Us',
+          aboutP1: 'Recently, I started a non-profit Chinese speaking practice group in Yerevan (Yerevan Chinese Speaking Club).',
+          aboutP2: 'Our goal is to create more opportunities for Chinese learners to use the language in everyday life. Regardless of proficiency level, everyone can speak freely in a relaxed, friendly atmosphere and improve together through conversation and laughter.',
+          aboutP3: 'At the same time, we hope to use language as a bridge to deepen mutual understanding of Chinese, Armenian, and other East Asian cultures, turning language practice into a genuine two-way cultural exchange.',
+          purposeTitle: 'Purpose of This Visit',
+          purposeP1: 'I would like to take this opportunity to learn about the Chinese reading materials and exchange activities currently offered at your "Chinese Corner," as well as the needs of readers who are learning and using Chinese.',
+          purposeP2: 'If convenient, could you kindly introduce me to the colleague in charge of the "Chinese Corner"? I would love to hear the library’s thoughts, ask whether adult Chinese learners are welcome to join activities, and learn how I might help as a native Chinese-speaking volunteer.',
+          purposeP3: 'Thank you for your time. I look forward to the opportunity to speak with you in person.',
+          signName: 'Garrison | Founder & Volunteer Host, Yerevan Chinese Speaking Club',
+          date: 'December 27, 2026',
+          printBtn: 'Print / Save as PDF'
+        },
+        ru: {
+          recipient: 'Кому: Директору Национальной детской библиотеки имени Хнко Апера и руководителю «Китайского уголка» отдела иностранной литературы',
+          heroSub: 'Начнём говорить по-китайски с одной книги',
+          salutation: 'Уважаемые сотрудники библиотеки,',
+          intro: 'Здравствуйте! Меня зовут Гаррисон (Garrison), я живу в Ереване, и китайский язык — мой родной. Во время предыдущего посещения вашей библиотеки я заметил вывеску «Китайский уголок». Хотелось бы узнать, какие книги на китайском языке и мероприятия сейчас доступны для читателей, желающих практиковать китайский.',
+          aboutTitle: 'О нас',
+          aboutP1: 'Недавно я основал в Ереване некоммерческий клуб разговорной практики китайского языка (Yerevan Chinese Speaking Club).',
+          aboutP2: 'Наша цель — создать больше возможностей для тех, кто изучает китайский, использовать язык в повседневной жизни. Независимо от уровня владения языком, каждый может свободно говорить в непринуждённой и дружеской атмосфере, развиваясь вместе через общение и улыбки.',
+          aboutP3: 'Кроме того, мы хотим, чтобы язык стал мостом для лучшего понимания культур Китая, Армении и других стран Восточной Азии, превращая языковую практику в искренний двусторонний культурный обмен.',
+          purposeTitle: 'Цель этого визита',
+          purposeP1: 'Я хотел бы воспользоваться возможностью и узнать, какие книги на китайском языке и разговорные мероприятия сейчас проводятся в вашем «Китайском уголке», а также каковы потребности читателей в изучении и практике китайского языка.',
+          purposeP2: 'Если это удобно, не могли бы вы познакомить меня с коллегой, отвечающим за «Китайский уголок»? Мне хотелось бы услышать мнение библиотеки, уточнить, могут ли взрослые изучающие китайский участвовать во встречах, и узнать, чем я могу быть полезен как волонтёр — носитель языка.',
+          purposeP3: 'Благодарю вас за уделённое время. Буду рад возможности пообщаться с вами лично.',
+          signName: 'Garrison | Основатель и волонтёр-ведущий, Yerevan Chinese Speaking Club',
+          date: '27 декабря 2026 г.',
+          printBtn: 'Печать / Сохранить в PDF'
+        },
+        hy: {
+          recipient: 'Ում՝ Խնկո Ապոր անվան ազգային մանկական գրադարանի տնօրենին և օտարալեզու գրականության բաժնի «Չինական անկյուն» ծրագրի պատասխանատուին',
+          heroSub: 'Սկսենք խոսել չինարեն մեկ գրքից',
+          salutation: 'Հարգելի գործընկերներ,',
+          intro: 'Բարև Ձեզ։ Ես Գարիսոնն եմ (Garrison), ապրում եմ Երևանում, և չինարենն իմ մայրենի լեզուն է։ Գրադարան իմ նախորդ այցելության ժամանակ նկատեցի «Չինական անկյուն» ցուցանակը։ Կցանկանայի հետաքրքրվել, թե ներկայումս ինչ չինարեն գրքեր և միջոցառումներ կան չինարենը գործնականում կիրառել ցանկացող ընթերցողների համար։',
+          aboutTitle: 'Մեր մասին',
+          aboutP1: 'Վերջերս Երևանում նախաձեռնել եմ բարեգործական՝ չինարեն բանավոր խոսքի պրակտիկայի ակումբ (Yerevan Chinese Speaking Club)։',
+          aboutP2: 'Մեր նպատակն է չինարեն սովորողներին հնարավորություն տալ ավելի հաճախ օգտագործել լեզուն առօրյա կյանքում։ Անկախ գիտելիքների մակարդակից՝ բոլորը կարող են ազատորեն խոսել անկաշկանդ և բարեկամական միջավայրում՝ առաջադիմելով շփման ու ժպիտների միջոցով։',
+          aboutP3: 'Միաժամանակ ցանկանում ենք լեզուն դարձնել կամուրջ՝ խորացնելով փոխըմբռնումը Չինաստանի, Հայաստանի և Արևելյան Ասիայի այլ երկրների մշակույթների միջև՝ լեզվական պրակտիկան վերածելով երկկողմանի մշակութային փոխանակման։',
+          purposeTitle: 'Այս այցի նպատակը',
+          purposeP1: 'Կցանկանայի այս հանդիպման միջոցով ծանոթանալ Ձեր «Չինական անկյուն»-ում առկա չինարեն ընթերցանության նյութերին և շփման միջոցառումներին, ինչպես նաև հասկանալ ընթերցողների կարիքները։',
+          purposeP2: 'Եթե հարմար է, խնդրում եմ ծանոթացնել ինձ «Չինական անկյուն»-ի պատասխանատու գործընկերոջ հետ։ Կցանկանայի լսել գրադարանի տեսակետը, ճշտել՝ արդյոք մեծահասակ չինարեն սովորողները կարող են մասնակցել հանդիպումներին, և ինչով կարող եմ օգտակար լինել որպես չինարենակիր կամավոր։',
+          purposeP3: 'Շնորհակալություն Ձեր ժամանակի համար։ Հուսով եմ՝ հնարավորություն կունենամ անձամբ զրուցել Ձեզ հետ։',
+          signName: 'Garrison | Yerevan Chinese Speaking Club-ի հիմնադիր և կամավոր վարող',
+          date: '27 դեկտեմբերի, 2026 թ.',
+          printBtn: 'Տպել / Պահպանել PDF'
+        }
+      };
+
+      function getLangFromUrl() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const q = (params.get('lang') || '').toLowerCase();
+          return SUPPORTED.includes(q) ? q : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function detectBrowserLang() {
+        const list = (navigator.languages && navigator.languages.length)
+          ? navigator.languages
+          : [navigator.language || 'en'];
+
+        for (const raw of list) {
+          const code = String(raw || '').toLowerCase();
+          if (code.startsWith('hy')) return 'hy';
+          if (code.startsWith('ru')) return 'ru';
+          if (code.startsWith('zh')) return 'zh';
+          if (code.startsWith('en')) return 'en';
+        }
+        return 'en';
+      }
+
+      function setLanguage(lang, save = false) {
+        const target = SUPPORTED.includes(lang) ? lang : 'en';
+        const data = CONTENT[target];
+        document.documentElement.lang = target;
+
+        document.getElementById('txt-recipient').textContent = data.recipient;
+        const heroSubEl = document.getElementById('txt-hero-sub');
+        heroSubEl.textContent = data.heroSub;
+        heroSubEl.style.display = data.heroSub ? 'block' : 'none';
+
+        document.getElementById('txt-salutation').textContent = data.salutation;
+        document.getElementById('txt-intro').textContent = data.intro;
+        document.getElementById('txt-about-title').textContent = data.aboutTitle;
+        document.getElementById('txt-about-p1').textContent = data.aboutP1;
+        document.getElementById('txt-about-p2').textContent = data.aboutP2;
+        document.getElementById('txt-about-p3').textContent = data.aboutP3;
+        document.getElementById('txt-purpose-title').textContent = data.purposeTitle;
+        document.getElementById('txt-purpose-p1').textContent = data.purposeP1;
+        document.getElementById('txt-purpose-p2').textContent = data.purposeP2;
+        document.getElementById('txt-purpose-p3').textContent = data.purposeP3;
+        document.getElementById('txt-sign-name').textContent = data.signName;
+        document.getElementById('txt-date').textContent = data.date;
+        document.getElementById('btn-print').textContent = data.printBtn;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === target);
+        });
+
+        if (save) {
+          try { localStorage.setItem(STORAGE_KEY, target); } catch (_) {}
+        }
+      }
+
+      window.setLanguage = setLanguage;
+
+      let saved = null;
+      try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+
+      const initialLang = getLangFromUrl() || (SUPPORTED.includes(saved) ? saved : detectBrowserLang());
+      setLanguage(initialLang, false);
+    })();
+  </script>
+</body>
+</html>
