@@ -1,0 +1,3938 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Հարցում առօրյա հարմարավետության մասին</title>
+  <style>
+    :root {
+      --bg-page: #F6F3EC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EFEBE2;
+      --bg-accent-soft: #E6EEE8;
+      --bg-accent-hover: #DDE7E0;
+      --text-main: #2F322E;
+      --text-secondary: #5D625B;
+      --text-muted: #7C817A;
+      --accent: #55725D;
+      --accent-dark: #435C4A;
+      --accent-border: #8DA694;
+      --border: #DFD9CE;
+      --border-strong: #C9C1B3;
+      --warn-bg: #F6EDE0;
+      --warn-text: #7A5423;
+      --warn-border: #DFC8A6;
+      --danger: #9B4A42;
+      --danger-soft: #F7EAE8;
+      --danger-border: #DFBEB9;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 2px 12px rgba(47, 50, 46, 0.05);
+      --header-h: 64px;
+      --max-w: 780px;
+      --admin-max-w: 1040px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 17px;
+      background: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    @media (min-width: 720px) {
+      html {
+        font-size: 18.5px;
+      }
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans Armenian", "Sylfaen", "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.55;
+      color: var(--text-main);
+      background: var(--bg-page);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    /* ========== 顶部固定栏 ========== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 243, 236, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .lang-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .lang-btn:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .lang-btn:focus-visible {
+      outline: 3px solid rgba(85, 114, 93, 0.32);
+      outline-offset: 2px;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .topbar-center {
+      flex: 1;
+      max-width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 110px;
+    }
+
+    .progress-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #E2DCD0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .admin-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 36px;
+    }
+
+    .admin-toggle-btn:hover,
+    .admin-toggle-btn:focus-visible {
+      border-color: var(--accent-border);
+      color: var(--accent-dark);
+      background: var(--bg-soft);
+      outline: none;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 6px 8px;
+      }
+      .lang-switcher {
+        gap: 5px;
+      }
+      .lang-btn {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+        min-height: 34px;
+      }
+      .admin-toggle-btn {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+        min-height: 34px;
+      }
+      .topbar-center {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+        flex-basis: 100%;
+        flex-direction: row;
+        gap: 10px;
+      }
+      .progress-track {
+        flex: 1;
+      }
+    }
+
+    /* ========== 主内容容器 ========== */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 16px 120px;
+    }
+
+    .main-wrap.admin-mode {
+      max-width: var(--admin-max-w);
+      padding-bottom: 64px;
+    }
+
+    @media (min-width: 720px) {
+      .main-wrap {
+        padding: 28px 24px 128px;
+      }
+    }
+
+    /* ========== 问卷卡片 ========== */
+    .survey-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 720px) {
+      .survey-card {
+        padding: 36px 40px;
+      }
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-num {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+
+    .q-hint-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .page-title {
+      margin: 0 0 14px;
+      font-size: 1.38rem;
+      line-height: 1.42;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    @media (min-width: 720px) {
+      .page-title {
+        font-size: 1.54rem;
+      }
+    }
+
+    .page-subtitle {
+      margin: 0 0 18px;
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .intro-body p {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    .intro-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .intro-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+
+    /* ========== 产品图片展示区 ========== */
+    .media-block {
+      margin: 20px 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .product-img-frame {
+      width: 100%;
+      max-width: 520px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #FBF9F5;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 190px;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .product-img-frame.is-missing {
+      cursor: default;
+      border-style: dashed;
+      border-color: var(--border-strong);
+      min-height: 150px;
+      padding: 20px;
+    }
+
+    .product-img-frame img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+
+    .img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .img-placeholder svg {
+      width: 44px;
+      height: 44px;
+      stroke: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(47, 50, 46, 0.72);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .website-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+      background: var(--bg-card);
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 44px;
+      text-align: center;
+    }
+
+    .website-btn:hover,
+    .website-btn:focus-visible {
+      background: var(--bg-accent-soft);
+      outline: none;
+    }
+
+    .website-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+      text-align: center;
+    }
+
+    /* ========== 产品介绍功能列表 ========== */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 18px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .feature-list {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .feature-dot {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg-accent-soft);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-dark);
+    }
+
+    .install-note {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: #F4F1EA;
+      border-left: 4px solid var(--accent-border);
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    /* ========== 选项卡片 ========== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .option-card:hover {
+      background: #FAF8F3;
+      border-color: var(--border-strong);
+    }
+
+    .option-card:focus-visible {
+      outline: 3px solid rgba(85, 114, 93, 0.35);
+      outline-offset: 2px;
+    }
+
+    .option-card.selected {
+      background: var(--bg-accent-soft);
+      border-color: var(--accent);
+    }
+
+    .opt-indicator {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-card[data-type="multi"] .opt-indicator {
+      border-radius: 7px;
+    }
+
+    .option-card.selected .opt-indicator {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .opt-indicator-inner {
+      display: none;
+      color: #FFFFFF;
+    }
+
+    .option-card.selected .opt-indicator-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-text {
+      flex: 1;
+      font-size: 1.03rem;
+      line-height: 1.45;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .option-card.selected .opt-text {
+      font-weight: 600;
+    }
+
+    /* 马桶类型图文卡片（Q04） */
+    .options-grid-toilet {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .options-grid-toilet {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .option-card.toilet-card {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 14px;
+      gap: 12px;
+      min-height: 220px;
+    }
+
+    .toilet-visual {
+      width: 100%;
+      height: 148px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FCFBF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .toilet-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+
+    .toilet-svg {
+      width: 112px;
+      height: 112px;
+      stroke: var(--text-secondary);
+      fill: none;
+    }
+
+    .toilet-card-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toilet-zoom-btn {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      padding: 0;
+    }
+
+    /* “其他”补充输入框 */
+    .other-input-wrap {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+
+    .other-input-wrap label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .text-input:focus, .text-area:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(85, 114, 93, 0.16);
+    }
+
+    .text-area {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    /* 页内提醒条 */
+    .inline-notice {
+      margin-top: 14px;
+      padding: 11px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .inline-notice.show {
+      display: block;
+    }
+
+    /* 选填多选状态 */
+    .selection-count {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ========== 底部操作导航栏 ========== */
+    .nav-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      background: rgba(246, 243, 236, 0.97);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+      min-width: 128px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-soft);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: transparent;
+      padding: 10px 14px;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+      border-color: var(--danger);
+    }
+
+    .btn-danger-outline {
+      background: var(--bg-card);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-lg {
+      min-height: 58px;
+      padding: 14px 36px;
+      font-size: 1.12rem;
+    }
+
+    .btn-center-wrap {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .nav-bar-inner .btn {
+        padding: 10px 12px;
+        min-height: 48px;
+        font-size: 0.9rem;
+      }
+      .btn-primary {
+        min-width: 96px;
+      }
+      .btn-ghost {
+        padding: 8px 8px;
+        font-size: 0.85rem;
+      }
+    }
+
+    /* ========== 结束页 ========== */
+    .thanks-box {
+      text-align: center;
+      padding: 18px 8px;
+    }
+
+    .thanks-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--bg-accent-soft);
+      border: 2px solid var(--accent-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .saved-pill {
+      display: inline-block;
+      margin: 18px auto 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .thanks-admin-link {
+      margin-top: 18px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    /* ========== 后台管理与统计页面 ========== */
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .admin-title-wrap h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--text-main);
+    }
+
+    .admin-title-wrap p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .admin-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .summary-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .summary-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1.2;
+    }
+
+    .lang-breakdown {
+      margin: -8px 0 18px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      overflow-x: auto;
+    }
+
+    .admin-tab {
+      padding: 10px 18px;
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .admin-tab.active {
+      color: var(--accent-dark);
+      border-bottom-color: var(--accent);
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card-header {
+      margin-bottom: 14px;
+    }
+
+    .stat-q-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .stat-q-meta {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-row {
+      margin-bottom: 10px;
+    }
+
+    .stat-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .stat-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-opt-label {
+      color: var(--text-main);
+    }
+
+    .stat-opt-val {
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-bar-bg {
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stat-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .other-notes-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-soft);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .other-notes-box strong {
+      color: var(--text-main);
+    }
+
+    .other-notes-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .records-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .records-filter .text-input {
+      max-width: 340px;
+      padding: 9px 13px;
+      font-size: 0.9rem;
+    }
+
+    .record-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .record-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .record-id-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .record-id {
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .record-date {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .record-lang {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      color: var(--text-secondary);
+    }
+
+    .record-summary-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .record-tag {
+      background: #F6F3EC;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .record-note-line {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: #FBF9F5;
+      border-left: 3px solid var(--accent-border);
+      padding: 6px 10px;
+      border-radius: 4px;
+    }
+
+    .record-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .data-safety-box {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .danger-zone {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--danger-border);
+      background: #FDF8F7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .danger-zone-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .danger-zone-text strong {
+      color: var(--danger);
+    }
+
+    .comment-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .comment-item-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .comment-item-body {
+      font-size: 0.96rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-main);
+    }
+
+    /* ========== 弹窗 / 大图查看 ========== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(30, 33, 30, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-box.modal-sm {
+      max-width: 440px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .detail-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--bg-soft);
+      font-size: 0.92rem;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .detail-q {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 3px;
+    }
+
+    .detail-a {
+      color: var(--text-main);
+      font-weight: 500;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* 图片放大 */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(20, 22, 20, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-backdrop img {
+      max-width: 96vw;
+      max-height: 90vh;
+      object-fit: contain;
+      background: #FFFFFF;
+      border-radius: 10px;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(40, 44, 40, 0.85);
+      color: #FFFFFF;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* Toast 轻提示 */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 400;
+      background: #2F322E;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部固定栏 -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language switcher"></div>
+    </div>
+
+    <div class="topbar-center" id="progressArea">
+      <span class="progress-label" id="progressLabel"></span>
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="admin-toggle-btn" id="adminToggleBtn" title="管理与统计后台">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span id="adminToggleText">后台统计</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="main-wrap" id="mainWrap">
+    <div id="appRoot"></div>
+  </main>
+
+  <!-- 底部固定导航（问卷页使用） -->
+  <footer class="nav-bar hidden" id="navBar">
+    <div class="nav-bar-inner" id="navBarInner"></div>
+  </footer>
+
+  <!-- 通用弹窗 -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="关闭">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- 图片放大层 -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-label="图片放大预览">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="关闭预览">&times;</button>
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
+  <!-- 隐藏的 JSON 导入输入 -->
+  <input type="file" id="jsonImportInput" accept=".json,application/json" class="hidden" />
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+       * 基础配置与持久化键名
+       * 四语正式版：HY（默认）/ RU / EN / CN
+       * 底层答案采用统一数字编码存储，不受语言切换影响！
+       * ========================================================= */
+      var STORAGE_RECORDS_KEY = "bidet_survey_yerevan_v1_records";
+      var STORAGE_SEQ_KEY = "bidet_survey_yerevan_v1_seq";
+      var SESSION_DRAFT_KEY = "bidet_survey_yerevan_v1_draft";
+      var PRODUCT_URL = "https://www.happybuttsday.com/";
+
+      var ENABLED_LANGS = ["hy", "ru", "en", "zh"];
+      var DEFAULT_LANG = "hy";
+      var LANG_LABELS = {
+        hy: "HY",
+        ru: "RU",
+        en: "EN",
+        zh: "CN"
+      };
+      var LANG_NAMES_ZH = {
+        hy: "亚美尼亚语",
+        ru: "俄语",
+        en: "英语",
+        zh: "中文"
+      };
+
+      /* =========================================================
+       * 页面流程定义（所有语言编号完全一致）
+       * ========================================================= */
+      var STEPS = [
+        { id: "intro", type: "intro" },
+        { id: "q01", type: "question", qKey: "q01", qNum: "01" },
+        { id: "product_intro", type: "product_intro" },
+        { id: "q02", type: "question", qKey: "q02", qNum: "02" },
+        { id: "q03", type: "question", qKey: "q03", qNum: "03" },
+        { id: "q04", type: "question", qKey: "q04", qNum: "04" },
+        { id: "q05", type: "question", qKey: "q05", qNum: "05" },
+        { id: "q06", type: "question", qKey: "q06", qNum: "06" },
+        { id: "q07", type: "question", qKey: "q07", qNum: "07" },
+        { id: "q08", type: "question", qKey: "q08", qNum: "08" },
+        { id: "q09", type: "question", qKey: "q09", qNum: "09" },
+        { id: "q10", type: "question", qKey: "q10", qNum: "10" },
+        { id: "comments", type: "comments" },
+        { id: "thanks", type: "thanks" }
+      ];
+
+      /* =========================================================
+       * 题目结构元数据（与语言解耦，统一数字编码）
+       * ========================================================= */
+      var QUESTION_META = {
+        q01: { num: "01", mode: "single", media: "0000.jpg", showWebsite: true, count: 4 },
+        q02: { num: "02", mode: "multi", max: 2, exclusive: [6], count: 6 },
+        q03: { num: "03", mode: "single", media: "0301.jpg", showWebsite: true, count: 3 },
+        q04: { num: "04", mode: "single", layout: "toilet", optionImages: { 1: "0401.jpg", 2: "0402.jpg", 3: "0403.jpg" }, count: 4 },
+        q05: { num: "05", mode: "single", count: 5 },
+        q06: { num: "06", mode: "single", neutralPrice: true, count: 8 },
+        q07: { num: "07", mode: "single", count: 6 },
+        q08: { num: "08", mode: "single", count: 5 },
+        q09: { num: "09", mode: "multi", max: 3, exclusive: [10], otherOption: 11, count: 11 },
+        q10: { num: "10", mode: "multi", max: null, otherOption: 8, count: 8 }
+      };
+      var QUESTION_KEYS = ["q01", "q02", "q03", "q04", "q05", "q06", "q07", "q08", "q09", "q10"];
+
+      /* =========================================================
+       * 四语完整文案包：HY（亚美尼亚语）/ RU（俄语）/ EN（英语）/ CN（中文简体）
+       * ========================================================= */
+      var I18N = {
+        hy: {
+          docTitle: "Հարցում առօրյա հարմարավետության մասին",
+          adminBtn: "后台统计",
+          backToSurvey: "返回问卷",
+          prev: "Նախորդը",
+          next: "Հաջորդը",
+          skip: "Բաց թողնել",
+          submit: "Ավարտել",
+          continueBtn: "Շարունակել",
+          startBtn: "Սկսենք",
+          nextRespondent: "Հաջորդ մասնակիցը",
+          zoomHint: "Սեղմեք՝ մեծացնելու համար",
+          productImgAlt: "Ապրանքի նկար",
+          websiteBtn: "Դիտել արտադրանքի կայքը",
+          websiteHint: "Կբացվի նոր ներդիրում․ վերադառնալուց հետո առաջընթացը կպահպանվի",
+          imgMissingHint: "Նկարի տեղ ({file})։ Տեղադրեք ֆայլը նույն թղթապանակում",
+          selectedCount: "Ընտրված է՝ {n}",
+          selectedCountMax: "Ընտրված է՝ {n} / {max}",
+          maxLimitMsg: "Այս հարցում կարող եք ընտրել առավելագույնը {max} տարբերակ։ Սկզբում հանեք մեկը։",
+          otherPlaceholder: "Կարճ նշեք Ձեր տարբերակը (ոչ պարտադիր)",
+          progressIntro: "Ներածություն",
+          progressProduct: "Ապրանքի մասին",
+          progressQ: "Հարց {num} / 10",
+          progressComment: "Լրացուցիչ կարծիք",
+          progressDone: "Ավարտված է",
+          intro: {
+            title: "Կարճ հարցում առօրյա հարմարավետության մասին",
+            paragraphs: [
+              "Բարև Ձեզ։ Կարո՞ղ եմ Ձեզ մի քանի հարց տալ։",
+              "Իմ ընկերը մտածում է Չինաստանից Հայաստան բերել կենցաղային մի ապրանք, բայց վստահ չէ՝ արդյո՞ք այն օգտակար կլինի տեղական ընտանիքների համար։",
+              "Շատ շնորհակալ կլինեմ Ձեր անկեղծ կարծիքի համար։",
+              "Այստեղ ճիշտ կամ սխալ պատասխաններ չկան։",
+              "Հարցումը կտևի ընդամենը 2–3 րոպե։"
+            ],
+            privacyNote: "Հարցումն անանուն է․ չի պահանջվում անուն, հեռախոսահամար, էլ. հասցե կամ անձնական որևէ տվյալ, և չի պարունակում գովազդ։"
+          },
+          productIntro: {
+            badge: "Ապրանքի մասին",
+            title: "Ի՞նչ է էլեկտրական բիդե-նստատեղը",
+            lead: "Այն փոխարինում է առկա զուգարանակոնքի նստատեղին՝ առանց ամբողջ զուգարանակոնքը փոխելու անհրաժեշտության։",
+            featuresHeading: "Հիմնական գործառույթներն են՝",
+            features: [
+              "Տաք ջրով լվացում",
+              "Տաքացվող նստատեղ",
+              "Տաք օդով չորացում",
+              "Ջրի ջերմաստիճանի և ճնշման կարգավորում",
+              "Նուրբ կանացի լվացում",
+              "Զուգարանի թղթի օգտագործման նվազեցում"
+            ],
+            requirement: "Տեղադրման համար անհրաժեշտ է համապատասխան ջրագծի միացում և էլեկտրական վարդակ։"
+          },
+          comments: {
+            badge: "Ոչ պարտադիր",
+            title: "Լրացուցիչ կարծիք",
+            desc: "Եթե ունեք այլ մտքեր, առաջարկներ կամ հարցեր, կարող եք գրել ներքևում Ձեզ հարմար լեզվով։ Կարող եք նաև դատարկ թողնել և ավարտել հարցումը։",
+            placeholder: "Գրեք Ձեր կարծիքը կամ առաջարկները (ոչ պարտադիր)․․․"
+          },
+          thanks: {
+            title: "Շատ շնորհակալություն։",
+            paragraphs: [
+              "Ձեր անկեղծ կարծիքը շատ արժեքավոր է ինձ համար և կօգնի ավելի լավ հասկանալ տեղական ընտանիքների կարիքները։",
+              "Հատկապես շնորհակալ եմ Ձեր առաջարկների և մտահոգությունների համար։"
+            ],
+            savedLabel: "Պահպանված է · Համար {id}",
+            viewAdminLink: "查看后台统计"
+          },
+          questions: {
+            q01: {
+              title: "Երբևէ տեսե՞լ կամ օգտագործե՞լ եք էլեկտրական բիդե-նստատեղ։",
+              hint: "Մեկ պատասխան",
+              options: {
+                1: "Նախկինում օգտագործել եմ։",
+                2: "Տեսել եմ, բայց չեմ օգտագործել։",
+                3: "Լսել եմ դրա մասին։",
+                4: "Ինձ համար սա լիովին նոր բան է։"
+              }
+            },
+            q02: {
+              title: "Ո՞ր գործառույթները Ձեզ համար ամենաօգտակարը կլինեն։",
+              hint: "Կարող եք ընտրել մինչև 2 տարբերակ",
+              options: {
+                1: "Տաք ջրով լվացում",
+                2: "Տաքացվող նստատեղ",
+                3: "Տաք օդով չորացում",
+                4: "Կանացի լվացում",
+                5: "Զուգարանի թղթի օգտագործման նվազեցում",
+                6: "Սրանցից ոչ մեկը պետք չէ"
+              }
+            },
+            q03: {
+              title: "Ձեր տանը զուգարանակոնքի մոտ կա՞ էլեկտրական վարդակ։",
+              hint: "Մեկ պատասխան",
+              options: {
+                1: "Այո",
+                2: "Ոչ",
+                3: "Վստահ չեմ"
+              }
+            },
+            q04: {
+              title: "Ինչպիսի՞ զուգարանակոնք ունեք տանը։",
+              hint: "Մեկ պատասխան",
+              options: {
+                1: "Հատակին դրվող՝ տեսանելի բաքով զուգարանակոնք",
+                2: "Պատին ամրացվող (կախովի)՝ թաքնված բաքով զուգարանակոնք",
+                3: "Հատակին դրվող՝ թաքնված բաքով զուգարանակոնք",
+                4: "Այլ կամ վստահ չեմ"
+              }
+            },
+            q05: {
+              title: "Իսկ ձեռքի հիգիենիկ ցնցուղի հետ համեմատած՝ ի՞նչ կասեք։",
+              hint: "Մեկ պատասխան",
+              options: {
+                1: "Ձեռքի ցնցուղն ինձ համար արդեն բավարար է՝ նույնիսկ սառը ջրով։",
+                2: "Ես կնախընտրեի էլեկտրական բիդե-նստատեղը։",
+                3: "Էլեկտրական բիդե-նստատեղն ավելի հարմար է թվում, բայց ամեն ինչ կախված է գնից։",
+                4: "Երկուսի կարիքն էլ չեմ զգում։",
+                5: "Դեռ չեմ կարող ասել։"
+              }
+            },
+            q06: {
+              title: "Ստանդարտ տեղադրման արժեքը ներառած՝ անձամբ որքա՞ն կհամաձայնեիք վճարել այս ապրանքի համար։",
+              hint: "Մեկ պատասխան",
+              options: {
+                1: "50,000 դրամից պակաս",
+                2: "50,000–74,999 դրամ",
+                3: "75,000–99,999 դրամ",
+                4: "100,000–124,999 դրամ",
+                5: "125,000–149,999 դրամ",
+                6: "150,000 դրամ և ավելի",
+                7: "Չեմ մտածի գնելու մասին։",
+                8: "Վստահ չեմ։"
+              }
+            },
+            q07: {
+              title: "Եթե լրացուցիչ էլեկտրական վարդակ տեղադրելու անհրաժեշտություն լինի, կդիտարկե՞ք այդ տարբերակը։",
+              hint: "Մեկ պատասխան",
+              options: {
+                1: "Այո, եթե արժեքը խելամիտ լինի։",
+                2: "Այո, բայց միայն եթե տեղադրումը մասնակիորեն փոխհատուցվի։",
+                3: "Միայն լոգասենյակը վերանորոգելու ժամանակ։",
+                4: "Ոչ, չեմ ցանկանա որևէ փոփոխություն անել։",
+                5: "Արդեն ունեմ համապատասխան վարդակ։",
+                6: "Վստահ չեմ։"
+              }
+            },
+            q08: {
+              title: "Որքանո՞վ է Ձեզ համար կարևոր տեղական տեղադրումը և հետվաճառքային սպասարկումը։",
+              hint: "Մեկ պատասխան",
+              options: {
+                1: "Շատ կարևոր է։ Կնախընտրեմ տեղական վաճառողի՝ նույնիսկ եթե գինը մի փոքր բարձր լինի։",
+                2: "Կարևոր է, բայց գինն ամեն դեպքում ինձ համար գլխավորն է։",
+                3: "Այդքան էլ կարևոր չէ։ Կարող եմ ինքս կազմակերպել տեղադրումը։",
+                4: "Ես պարզապես կընտրեմ ամենացածր գինը։",
+                5: "Վստահ չեմ։"
+              }
+            },
+            q09: {
+              title: "Այս ապրանքը գնելու հարցում ի՞նչն է Ձեզ ամենաշատը մտահոգում։",
+              hint: "Կարող եք ընտրել մինչև 3 տարբերակ",
+              options: {
+                1: "Գինը",
+                2: "Էլեկտրական անվտանգությունը",
+                3: "Ջրի արտահոսքի վտանգը",
+                4: "Տեղադրման դժվարությունները",
+                5: "Համատեղելիությունը իմ զուգարանակոնքի հետ",
+                6: "Մաքրությունը և հիգիենան",
+                7: "Ապրանքի հուսալիությունը և վերանորոգումը",
+                8: "Էլեկտրաէներգիայի ծախսը",
+                9: "Կարծում եմ՝ ինձ պետք չէ",
+                10: "Հատուկ մտահոգություններ չունեմ",
+                11: "Այլ"
+              }
+            },
+            q10: {
+              title: "Որտեղի՞ց կնախընտրեիք տեղեկանալ այս ապրանքի մասին կամ գնել այն։",
+              hint: "Կարող եք ընտրել մի քանի տարբերակ",
+              options: {
+                1: "Սանտեխնիկայի խանութներից",
+                2: "Շինանյութի և տան ապրանքների խանութներից",
+                3: "Ozon / Wildberries",
+                4: "Instagram / Facebook",
+                5: "Ընկերների կամ հարազատների խորհրդով",
+                6: "Ինտերիերի դիզայներների կամ վերանորոգման ընկերությունների միջոցով",
+                7: "Հյուրանոցում, գեղեցկության սրահում կամ այլ վայրում փորձելուց հետո",
+                8: "Այլ"
+              }
+            }
+          }
+        },
+
+        ru: {
+          docTitle: "Опрос о повседневном комфорте",
+          adminBtn: "后台统计",
+          backToSurvey: "返回问卷",
+          prev: "Назад",
+          next: "Далее",
+          skip: "Пропустить",
+          submit: "Завершить",
+          continueBtn: "Продолжить",
+          startBtn: "Начнём",
+          nextRespondent: "Следующий участник",
+          zoomHint: "Нажмите, чтобы увеличить",
+          productImgAlt: "Изображение товара",
+          websiteBtn: "Открыть сайт с описанием",
+          websiteHint: "Откроется в новой вкладке; при возврате прогресс опроса сохранится",
+          imgMissingHint: "Место для фото ({file}). Поместите файл в ту же папку",
+          selectedCount: "Выбрано: {n}",
+          selectedCountMax: "Выбрано: {n} из {max}",
+          maxLimitMsg: "В этом вопросе можно выбрать не более {max} вариантов. Сначала снимите один выбор.",
+          otherPlaceholder: "Кратко уточните (необязательно)",
+          progressIntro: "Введение",
+          progressProduct: "О продукте",
+          progressQ: "Вопрос {num} из 10",
+          progressComment: "Комментарий",
+          progressDone: "Готово",
+          intro: {
+            title: "Короткий опрос о повседневном комфорте",
+            paragraphs: [
+              "Здравствуйте! Можно задать Вам несколько вопросов?",
+              "Мой друг рассматривает возможность привезти один товар для дома из Китая в Армению, но пока не уверен, будет ли он полезен местным семьям.",
+              "Буду очень признателен за Ваше честное мнение.",
+              "Здесь нет правильных или неправильных ответов.",
+              "Это займёт всего 2–3 минуты."
+            ],
+            privacyNote: "Опрос анонимный: имя, телефон, электронная почта и другие личные данные не требуются. Никакой рекламы нет."
+          },
+          productIntro: {
+            badge: "О продукте",
+            title: "Что такое электронное сиденье-биде?",
+            lead: "Оно устанавливается вместо обычного сиденья унитаза, без необходимости менять весь унитаз.",
+            featuresHeading: "Основные функции:",
+            features: [
+              "Омывание тёплой водой",
+              "Подогрев сиденья",
+              "Сушка тёплым воздухом",
+              "Регулировка температуры и напора воды",
+              "Бережное женское омывание",
+              "Меньше необходимости в туалетной бумаге"
+            ],
+            requirement: "Для установки требуются подходящее подключение к воде и электрическая розетка."
+          },
+          comments: {
+            badge: "Необязательно",
+            title: "Дополнительные комментарии",
+            desc: "Если у Вас есть другие мысли, пожелания или вопросы, можете написать их ниже на удобном для Вас языке. Поле можно оставить пустым и завершить опрос.",
+            placeholder: "Напишите Ваши мысли или пожелания (необязательно)..."
+          },
+          thanks: {
+            title: "Большое спасибо!",
+            paragraphs: [
+              "Ваш честный отзыв очень ценен для меня и поможет лучше понять потребности местных семей.",
+              "Особенно благодарю за Ваши предложения и замечания."
+            ],
+            savedLabel: "Сохранено · Номер {id}",
+            viewAdminLink: "查看后台统计"
+          },
+          questions: {
+            q01: {
+              title: "Вы когда-нибудь видели или пользовались электронным сиденьем-биде?",
+              hint: "Один вариант",
+              options: {
+                1: "Уже доводилось пользоваться.",
+                2: "Доводилось видеть, но не пользоваться.",
+                3: "Приходилось слышать об этом.",
+                4: "Для меня это совершенно новое."
+              }
+            },
+            q02: {
+              title: "Какие функции показались бы Вам наиболее полезными?",
+              hint: "Можно выбрать до 2 вариантов",
+              options: {
+                1: "Омывание тёплой водой",
+                2: "Подогрев сиденья",
+                3: "Сушка тёплым воздухом",
+                4: "Женское омывание",
+                5: "Меньшее использование туалетной бумаги",
+                6: "Ничего из этого не нужно"
+              }
+            },
+            q03: {
+              title: "Есть ли у Вас дома электрическая розетка рядом с унитазом?",
+              hint: "Один вариант",
+              options: {
+                1: "Да",
+                2: "Нет",
+                3: "Не знаю точно"
+              }
+            },
+            q04: {
+              title: "Какой тип унитаза установлен у Вас дома?",
+              hint: "Один вариант",
+              options: {
+                1: "Напольный унитаз с видимым бачком",
+                2: "Подвесной унитаз со скрытым бачком",
+                3: "Напольный унитаз со скрытым бачком",
+                4: "Другой / Не знаю точно"
+              }
+            },
+            q05: {
+              title: "По сравнению с гигиеническим душем, что Вы думаете?",
+              hint: "Один вариант",
+              options: {
+                1: "Гигиенического душа мне вполне достаточно, даже с холодной водой.",
+                2: "Мне больше нравится электронное сиденье-биде.",
+                3: "Электронное сиденье-биде кажется удобнее, но важна цена.",
+                4: "Мне не нужно ни то, ни другое.",
+                5: "Пока не могу сказать."
+              }
+            },
+            q06: {
+              title: "Сколько лично Вы были бы готовы заплатить за это устройство с учётом стандартной установки?",
+              hint: "Один вариант",
+              options: {
+                1: "Менее 50 000 драм",
+                2: "50 000–74 999 драм",
+                3: "75 000–99 999 драм",
+                4: "100 000–124 999 драм",
+                5: "125 000–149 999 драм",
+                6: "150 000 драм и более",
+                7: "Покупку не рассматриваю.",
+                8: "Затрудняюсь ответить."
+              }
+            },
+            q07: {
+              title: "Если понадобится установить дополнительную розетку, Вы бы рассмотрели такой вариант?",
+              hint: "Один вариант",
+              options: {
+                1: "Да, если стоимость будет разумной.",
+                2: "Да, но только если установку частично компенсируют.",
+                3: "Только во время ремонта ванной комнаты.",
+                4: "Нет, не хочется ничего менять в ванной.",
+                5: "Подходящая розетка уже есть.",
+                6: "Не знаю точно."
+              }
+            },
+            q08: {
+              title: "Насколько важны для Вас местная установка и сервисное обслуживание?",
+              hint: "Один вариант",
+              options: {
+                1: "Очень важны. Лучше выберу местного продавца, даже если цена будет немного выше.",
+                2: "Важны, но цена всё равно остаётся главным фактором.",
+                3: "Не очень важны. Могу организовать установку самостоятельно.",
+                4: "Выберу просто самую низкую цену.",
+                5: "Не знаю точно."
+              }
+            },
+            q09: {
+              title: "Что Вас больше всего смущает или беспокоит при покупке этого продукта?",
+              hint: "Можно выбрать до 3 вариантов",
+              options: {
+                1: "Цена",
+                2: "Электробезопасность",
+                3: "Риск протечки воды",
+                4: "Сложности с установкой",
+                5: "Совместимость с моим унитазом",
+                6: "Уход и гигиена",
+                7: "Надёжность и ремонт",
+                8: "Расход электроэнергии",
+                9: "Не думаю, что мне это нужно",
+                10: "Особых опасений нет",
+                11: "Другое"
+              }
+            },
+            q10: {
+              title: "Где бы Вы предпочли узнать об этом продукте или купить его?",
+              hint: "Можно выбрать несколько вариантов",
+              options: {
+                1: "Магазины сантехники",
+                2: "Строительные и хозяйственные магазины",
+                3: "Ozon / Wildberries",
+                4: "Instagram / Facebook",
+                5: "Рекомендации друзей или родственников",
+                6: "Дизайнеры интерьера или ремонтные компании",
+                7: "После того как попробую в отеле, салоне или другом месте",
+                8: "Другое"
+              }
+            }
+          }
+        },
+
+        en: {
+          docTitle: "A Quick Question About Everyday Comfort",
+          adminBtn: "后台统计",
+          backToSurvey: "返回问卷",
+          prev: "Previous",
+          next: "Next",
+          skip: "Skip",
+          submit: "Finish",
+          continueBtn: "Continue",
+          startBtn: "Let's Start",
+          nextRespondent: "Next Respondent",
+          zoomHint: "Tap to enlarge",
+          productImgAlt: "Product image",
+          websiteBtn: "View Product Website",
+          websiteHint: "Opens in a new tab; your progress will be saved when you return",
+          imgMissingHint: "Image placeholder ({file}). Place the file in the same folder as this HTML",
+          selectedCount: "Selected: {n}",
+          selectedCountMax: "Selected: {n} / {max}",
+          maxLimitMsg: "You can select up to {max} options for this question. Please unselect one first.",
+          otherPlaceholder: "Please specify briefly (optional)",
+          progressIntro: "Introduction",
+          progressProduct: "Product Overview",
+          progressQ: "Question {num} of 10",
+          progressComment: "Additional Comments",
+          progressDone: "Completed",
+          intro: {
+            title: "A Quick Question About Everyday Comfort",
+            paragraphs: [
+              "Hello! May I ask you a few questions?",
+              "My friend is considering bringing a household product from China to Armenia, but they're not sure whether it would be useful for local families.",
+              "I'd really appreciate your honest opinion.",
+              "There are no right or wrong answers.",
+              "This will only take 2–3 minutes."
+            ],
+            privacyNote: "This survey is anonymous. It does not ask for your name, phone number, email, or any personal information, and contains no ads."
+          },
+          productIntro: {
+            badge: "About the Product",
+            title: "What is an electric bidet seat?",
+            lead: "It replaces the existing toilet seat without necessarily replacing the entire toilet.",
+            featuresHeading: "Main features include:",
+            features: [
+              "Warm water washing",
+              "Heated toilet seat",
+              "Warm air drying",
+              "Adjustable water temperature and pressure",
+              "Gentle feminine wash",
+              "Reduced reliance on toilet paper"
+            ],
+            requirement: "It requires a suitable water connection and an electrical outlet."
+          },
+          comments: {
+            badge: "Optional",
+            title: "Additional Comments",
+            desc: "If you have any other thoughts, suggestions, or questions, feel free to write them below in your preferred language. You can also leave this blank and finish the survey.",
+            placeholder: "Write your thoughts or suggestions here (optional)..."
+          },
+          thanks: {
+            title: "Thank you so much!",
+            paragraphs: [
+              "Your honest feedback is very valuable to me and will help me better understand the needs of local families.",
+              "I especially appreciate your suggestions and concerns."
+            ],
+            savedLabel: "Saved · Respondent ID {id}",
+            viewAdminLink: "查看后台统计"
+          },
+          questions: {
+            q01: {
+              title: "Have you ever seen or used an electric bidet seat before?",
+              hint: "Single choice",
+              options: {
+                1: "I have used one before.",
+                2: "I have seen one but never used it.",
+                3: "I have heard about it.",
+                4: "This is completely new to me."
+              }
+            },
+            q02: {
+              title: "Which features would you find most useful?",
+              hint: "Multiple choice (up to 2)",
+              options: {
+                1: "Warm water washing",
+                2: "Heated toilet seat",
+                3: "Warm air drying",
+                4: "Feminine wash",
+                5: "Reduced toilet paper use",
+                6: "None of these"
+              }
+            },
+            q03: {
+              title: "Is there an electrical outlet near the toilet in your home?",
+              hint: "Single choice",
+              options: {
+                1: "Yes",
+                2: "No",
+                3: "I'm not sure"
+              }
+            },
+            q04: {
+              title: "What type of toilet do you have at home?",
+              hint: "Single choice",
+              options: {
+                1: "Floor-mounted toilet with a visible water tank",
+                2: "Wall-mounted toilet with a concealed water tank",
+                3: "Floor-mounted toilet with a concealed water tank",
+                4: "Other / Not sure"
+              }
+            },
+            q05: {
+              title: "Compared with a handheld bidet shower, what do you think?",
+              hint: "Single choice",
+              options: {
+                1: "A handheld shower is already good enough for me, even with cold water.",
+                2: "I would prefer an electric bidet seat.",
+                3: "An electric bidet seat looks more comfortable, but the price matters.",
+                4: "I don't feel the need for either.",
+                5: "I'm not sure yet."
+              }
+            },
+            q06: {
+              title: "How much would you personally be willing to pay for this product with standard installation included?",
+              hint: "Single choice",
+              options: {
+                1: "Less than 50,000 AMD",
+                2: "50,000–74,999 AMD",
+                3: "75,000–99,999 AMD",
+                4: "100,000–124,999 AMD",
+                5: "125,000–149,999 AMD",
+                6: "150,000 AMD or more",
+                7: "I wouldn't consider buying one.",
+                8: "I'm not sure."
+              }
+            },
+            q07: {
+              title: "If an additional electrical outlet were needed, would you consider having one installed?",
+              hint: "Single choice",
+              options: {
+                1: "Yes, if the cost is reasonable.",
+                2: "Yes, but only if the installation is subsidized.",
+                3: "Only when renovating my bathroom.",
+                4: "No, I wouldn't want to make any changes.",
+                5: "I already have a suitable outlet.",
+                6: "I'm not sure."
+              }
+            },
+            q08: {
+              title: "How important would local installation and after-sales service be to you?",
+              hint: "Single choice",
+              options: {
+                1: "Very important. I would prefer a local seller even if the price were slightly higher.",
+                2: "Important, but the price is still my main concern.",
+                3: "Not very important. I could arrange installation myself.",
+                4: "I would simply choose the lowest price.",
+                5: "I'm not sure."
+              }
+            },
+            q09: {
+              title: "What would be your biggest concerns about buying this product?",
+              hint: "Multiple choice (up to 3)",
+              options: {
+                1: "Price",
+                2: "Electrical safety",
+                3: "Water leakage",
+                4: "Installation difficulties",
+                5: "Compatibility with my existing toilet",
+                6: "Cleaning and hygiene",
+                7: "Product reliability and repairs",
+                8: "Electricity consumption",
+                9: "I don't think I need it.",
+                10: "No particular concerns.",
+                11: "Other"
+              }
+            },
+            q10: {
+              title: "Where would you prefer to learn about or purchase this product?",
+              hint: "Multiple choice",
+              options: {
+                1: "Bathroom and sanitary ware stores",
+                2: "Home improvement stores",
+                3: "Ozon / Wildberries",
+                4: "Instagram / Facebook",
+                5: "Recommendations from friends or relatives",
+                6: "Interior designers or renovation companies",
+                7: "After trying it in a hotel, salon or another public place",
+                8: "Other"
+              }
+            }
+          }
+        },
+
+        zh: {
+          docTitle: "日常舒适度调研问卷",
+          adminBtn: "后台统计",
+          backToSurvey: "返回问卷",
+          prev: "上一题",
+          next: "下一题",
+          skip: "跳过此题",
+          submit: "提交问卷",
+          continueBtn: "继续回答",
+          startBtn: "开始回答",
+          nextRespondent: "下一位受访者",
+          zoomHint: "点击查看大图",
+          productImgAlt: "产品参考图片",
+          websiteBtn: "查看产品参考网站",
+          websiteHint: "将在新标签页打开，返回后保留当前问卷进度",
+          imgMissingHint: "产品图片预留区（请将 {file} 放入本 HTML 同级文件夹）",
+          selectedCount: "已选 {n} 项",
+          selectedCountMax: "已选 {n} / {max} 项",
+          maxLimitMsg: "本题最多选择 {max} 项，请先取消一项再选择。",
+          otherPlaceholder: "请简单补充说明（选填）",
+          progressIntro: "开场说明",
+          progressProduct: "产品介绍",
+          progressQ: "第 {num} 题 / 共 10 题",
+          progressComment: "补充意见（选填）",
+          progressDone: "已完成",
+          intro: {
+            title: "关于日常舒适度的小调查",
+            paragraphs: [
+              "您好！方便向您请教几个简单的问题吗？",
+              "我的朋友正在考虑从中国引入一款家居产品到亚美尼亚，但不确定它是否适合当地家庭的实际需要。",
+              "非常希望听到您的真实看法。答案没有对错之分。",
+              "全程大约只需要 2–3 分钟。"
+            ],
+            privacyNote: "本问卷仅用于了解居民想法，不收集姓名、电话号码、电子邮箱等任何个人信息，也不包含任何广告。"
+          },
+          productIntro: {
+            badge: "产品说明",
+            title: "什么是智能马桶盖？",
+            lead: "它可以直接替换现有的马桶座圈，不一定需要更换整个马桶。",
+            featuresHeading: "主要功能包括：",
+            features: [
+              "温水清洗",
+              "座圈加热",
+              "暖风烘干",
+              "水温、水压可调",
+              "女性柔和清洗",
+              "减少对卫生纸的依赖"
+            ],
+            requirement: "安装条件：需要适合的供水接口和电源插座。"
+          },
+          comments: {
+            badge: "选填",
+            title: "补充意见",
+            desc: "如果您还有其他想法、建议或疑问，可以使用您习惯的语言填写在下方。不需要填写也可以直接点击「提交问卷」。",
+            placeholder: "请输入您的想法或建议（选填）……"
+          },
+          thanks: {
+            title: "非常感谢您！",
+            paragraphs: [
+              "您的真实反馈对我非常有价值，能够帮助我更好地了解当地家庭的实际需求。",
+              "尤其感谢您提出的建议和顾虑。"
+            ],
+            savedLabel: "已保存记录 · 受访者编号 {id}",
+            viewAdminLink: "查看后台统计"
+          },
+          questions: {
+            q01: {
+              title: "您以前见过或使用过智能马桶盖吗？",
+              hint: "单选",
+              options: {
+                1: "以前使用过。",
+                2: "见过，但没有使用过。",
+                3: "听说过。",
+                4: "完全不了解。"
+              }
+            },
+            q02: {
+              title: "您觉得以下哪些功能最有用？",
+              hint: "多选，最多选择 2 项",
+              options: {
+                1: "温水清洗",
+                2: "座圈加热",
+                3: "暖风烘干",
+                4: "女性清洗",
+                5: "减少卫生纸使用",
+                6: "都不需要"
+              }
+            },
+            q03: {
+              title: "您家卫生间马桶附近有电源插座吗？",
+              hint: "单选",
+              options: {
+                1: "有",
+                2: "没有",
+                3: "不确定"
+              }
+            },
+            q04: {
+              title: "您家里使用的是哪种类型的马桶？",
+              hint: "单选",
+              options: {
+                1: "普通落地式外露水箱马桶",
+                2: "挂壁式隐藏水箱马桶",
+                3: "落地式隐藏水箱马桶",
+                4: "其他或不确定"
+              }
+            },
+            q05: {
+              title: "与手持喷枪相比，您怎么看？",
+              hint: "单选",
+              options: {
+                1: "手持喷枪已经足够，即使是冷水。",
+                2: "我更喜欢智能马桶盖。",
+                3: "智能马桶盖看起来更舒适，但要看价格。",
+                4: "两种我都不需要。",
+                5: "暂时无法判断。"
+              }
+            },
+            q06: {
+              title: "包含标准安装的情况下，您个人愿意支付多少钱？",
+              hint: "单选",
+              options: {
+                1: "50,000 AMD 以下",
+                2: "50,000–74,999 AMD",
+                3: "75,000–99,999 AMD",
+                4: "100,000–124,999 AMD",
+                5: "125,000–149,999 AMD",
+                6: "150,000 AMD 及以上",
+                7: "我不会考虑购买。",
+                8: "不确定。"
+              }
+            },
+            q07: {
+              title: "如果需要额外安装一个电源插座，您是否愿意考虑？",
+              hint: "单选",
+              options: {
+                1: "愿意，只要费用合理。",
+                2: "愿意，但希望获得安装补贴。",
+                3: "只有重新装修卫生间时才考虑。",
+                4: "不愿意改动现有卫生间。",
+                5: "已经有合适的插座。",
+                6: "不确定。"
+              }
+            },
+            q08: {
+              title: "本地安装及售后服务对您有多重要？",
+              hint: "单选",
+              options: {
+                1: "非常重要，即使价格稍高，也愿意选择本地商家。",
+                2: "比较重要，但价格仍然是主要考虑因素。",
+                3: "不太重要，我可以自己安排安装。",
+                4: "我只会选择价格最低的产品。",
+                5: "不确定。"
+              }
+            },
+            q09: {
+              title: "购买这款产品时，您最大的顾虑是什么？",
+              hint: "多选，最多选择 3 项",
+              options: {
+                1: "价格",
+                2: "用电安全",
+                3: "漏水风险",
+                4: "安装困难",
+                5: "与现有马桶是否适配",
+                6: "清洁及卫生问题",
+                7: "产品质量及维修",
+                8: "耗电量",
+                9: "觉得没有必要",
+                10: "没有特别的顾虑",
+                11: "其他"
+              }
+            },
+            q10: {
+              title: "您更愿意通过什么渠道了解或购买这款产品？",
+              hint: "多选",
+              options: {
+                1: "卫浴专卖店",
+                2: "家居建材商店",
+                3: "Ozon / Wildberries",
+                4: "Instagram / Facebook",
+                5: "亲朋好友推荐",
+                6: "室内设计师或装修公司",
+                7: "在酒店、美容院或者其他场所体验之后",
+                8: "其他"
+              }
+            }
+          }
+        }
+      };
+
+      /* =========================================================
+       * SVG 简洁线条马桶示意图（用于 0401/0402/0403.jpg 缺失时的优雅降级）
+       * ========================================================= */
+      var TOILET_SVGS = {
+        1: (
+          '<svg class="toilet-svg" viewBox="0 0 120 120" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<line x1="16" y1="100" x2="104" y2="100" />' +
+          '<line x1="22" y1="16" x2="22" y2="100" stroke-opacity="0.45" />' +
+          '<rect x="26" y="28" width="22" height="36" rx="3" fill="#EFEBE2" />' +
+          '<line x1="33" y1="24" x2="41" y2="24" />' +
+          '<path d="M26 64 L82 64 C82 77 73 84 62 84 L58 84 L62 100 L28 100 L26 64 Z" fill="#FFFFFF" />' +
+          '<line x1="48" y1="60" x2="83" y2="60" stroke-width="3.2" />' +
+          '</svg>'
+        ),
+        2: (
+          '<svg class="toilet-svg" viewBox="0 0 120 120" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<line x1="16" y1="100" x2="104" y2="100" />' +
+          '<line x1="34" y1="16" x2="34" y2="100" />' +
+          '<rect x="14" y="28" width="16" height="44" rx="2" stroke-dasharray="4 3" fill="#EFEBE2" stroke-opacity="0.7" />' +
+          '<rect x="38" y="34" width="11" height="8" rx="1.5" stroke-width="2" />' +
+          '<path d="M34 60 L86 60 C86 76 76 83 62 83 L34 83 Z" fill="#FFFFFF" />' +
+          '<line x1="36" y1="56" x2="86" y2="56" stroke-width="3.2" />' +
+          '</svg>'
+        ),
+        3: (
+          '<svg class="toilet-svg" viewBox="0 0 120 120" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<line x1="16" y1="100" x2="104" y2="100" />' +
+          '<line x1="34" y1="16" x2="34" y2="100" />' +
+          '<rect x="14" y="28" width="16" height="44" rx="2" stroke-dasharray="4 3" fill="#EFEBE2" stroke-opacity="0.7" />' +
+          '<rect x="38" y="34" width="11" height="8" rx="1.5" stroke-width="2" />' +
+          '<path d="M34 60 L86 60 C86 76 76 83 64 83 L64 100 L34 100 Z" fill="#FFFFFF" />' +
+          '<line x1="36" y1="56" x2="86" y2="56" stroke-width="3.2" />' +
+          '</svg>'
+        ),
+        4: (
+          '<svg class="toilet-svg" viewBox="0 0 120 120" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<circle cx="60" cy="60" r="34" fill="#EFEBE2" stroke-opacity="0.6" />' +
+          '<path d="M49 50 C49 42 54 38 60 38 C67 38 72 43 72 49 C72 56 61 58 61 66" />' +
+          '<circle cx="61" cy="77" r="2.2" fill="currentColor" stroke="none" />' +
+          '</svg>'
+        )
+      };
+
+      /* =========================================================
+       * 应用状态
+       * ========================================================= */
+      var state = {
+        mode: "survey",          // "survey" | "admin"
+        adminTab: "stats",       // "stats" | "records" | "comments"
+        lang: DEFAULT_LANG,
+        stepIndex: 0,
+        answers: createEmptyAnswers(),
+        otherText: { q09: "", q10: "" },
+        comment: "",
+        lastSavedId: null,
+        searchQuery: "",
+        storageAvailable: true
+      };
+
+      /* 已保存记录缓存（只增改，绝不自动清空） */
+      var recordsCache = [];
+      var toastTimer = null;
+
+      /* DOM 引用 */
+      var langSwitcherEl = document.getElementById("langSwitcher");
+      var progressAreaEl = document.getElementById("progressArea");
+      var progressLabelEl = document.getElementById("progressLabel");
+      var progressFillEl = document.getElementById("progressFill");
+      var adminToggleBtn = document.getElementById("adminToggleBtn");
+      var adminToggleText = document.getElementById("adminToggleText");
+      var mainWrapEl = document.getElementById("mainWrap");
+      var appRootEl = document.getElementById("appRoot");
+      var navBarEl = document.getElementById("navBar");
+      var navBarInnerEl = document.getElementById("navBarInner");
+      var modalBackdrop = document.getElementById("modalBackdrop");
+      var modalBox = document.getElementById("modalBox");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalBody = document.getElementById("modalBody");
+      var modalFooter = document.getElementById("modalFooter");
+      var modalCloseBtn = document.getElementById("modalCloseBtn");
+      var lightboxEl = document.getElementById("lightbox");
+      var lightboxImgEl = document.getElementById("lightboxImg");
+      var lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+      var jsonImportInput = document.getElementById("jsonImportInput");
+      var toastEl = document.getElementById("toast");
+
+      /* =========================================================
+       * 工具函数
+       * ========================================================= */
+      function createEmptyAnswers() {
+        return {
+          q01: null,
+          q02: [],
+          q03: null,
+          q04: null,
+          q05: null,
+          q06: null,
+          q07: null,
+          q08: null,
+          q09: [],
+          q10: []
+        };
+      }
+
+      function t() {
+        return I18N[state.lang] || I18N.hy;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function pad3(num) {
+        var n = Math.max(0, parseInt(num, 10) || 0);
+        return n < 1000 ? String(n).padStart(3, "0") : String(n);
+      }
+
+      function formatLocalDateTime(dateObj) {
+        var y = dateObj.getFullYear();
+        var m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        var d = String(dateObj.getDate()).padStart(2, "0");
+        var hh = String(dateObj.getHours()).padStart(2, "0");
+        var mm = String(dateObj.getMinutes()).padStart(2, "0");
+        var ss = String(dateObj.getSeconds()).padStart(2, "0");
+        return y + "-" + m + "-" + d + " " + hh + ":" + mm + ":" + ss;
+      }
+
+      function formatLocalDateOnly(dateObj) {
+        var y = dateObj.getFullYear();
+        var m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        var d = String(dateObj.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function showToast(msg, duration) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, duration || 2600);
+      }
+
+      function isAnswered(qKey, answersObj) {
+        var val = (answersObj || state.answers)[qKey];
+        if (Array.isArray(val)) return val.length > 0;
+        return val !== null && val !== undefined && val !== "";
+      }
+
+      function csvEscape(value) {
+        var s = String(value == null ? "" : value);
+        if (/^[=+\-@\t\r]/.test(s) && !/^-\d+(\.\d+)?$/.test(s)) {
+          s = "'" + s;
+        }
+        if (/[",\r\n]/.test(s)) {
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+        return s;
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        var blob = new Blob([content], { type: mimeType });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () {
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }, 200);
+      }
+
+      /* =========================================================
+       * 本地存储（历史记录 LocalStorage + 草稿进度 SessionStorage）
+       * ========================================================= */
+      function loadRecords() {
+        try {
+          var raw = localStorage.getItem(STORAGE_RECORDS_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed;
+        } catch (err) {
+          state.storageAvailable = false;
+          showToast("无法读取浏览器本地存储，请检查是否处于隐私浏览模式。", 4000);
+          return [];
+        }
+      }
+
+      function saveRecords(list) {
+        try {
+          localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(list));
+          recordsCache = list;
+          return true;
+        } catch (err) {
+          state.storageAvailable = false;
+          showToast("保存失败：浏览器本地存储不可用或已满，请立即导出 JSON 备份。", 4500);
+          return false;
+        }
+      }
+
+      function getNextSequenceNumber(existingRecords) {
+        var maxSeq = 0;
+        for (var i = 0; i < existingRecords.length; i++) {
+          var r = existingRecords[i];
+          var s = parseInt(r.seq != null ? r.seq : r.id, 10);
+          if (!isNaN(s) && s > maxSeq) maxSeq = s;
+        }
+        var storedSeq = 0;
+        try {
+          storedSeq = parseInt(localStorage.getItem(STORAGE_SEQ_KEY) || "0", 10) || 0;
+        } catch (e) {
+          storedSeq = 0;
+        }
+        return Math.max(maxSeq, storedSeq) + 1;
+      }
+
+      function persistSeq(seqNum) {
+        try {
+          localStorage.setItem(STORAGE_SEQ_KEY, String(seqNum));
+        } catch (e) {
+          // 忽略 seq 写入错误，主数据已保存
+        }
+      }
+
+      function saveDraft() {
+        try {
+          var payload = {
+            lang: state.lang,
+            stepIndex: state.stepIndex,
+            answers: state.answers,
+            otherText: state.otherText,
+            comment: state.comment,
+            lastSavedId: state.lastSavedId
+          };
+          sessionStorage.setItem(SESSION_DRAFT_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // 忽略 sessionStorage 错误
+        }
+      }
+
+      function loadDraft() {
+        try {
+          var raw = sessionStorage.getItem(SESSION_DRAFT_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return;
+          if (parsed.lang && ENABLED_LANGS.indexOf(parsed.lang) !== -1 && I18N[parsed.lang]) {
+            state.lang = parsed.lang;
+          }
+          if (typeof parsed.stepIndex === "number" && parsed.stepIndex >= 0 && parsed.stepIndex < STEPS.length) {
+            state.stepIndex = parsed.stepIndex;
+          }
+          if (parsed.answers && typeof parsed.answers === "object") {
+            var base = createEmptyAnswers();
+            QUESTION_KEYS.forEach(function (k) {
+              if (QUESTION_META[k].mode === "multi") {
+                base[k] = Array.isArray(parsed.answers[k]) ? parsed.answers[k].slice() : [];
+              } else {
+                var v = parsed.answers[k];
+                base[k] = (v === null || v === undefined || v === "") ? null : Number(v);
+              }
+            });
+            state.answers = base;
+          }
+          if (parsed.otherText && typeof parsed.otherText === "object") {
+            state.otherText = {
+              q09: String(parsed.otherText.q09 || ""),
+              q10: String(parsed.otherText.q10 || "")
+            };
+          }
+          if (typeof parsed.comment === "string") {
+            state.comment = parsed.comment;
+          }
+          if (parsed.lastSavedId) {
+            state.lastSavedId = String(parsed.lastSavedId);
+          }
+        } catch (e) {
+          // 忽略异常草稿
+        }
+      }
+
+      function resetCurrentSurvey() {
+        state.stepIndex = 0;
+        state.answers = createEmptyAnswers();
+        state.otherText = { q09: "", q10: "" };
+        state.comment = "";
+        state.lastSavedId = null;
+        saveDraft();
+        render();
+        window.scrollTo(0, 0);
+      }
+
+      function submitCurrentSurvey() {
+        if (state.lastSavedId) {
+          state.stepIndex = STEPS.length - 1;
+          saveDraft();
+          render();
+          window.scrollTo(0, 0);
+          return;
+        }
+        var current = loadRecords();
+        var nextSeq = getNextSequenceNumber(current);
+        var idStr = pad3(nextSeq);
+        var now = new Date();
+        var cleanAnswers = {};
+        QUESTION_KEYS.forEach(function (k) {
+          var meta = QUESTION_META[k];
+          if (meta.mode === "multi") {
+            var arr = Array.isArray(state.answers[k]) ? state.answers[k].slice() : [];
+            arr.sort(function (a, b) { return a - b; });
+            cleanAnswers[k] = arr;
+          } else {
+            cleanAnswers[k] = state.answers[k] !== null && state.answers[k] !== undefined
+              ? Number(state.answers[k])
+              : null;
+          }
+        });
+
+        var record = {
+          id: idStr,
+          seq: nextSeq,
+          dateTime: formatLocalDateTime(now),
+          submittedAt: now.toISOString(),
+          language: state.lang,
+          answers: cleanAnswers,
+          otherText: {
+            q09: (cleanAnswers.q09.indexOf(11) !== -1) ? state.otherText.q09.trim() : "",
+            q10: (cleanAnswers.q10.indexOf(8) !== -1) ? state.otherText.q10.trim() : ""
+          },
+          comment: state.comment.trim(),
+          note: ""
+        };
+
+        current.push(record);
+        if (saveRecords(current)) {
+          persistSeq(nextSeq);
+          state.lastSavedId = idStr;
+          state.stepIndex = STEPS.length - 1;
+          saveDraft();
+          render();
+          window.scrollTo(0, 0);
+        }
+      }
+
+      /* =========================================================
+       * 通用弹窗 & 大图查看
+       * ========================================================= */
+      function openModal(title, bodyHtml, footerButtons, isSmall) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = bodyHtml;
+        modalFooter.innerHTML = "";
+        if (isSmall) {
+          modalBox.classList.add("modal-sm");
+        } else {
+          modalBox.classList.remove("modal-sm");
+        }
+        (footerButtons || []).forEach(function (cfg) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn " + (cfg.className || "btn-secondary");
+          btn.textContent = cfg.label;
+          btn.addEventListener("click", function () {
+            if (cfg.onClick) cfg.onClick();
+          });
+          modalFooter.appendChild(btn);
+        });
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      function openLightbox(src) {
+        lightboxImgEl.src = src;
+        lightboxEl.classList.add("open");
+      }
+
+      function closeLightbox() {
+        lightboxEl.classList.remove("open");
+        lightboxImgEl.src = "";
+      }
+
+      modalCloseBtn.addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", function (e) {
+        if (e.target === modalBackdrop) closeModal();
+      });
+      lightboxCloseBtn.addEventListener("click", closeLightbox);
+      lightboxEl.addEventListener("click", function (e) {
+        if (e.target === lightboxEl || e.target === lightboxCloseBtn) closeLightbox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeLightbox();
+          closeModal();
+        }
+      });
+
+      /* =========================================================
+       * 顶部栏与进度条渲染
+       * ========================================================= */
+      function renderTopbar() {
+        var pack = t();
+        document.title = state.mode === "admin" ? "调研数据管理与统计后台" : pack.docTitle;
+        document.documentElement.lang = (state.mode === "admin" || state.lang === "zh") ? "zh-CN" : state.lang;
+
+        // 固定四语切换按钮：HY / RU / EN / CN
+        langSwitcherEl.innerHTML = "";
+        ENABLED_LANGS.forEach(function (code) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "lang-btn" + (state.lang === code ? " active" : "");
+          btn.textContent = LANG_LABELS[code] || code.toUpperCase();
+          btn.setAttribute("aria-pressed", state.lang === code ? "true" : "false");
+          btn.title = LANG_NAMES_ZH[code] || code;
+          btn.addEventListener("click", function () {
+            if (!I18N[code] || state.lang === code) return;
+            state.lang = code;
+            saveDraft();
+            render();
+          });
+          langSwitcherEl.appendChild(btn);
+        });
+
+        if (state.mode === "admin") {
+          progressAreaEl.classList.add("hidden");
+          adminToggleText.textContent = pack.backToSurvey;
+        } else {
+          progressAreaEl.classList.remove("hidden");
+          adminToggleText.textContent = pack.adminBtn;
+
+          var step = STEPS[state.stepIndex];
+          var labelText = "";
+          var pct = 0;
+          if (step.type === "intro") {
+            labelText = pack.progressIntro;
+            pct = 0;
+          } else if (step.type === "product_intro") {
+            labelText = pack.progressProduct;
+            pct = 12;
+          } else if (step.type === "question") {
+            var numVal = parseInt(step.qNum, 10);
+            labelText = pack.progressQ.replace("{num}", step.qNum);
+            pct = Math.round((numVal / 10) * 92);
+          } else if (step.type === "comments") {
+            labelText = pack.progressComment;
+            pct = 96;
+          } else if (step.type === "thanks") {
+            labelText = pack.progressDone;
+            pct = 100;
+          }
+          progressLabelEl.textContent = labelText;
+          progressFillEl.style.width = pct + "%";
+        }
+      }
+
+      /* =========================================================
+       * 产品图片块 + 网站按钮 HTML 构造
+       * ========================================================= */
+      function buildProductMediaHtml(imgSrc, showWebsite) {
+        var pack = t();
+        var missingText = pack.imgMissingHint.replace("{file}", imgSrc);
+        var html = '<div class="media-block">';
+        html +=
+          '<div class="product-img-frame" data-zoom-src="' + escapeHtml(imgSrc) + '">' +
+            '<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(pack.productImgAlt) + '" data-product-img="1" />' +
+            '<span class="zoom-hint">' + escapeHtml(pack.zoomHint) + '</span>' +
+            '<div class="img-placeholder hidden" data-placeholder="1">' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<rect x="3" y="3" width="18" height="18" rx="2"></rect>' +
+                '<circle cx="8.5" cy="8.5" r="1.5"></circle>' +
+                '<polyline points="21 15 16 10 5 21"></polyline>' +
+              '</svg>' +
+              '<span>' + escapeHtml(missingText) + '</span>' +
+            '</div>' +
+          '</div>';
+
+        if (showWebsite) {
+          html +=
+            '<a class="website-btn" href="' + escapeHtml(PRODUCT_URL) + '" target="_blank" rel="noopener noreferrer" data-website-link="1">' +
+              '<span>' + escapeHtml(pack.websiteBtn) + '</span>' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>' +
+                '<polyline points="15 3 21 3 21 9"></polyline>' +
+                '<line x1="10" y1="14" x2="21" y2="3"></line>' +
+              '</svg>' +
+            '</a>' +
+            '<span class="website-caption">' + escapeHtml(pack.websiteHint) + '</span>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function bindMediaEvents(container) {
+        var imgs = container.querySelectorAll('img[data-product-img="1"]');
+        imgs.forEach(function (img) {
+          var frame = img.parentElement;
+          var placeholder = frame.querySelector('[data-placeholder="1"]');
+          var zoomHint = frame.querySelector('.zoom-hint');
+
+          function markMissing() {
+            img.classList.add("hidden");
+            if (zoomHint) zoomHint.classList.add("hidden");
+            if (placeholder) placeholder.classList.remove("hidden");
+            frame.classList.add("is-missing");
+          }
+
+          img.addEventListener("error", markMissing);
+          if (img.complete && img.naturalWidth === 0) {
+            markMissing();
+          }
+
+          frame.addEventListener("click", function () {
+            if (!frame.classList.contains("is-missing")) {
+              openLightbox(img.getAttribute("src"));
+            }
+          });
+        });
+
+        // 马桶类型图片降级到准确的 SVG 线条示意图
+        var toiletImgs = container.querySelectorAll('img[data-toilet-img="1"]');
+        toiletImgs.forEach(function (img) {
+          var visual = img.parentElement;
+          var svgWrap = visual.querySelector('[data-toilet-fallback="1"]');
+          var zoomBtn = visual.querySelector('.toilet-zoom-btn');
+
+          function fallbackToSvg() {
+            img.classList.add("hidden");
+            if (zoomBtn) zoomBtn.classList.add("hidden");
+            if (svgWrap) svgWrap.classList.remove("hidden");
+          }
+
+          img.addEventListener("error", fallbackToSvg);
+          if (img.complete && img.naturalWidth === 0) {
+            fallbackToSvg();
+          }
+
+          if (zoomBtn) {
+            zoomBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              if (!img.classList.contains("hidden")) {
+                openLightbox(img.getAttribute("src"));
+              }
+            });
+          }
+        });
+
+        // 外链点击前确保保存当前草稿进度
+        var links = container.querySelectorAll('a[data-website-link="1"]');
+        links.forEach(function (a) {
+          a.addEventListener("click", function () {
+            saveDraft();
+          });
+        });
+      }
+
+      /* =========================================================
+       * 渲染问卷视图
+       * ========================================================= */
+      function renderSurvey() {
+        mainWrapEl.classList.remove("admin-mode");
+        var pack = t();
+        var step = STEPS[state.stepIndex];
+        var html = "";
+
+        if (step.type === "intro") {
+          navBarEl.classList.add("hidden");
+          html += '<section class="survey-card">';
+          html += '<h1 class="page-title">' + escapeHtml(pack.intro.title) + '</h1>';
+          html += '<div class="intro-body">';
+          pack.intro.paragraphs.forEach(function (p) {
+            html += '<p>' + escapeHtml(p) + '</p>';
+          });
+          html += '</div>';
+          html += '<div class="intro-note">' + escapeHtml(pack.intro.privacyNote) + '</div>';
+          html += buildProductMediaHtml("0000.jpg", true);
+          html += '<div class="btn-center-wrap">';
+          html += '<button type="button" class="btn btn-primary btn-lg" id="startSurveyBtn">' + escapeHtml(pack.startBtn) + '</button>';
+          html += '</div>';
+          html += '</section>';
+          appRootEl.innerHTML = html;
+          bindMediaEvents(appRootEl);
+          document.getElementById("startSurveyBtn").addEventListener("click", function () {
+            state.stepIndex = 1;
+            saveDraft();
+            render();
+            window.scrollTo(0, 0);
+          });
+          return;
+        }
+
+        if (step.type === "product_intro") {
+          html += '<section class="survey-card">';
+          html += '<div class="q-meta"><span class="q-num">' + escapeHtml(pack.productIntro.badge) + '</span></div>';
+          html += '<h1 class="page-title">' + escapeHtml(pack.productIntro.title) + '</h1>';
+          html += '<p class="page-subtitle">' + escapeHtml(pack.productIntro.lead) + '</p>';
+          html += buildProductMediaHtml("0000.jpg", true);
+          html += '<div style="font-weight:600;color:var(--text-main);margin-top:8px;">' + escapeHtml(pack.productIntro.featuresHeading) + '</div>';
+          html += '<ul class="feature-list">';
+          pack.productIntro.features.forEach(function (feat) {
+            html +=
+              '<li class="feature-item">' +
+                '<span class="feature-dot" aria-hidden="true">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+                '</span>' +
+                '<span>' + escapeHtml(feat) + '</span>' +
+              '</li>';
+          });
+          html += '</ul>';
+          html += '<div class="install-note">' + escapeHtml(pack.productIntro.requirement) + '</div>';
+          html += '</section>';
+          appRootEl.innerHTML = html;
+          bindMediaEvents(appRootEl);
+          renderNavBar({ showSkip: false, nextLabel: pack.continueBtn });
+          return;
+        }
+
+        if (step.type === "question") {
+          var qKey = step.qKey;
+          var meta = QUESTION_META[qKey];
+          var qText = pack.questions[qKey];
+          var isMulti = meta.mode === "multi";
+          var selectedVal = state.answers[qKey];
+
+          html += '<section class="survey-card">';
+          html += '<div class="q-meta">';
+          html += '<span class="q-num">' + escapeHtml(meta.num) + '</span>';
+          html += '<span class="q-hint-badge">' + escapeHtml(qText.hint) + '</span>';
+          html += '</div>';
+          html += '<h1 class="page-title">' + escapeHtml(qText.title) + '</h1>';
+
+          if (meta.media) {
+            html += buildProductMediaHtml(meta.media, Boolean(meta.showWebsite));
+          }
+
+          if (meta.layout === "toilet") {
+            html += '<div class="options-grid-toilet">';
+            for (var oi = 1; oi <= meta.count; oi++) {
+              var isSel = Number(selectedVal) === oi;
+              var imgFile = meta.optionImages[oi] || "";
+              html +=
+                '<button type="button" class="option-card toilet-card' + (isSel ? ' selected' : '') + '" data-opt-val="' + oi + '" data-type="single" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+                  '<div class="toilet-visual">';
+              if (imgFile) {
+                html +=
+                  '<img src="' + escapeHtml(imgFile) + '" alt="' + escapeHtml(qText.options[oi]) + '" data-toilet-img="1" />' +
+                  '<span class="toilet-zoom-btn" title="' + escapeHtml(pack.zoomHint) + '" role="button" tabindex="-1" aria-label="' + escapeHtml(pack.zoomHint) + '">' +
+                    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>' +
+                  '</span>' +
+                  '<div class="hidden" data-toilet-fallback="1">' + TOILET_SVGS[oi] + '</div>';
+              } else {
+                html += TOILET_SVGS[oi];
+              }
+              html +=
+                  '</div>' +
+                  '<div class="toilet-card-footer">' +
+                    '<span class="opt-indicator" aria-hidden="true">' +
+                      '<span class="opt-indicator-inner">' +
+                        '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"></circle></svg>' +
+                      '</span>' +
+                    '</span>' +
+                    '<span class="opt-text">' + escapeHtml(qText.options[oi]) + '</span>' +
+                  '</div>' +
+                '</button>';
+            }
+            html += '</div>';
+          } else {
+            html += '<div class="options-list">';
+            for (var i = 1; i <= meta.count; i++) {
+              var selected = isMulti
+                ? (Array.isArray(selectedVal) && selectedVal.indexOf(i) !== -1)
+                : (Number(selectedVal) === i);
+              var indicatorIcon = isMulti
+                ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                : '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"></circle></svg>';
+
+              html +=
+                '<button type="button" class="option-card' + (selected ? ' selected' : '') + '" data-opt-val="' + i + '" data-type="' + (isMulti ? 'multi' : 'single') + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+                  '<span class="opt-indicator" aria-hidden="true">' +
+                    '<span class="opt-indicator-inner">' + indicatorIcon + '</span>' +
+                  '</span>' +
+                  '<span class="opt-text">' + escapeHtml(qText.options[i]) + '</span>' +
+                '</button>';
+            }
+            html += '</div>';
+          }
+
+          if (isMulti) {
+            var countNow = Array.isArray(selectedVal) ? selectedVal.length : 0;
+            var countText = meta.max
+              ? pack.selectedCountMax.replace("{n}", String(countNow)).replace("{max}", String(meta.max))
+              : pack.selectedCount.replace("{n}", String(countNow));
+            html += '<div class="selection-count" id="selectionCount">' + escapeHtml(countText) + '</div>';
+          }
+
+          if (meta.otherOption) {
+            var otherSelected = Array.isArray(selectedVal) && selectedVal.indexOf(meta.otherOption) !== -1;
+            html +=
+              '<div class="other-input-wrap' + (otherSelected ? '' : ' hidden') + '" id="otherInputWrap">' +
+                '<label for="otherTextInput">' + escapeHtml(pack.otherPlaceholder) + '</label>' +
+                '<input type="text" id="otherTextInput" class="text-input" maxlength="200" value="' + escapeHtml(state.otherText[qKey] || "") + '" placeholder="' + escapeHtml(pack.otherPlaceholder) + '" />' +
+              '</div>';
+          }
+
+          html += '<div class="inline-notice" id="qNotice" role="alert"></div>';
+          html += '</section>';
+
+          appRootEl.innerHTML = html;
+          bindMediaEvents(appRootEl);
+          bindQuestionEvents(qKey);
+          renderNavBar({ showSkip: true, nextLabel: pack.next });
+          return;
+        }
+
+        if (step.type === "comments") {
+          html += '<section class="survey-card">';
+          html += '<div class="q-meta"><span class="q-num">' + escapeHtml(pack.comments.badge) + '</span></div>';
+          html += '<h1 class="page-title">' + escapeHtml(pack.comments.title) + '</h1>';
+          html += '<p class="page-subtitle">' + escapeHtml(pack.comments.desc) + '</p>';
+          html += '<textarea id="respondentComment" class="text-area" maxlength="2000" placeholder="' + escapeHtml(pack.comments.placeholder) + '">' + escapeHtml(state.comment) + '</textarea>';
+          html += '</section>';
+
+          appRootEl.innerHTML = html;
+          document.getElementById("respondentComment").addEventListener("input", function (e) {
+            state.comment = e.target.value;
+            saveDraft();
+          });
+          renderNavBar({ showSkip: false, isSubmit: true, nextLabel: pack.submit });
+          return;
+        }
+
+        if (step.type === "thanks") {
+          navBarEl.classList.add("hidden");
+          html += '<section class="survey-card thanks-box">';
+          html +=
+            '<div class="thanks-icon" aria-hidden="true">' +
+              '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' +
+            '</div>';
+          html += '<h1 class="page-title">' + escapeHtml(pack.thanks.title) + '</h1>';
+          html += '<div class="intro-body">';
+          pack.thanks.paragraphs.forEach(function (p) {
+            html += '<p>' + escapeHtml(p) + '</p>';
+          });
+          html += '</div>';
+          if (state.lastSavedId) {
+            html += '<div class="saved-pill">' + escapeHtml(pack.thanks.savedLabel.replace("{id}", state.lastSavedId)) + '</div>';
+          }
+          html += '<div class="btn-center-wrap">';
+          html += '<button type="button" class="btn btn-primary btn-lg" id="nextRespondentBtn">' + escapeHtml(pack.nextRespondent) + '</button>';
+          html += '</div>';
+          html += '<div><button type="button" class="thanks-admin-link" id="thanksAdminBtn">' + escapeHtml(pack.thanks.viewAdminLink) + '</button></div>';
+          html += '</section>';
+
+          appRootEl.innerHTML = html;
+          document.getElementById("nextRespondentBtn").addEventListener("click", resetCurrentSurvey);
+          document.getElementById("thanksAdminBtn").addEventListener("click", function () {
+            state.mode = "admin";
+            render();
+            window.scrollTo(0, 0);
+          });
+        }
+      }
+
+      function bindQuestionEvents(qKey) {
+        var meta = QUESTION_META[qKey];
+        var pack = t();
+        var noticeEl = document.getElementById("qNotice");
+        var countEl = document.getElementById("selectionCount");
+        var otherWrap = document.getElementById("otherInputWrap");
+        var otherInput = document.getElementById("otherTextInput");
+
+        function showNotice(msg) {
+          if (!noticeEl) return;
+          noticeEl.textContent = msg;
+          noticeEl.classList.add("show");
+        }
+        function clearNotice() {
+          if (!noticeEl) return;
+          noticeEl.textContent = "";
+          noticeEl.classList.remove("show");
+        }
+
+        function syncSelectionUI() {
+          var current = state.answers[qKey];
+          var cards = appRootEl.querySelectorAll(".option-card[data-opt-val]");
+          cards.forEach(function (card) {
+            var val = Number(card.getAttribute("data-opt-val"));
+            var sel = meta.mode === "multi"
+              ? (Array.isArray(current) && current.indexOf(val) !== -1)
+              : (Number(current) === val);
+            card.classList.toggle("selected", sel);
+            card.setAttribute("aria-pressed", sel ? "true" : "false");
+          });
+          if (countEl && meta.mode === "multi") {
+            var n = Array.isArray(current) ? current.length : 0;
+            countEl.textContent = meta.max
+              ? pack.selectedCountMax.replace("{n}", String(n)).replace("{max}", String(meta.max))
+              : pack.selectedCount.replace("{n}", String(n));
+          }
+          if (otherWrap && meta.otherOption) {
+            var showOther = Array.isArray(current) && current.indexOf(meta.otherOption) !== -1;
+            otherWrap.classList.toggle("hidden", !showOther);
+          }
+        }
+
+        var cards = appRootEl.querySelectorAll(".option-card[data-opt-val]");
+        cards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            clearNotice();
+            var val = Number(card.getAttribute("data-opt-val"));
+
+            if (meta.mode === "single") {
+              if (Number(state.answers[qKey]) === val) {
+                state.answers[qKey] = null;
+              } else {
+                state.answers[qKey] = val;
+              }
+            } else {
+              var arr = Array.isArray(state.answers[qKey]) ? state.answers[qKey].slice() : [];
+              var idx = arr.indexOf(val);
+              var exclusiveList = meta.exclusive || [];
+
+              if (idx !== -1) {
+                arr.splice(idx, 1);
+              } else {
+                if (exclusiveList.indexOf(val) !== -1) {
+                  arr = [val];
+                } else {
+                  arr = arr.filter(function (item) {
+                    return exclusiveList.indexOf(item) === -1;
+                  });
+                  if (meta.max && arr.length >= meta.max) {
+                    showNotice(pack.maxLimitMsg.replace("{max}", String(meta.max)));
+                    return;
+                  }
+                  arr.push(val);
+                }
+              }
+              arr.sort(function (a, b) { return a - b; });
+              state.answers[qKey] = arr;
+            }
+
+            syncSelectionUI();
+            saveDraft();
+          });
+        });
+
+        if (otherInput) {
+          otherInput.addEventListener("input", function (e) {
+            state.otherText[qKey] = e.target.value;
+            saveDraft();
+          });
+        }
+      }
+
+      function renderNavBar(opts) {
+        var pack = t();
+        navBarEl.classList.remove("hidden");
+        var html = "";
+        html += '<button type="button" class="btn btn-secondary" id="navPrevBtn">' + escapeHtml(pack.prev) + '</button>';
+
+        if (opts.showSkip) {
+          html += '<button type="button" class="btn btn-ghost" id="navSkipBtn">' + escapeHtml(pack.skip) + '</button>';
+        } else {
+          html += '<span></span>';
+        }
+
+        html += '<button type="button" class="btn btn-primary" id="navNextBtn">' + escapeHtml(opts.nextLabel || pack.next) + '</button>';
+        navBarInnerEl.innerHTML = html;
+
+        document.getElementById("navPrevBtn").addEventListener("click", function () {
+          if (state.stepIndex > 0) {
+            state.stepIndex -= 1;
+            saveDraft();
+            render();
+            window.scrollTo(0, 0);
+          }
+        });
+
+        if (opts.showSkip) {
+          document.getElementById("navSkipBtn").addEventListener("click", function () {
+            var step = STEPS[state.stepIndex];
+            if (step.type === "question") {
+              var qKey = step.qKey;
+              var meta = QUESTION_META[qKey];
+              state.answers[qKey] = meta.mode === "multi" ? [] : null;
+              if (meta.otherOption) {
+                state.otherText[qKey] = "";
+              }
+            }
+            if (state.stepIndex < STEPS.length - 1) {
+              state.stepIndex += 1;
+              saveDraft();
+              render();
+              window.scrollTo(0, 0);
+            }
+          });
+        }
+
+        document.getElementById("navNextBtn").addEventListener("click", function () {
+          if (opts.isSubmit) {
+            submitCurrentSurvey();
+          } else if (state.stepIndex < STEPS.length - 1) {
+            state.stepIndex += 1;
+            saveDraft();
+            render();
+            window.scrollTo(0, 0);
+          }
+        });
+      }
+
+      /* =========================================================
+       * 后台统计与管理视图（全中文）
+       * ========================================================= */
+      function getOptionTextZh(qKey, optNum) {
+        return (I18N.zh.questions[qKey] && I18N.zh.questions[qKey].options[optNum]) || ("选项 " + optNum);
+      }
+
+      function formatAnswerZh(qKey, record) {
+        var meta = QUESTION_META[qKey];
+        var val = record.answers ? record.answers[qKey] : null;
+        if (meta.mode === "multi") {
+          if (!Array.isArray(val) || val.length === 0) return "未作答 / 跳过";
+          return val.map(function (num) {
+            var text = "[" + num + "] " + getOptionTextZh(qKey, num);
+            if (meta.otherOption && num === meta.otherOption && record.otherText && record.otherText[qKey]) {
+              text += "（" + record.otherText[qKey] + "）";
+            }
+            return text;
+          }).join("；");
+        } else {
+          if (val === null || val === undefined || val === "") return "未作答 / 跳过";
+          return "[" + val + "] " + getOptionTextZh(qKey, val);
+        }
+      }
+
+      function formatAnswerShortZh(qKey, record) {
+        var val = record.answers ? record.answers[qKey] : null;
+        if (val === null || val === undefined || val === "") return "未答";
+        return getOptionTextZh(qKey, val);
+      }
+
+      function renderAdmin() {
+        mainWrapEl.classList.add("admin-mode");
+        navBarEl.classList.add("hidden");
+        recordsCache = loadRecords();
+
+        var total = recordsCache.length;
+        var todayStr = formatLocalDateOnly(new Date());
+        var todayCount = 0;
+        var withCommentCount = 0;
+        var totalAnsweredSlots = 0;
+        var langCounts = { hy: 0, ru: 0, en: 0, zh: 0 };
+
+        recordsCache.forEach(function (r) {
+          if (r.dateTime && r.dateTime.indexOf(todayStr) === 0) todayCount += 1;
+          if (r.comment && r.comment.trim()) withCommentCount += 1;
+          if (langCounts[r.language] !== undefined) langCounts[r.language] += 1;
+          QUESTION_KEYS.forEach(function (k) {
+            if (isAnswered(k, r.answers)) totalAnsweredSlots += 1;
+          });
+        });
+
+        var avgAnswered = total > 0 ? (totalAnsweredSlots / total).toFixed(1) : "0.0";
+
+        var html = "";
+        html += '<div class="admin-header">';
+        html += '<div class="admin-title-wrap">';
+        html += '<h1>调研数据管理与统计后台</h1>';
+        html += '<p>埃里温智能马桶盖市场调研 · 所有答案均以统一数字编码保存在本机浏览器</p>';
+        html += '</div>';
+        html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
+        html += '<button type="button" class="btn btn-secondary btn-sm" id="adminResetDraftBtn">重置当前草稿</button>';
+        html += '<button type="button" class="btn btn-primary btn-sm" id="adminBackBtn">返回问卷</button>';
+        html += '</div>';
+        html += '</div>';
+
+        // 工具按钮栏
+        html += '<div class="admin-toolbar">';
+        html += '<button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">导出 CSV（Excel 兼容）</button>';
+        html += '<button type="button" class="btn btn-secondary btn-sm" id="exportJsonBtn">导出 JSON 备份</button>';
+        html += '<button type="button" class="btn btn-secondary btn-sm" id="importJsonBtn">导入 JSON 备份</button>';
+        html += '</div>';
+
+        // 指标卡片
+        html += '<div class="summary-grid">';
+        html += '<div class="summary-card"><div class="summary-label">累计完成份数</div><div class="summary-value">' + total + '</div></div>';
+        html += '<div class="summary-card"><div class="summary-label">今日完成份数</div><div class="summary-value">' + todayCount + '</div></div>';
+        html += '<div class="summary-card"><div class="summary-label">平均作答题数（满分10）</div><div class="summary-value">' + avgAnswered + '</div></div>';
+        html += '<div class="summary-card"><div class="summary-label">含补充意见份数</div><div class="summary-value">' + withCommentCount + '</div></div>';
+        html += '</div>';
+
+        if (total > 0) {
+          html += '<div class="lang-breakdown">填写语言分布：' +
+            'HY 亚美尼亚语 ' + langCounts.hy + ' 份 · ' +
+            'RU 俄语 ' + langCounts.ru + ' 份 · ' +
+            'EN 英语 ' + langCounts.en + ' 份 · ' +
+            'CN 中文 ' + langCounts.zh + ' 份' +
+            '</div>';
+        }
+
+        // 子标签页
+        html += '<div class="admin-tabs" role="tablist">';
+        html += '<button type="button" class="admin-tab' + (state.adminTab === "stats" ? " active" : "") + '" data-tab="stats">题目统计汇总</button>';
+        html += '<button type="button" class="admin-tab' + (state.adminTab === "records" ? " active" : "") + '" data-tab="records">受访者明细（' + total + '）</button>';
+        html += '<button type="button" class="admin-tab' + (state.adminTab === "comments" ? " active" : "") + '" data-tab="comments">补充意见汇总（' + withCommentCount + '）</button>';
+        html += '</div>';
+
+        if (state.adminTab === "stats") {
+          html += renderStatsTabHtml(recordsCache);
+        } else if (state.adminTab === "records") {
+          html += renderRecordsTabHtml(recordsCache);
+        } else {
+          html += renderCommentsTabHtml(recordsCache);
+        }
+
+        // 数据安全说明 + 双重确认清空区
+        html +=
+          '<div class="data-safety-box">' +
+            '<strong>数据存储与备份说明：</strong><br />' +
+            '1. 每份完成的问卷均实时保存在当前设备浏览器的 LocalStorage 中，系统不会自动上传，也不会自动清除历史记录。<br />' +
+            '2. 建议每日调研结束后点击「导出 JSON 备份」妥善保存备份文件，避免更换设备或清理浏览器缓存导致数据丢失。<br />' +
+            '3. 导出的 CSV 文件已加入 UTF-8 BOM 头，可直接使用 Microsoft Excel 打开且亚美尼亚语、俄语、中文均不乱码。' +
+          '</div>';
+
+        if (total > 0) {
+          html +=
+            '<div class="danger-zone">' +
+              '<div class="danger-zone-text"><strong>危险操作：</strong>清空全部本地记录前必须进行二次确认，且操作不可恢复。</div>' +
+              '<button type="button" class="btn btn-danger-outline btn-sm" id="clearAllBtn">清空全部记录</button>' +
+            '</div>';
+        }
+
+        appRootEl.innerHTML = html;
+        bindAdminEvents();
+      }
+
+      function renderStatsTabHtml(records) {
+        var total = records.length;
+        if (total === 0) {
+          return '<div class="empty-state">暂无已完成的调研数据。完成至少 1 份问卷后，此处将自动显示各题各选项的选择人数与百分比。</div>';
+        }
+
+        var html = "";
+        QUESTION_KEYS.forEach(function (qKey) {
+          var meta = QUESTION_META[qKey];
+          var qZh = I18N.zh.questions[qKey];
+          var isMulti = meta.mode === "multi";
+          var counts = {};
+          for (var i = 1; i <= meta.count; i++) counts[i] = 0;
+          var answeredCount = 0;
+          var skippedCount = 0;
+          var otherNotes = [];
+
+          records.forEach(function (r) {
+            var val = r.answers ? r.answers[qKey] : null;
+            if (isMulti) {
+              if (Array.isArray(val) && val.length > 0) {
+                answeredCount += 1;
+                val.forEach(function (optNum) {
+                  if (counts[optNum] !== undefined) counts[optNum] += 1;
+                });
+                if (meta.otherOption && val.indexOf(meta.otherOption) !== -1 && r.otherText && r.otherText[qKey]) {
+                  otherNotes.push({ id: r.id, text: r.otherText[qKey] });
+                }
+              } else {
+                skippedCount += 1;
+              }
+            } else {
+              if (val !== null && val !== undefined && val !== "") {
+                answeredCount += 1;
+                if (counts[val] !== undefined) counts[val] += 1;
+              } else {
+                skippedCount += 1;
+              }
+            }
+          });
+
+          html += '<div class="stat-card">';
+          html += '<div class="stat-card-header">';
+          html += '<h3 class="stat-q-title">' + escapeHtml(meta.num) + '｜' + escapeHtml(qZh.title) + '</h3>';
+          html += '<div class="stat-q-meta">' +
+            (isMulti ? '多选题（占比按总问卷份数计算，各选项之和可能超过 100%）' : '单选题（占比按总问卷份数计算）') +
+            ' · 已答 ' + answeredCount + ' 人 · 跳过/未答 ' + skippedCount + ' 人' +
+            '</div>';
+          html += '</div>';
+
+          for (var opt = 1; opt <= meta.count; opt++) {
+            var c = counts[opt] || 0;
+            var pct = total > 0 ? (c / total) * 100 : 0;
+            var pctStr = pct.toFixed(1) + "%";
+            html +=
+              '<div class="stat-row">' +
+                '<div class="stat-row-top">' +
+                  '<span class="stat-opt-label">[' + opt + '] ' + escapeHtml(qZh.options[opt]) + '</span>' +
+                  '<span class="stat-opt-val">' + c + ' 人（' + pctStr + '）</span>' +
+                '</div>' +
+                '<div class="stat-bar-bg"><div class="stat-bar-fill" style="width:' + Math.min(100, pct).toFixed(1) + '%"></div></div>' +
+              '</div>';
+          }
+
+          if (otherNotes.length > 0) {
+            html += '<div class="other-notes-box"><strong>“其他”填写内容：</strong><ul class="other-notes-list">';
+            otherNotes.forEach(function (item) {
+              html += '<li><strong>编号 ' + escapeHtml(item.id) + '：</strong>' + escapeHtml(item.text) + '</li>';
+            });
+            html += '</ul></div>';
+          }
+
+          html += '</div>';
+        });
+        return html;
+      }
+
+      function renderRecordsTabHtml(records) {
+        var html = "";
+        html +=
+          '<div class="records-filter">' +
+            '<input type="text" id="recordSearchInput" class="text-input" placeholder="按编号、备注或补充意见筛选……" value="' + escapeHtml(state.searchQuery) + '" />' +
+          '</div>';
+
+        if (records.length === 0) {
+          return html + '<div class="empty-state">暂无受访者记录。</div>';
+        }
+
+        var kw = state.searchQuery.trim().toLowerCase();
+        var filtered = records.slice().reverse().filter(function (r) {
+          if (!kw) return true;
+          var hay = [r.id, r.dateTime, r.note || "", r.comment || "", LANG_NAMES_ZH[r.language] || ""].join(" ").toLowerCase();
+          return hay.indexOf(kw) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          return html + '<div class="empty-state">没有符合筛选条件的记录。</div>';
+        }
+
+        filtered.forEach(function (r) {
+          var langLabel = LANG_NAMES_ZH[r.language] || r.language || "亚美尼亚语";
+          html +=
+            '<div class="record-card">' +
+              '<div class="record-top">' +
+                '<div class="record-id-group">' +
+                  '<span class="record-id">编号 ' + escapeHtml(r.id) + '</span>' +
+                  '<span class="record-date">' + escapeHtml(r.dateTime || r.submittedAt || "") + '</span>' +
+                  '<span class="record-lang">' + escapeHtml(langLabel) + '</span>' +
+                '</div>' +
+                '<div class="record-actions">' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-view-id="' + escapeHtml(r.id) + '">查看完整答案</button>' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-note-id="' + escapeHtml(r.id) + '">编辑备注</button>' +
+                  '<button type="button" class="btn btn-danger-outline btn-sm" data-del-id="' + escapeHtml(r.id) + '">删除</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="record-summary-tags">' +
+                '<span class="record-tag">Q03 插座：' + escapeHtml(formatAnswerShortZh("q03", r)) + '</span>' +
+                '<span class="record-tag">Q04 马桶：' + escapeHtml(formatAnswerShortZh("q04", r)) + '</span>' +
+                '<span class="record-tag">Q06 价格：' + escapeHtml(formatAnswerShortZh("q06", r)) + '</span>' +
+              '</div>';
+          if (r.note && r.note.trim()) {
+            html += '<div class="record-note-line"><strong>备注：</strong>' + escapeHtml(r.note) + '</div>';
+          }
+          if (r.comment && r.comment.trim()) {
+            html += '<div class="record-note-line" style="border-left-color:var(--border-strong);"><strong>受访者意见：</strong>' + escapeHtml(r.comment) + '</div>';
+          }
+          html += '</div>';
+        });
+
+        return html;
+      }
+
+      function renderCommentsTabHtml(records) {
+        var withComments = records.slice().reverse().filter(function (r) {
+          return r.comment && r.comment.trim();
+        });
+        if (withComments.length === 0) {
+          return '<div class="empty-state">目前没有受访者填写补充意见。</div>';
+        }
+        var html = "";
+        withComments.forEach(function (r) {
+          html +=
+            '<div class="comment-item">' +
+              '<div class="comment-item-head">' +
+                '<span class="record-id">编号 ' + escapeHtml(r.id) + '</span>' +
+                '<span>' + escapeHtml(r.dateTime || "") + '</span>' +
+                '<span class="record-lang">' + escapeHtml(LANG_NAMES_ZH[r.language] || r.language || "") + '</span>' +
+                (r.note ? '<span>· 备注：' + escapeHtml(r.note) + '</span>' : '') +
+              '</div>' +
+              '<div class="comment-item-body">' + escapeHtml(r.comment) + '</div>' +
+            '</div>';
+        });
+        return html;
+      }
+
+      function bindAdminEvents() {
+        document.getElementById("adminBackBtn").addEventListener("click", function () {
+          state.mode = "survey";
+          render();
+          window.scrollTo(0, 0);
+        });
+
+        document.getElementById("adminResetDraftBtn").addEventListener("click", function () {
+          openModal(
+            "重置当前进行中的草稿",
+            "<p style='margin:0;color:var(--text-secondary);'>将清空当前尚未提交的问卷进度并回到开场白页。<br /><strong>不会影响任何已经保存的历史记录。</strong></p>",
+            [
+              { label: "取消", className: "btn-secondary", onClick: closeModal },
+              {
+                label: "确认重置草稿",
+                className: "btn-primary",
+                onClick: function () {
+                  closeModal();
+                  resetCurrentSurvey();
+                  state.mode = "survey";
+                  render();
+                  showToast("已重置当前问卷草稿");
+                }
+              }
+            ],
+            true
+          );
+        });
+
+        document.getElementById("exportCsvBtn").addEventListener("click", exportCsv);
+        document.getElementById("exportJsonBtn").addEventListener("click", exportJson);
+        document.getElementById("importJsonBtn").addEventListener("click", function () {
+          jsonImportInput.value = "";
+          jsonImportInput.click();
+        });
+
+        appRootEl.querySelectorAll(".admin-tab[data-tab]").forEach(function (tabBtn) {
+          tabBtn.addEventListener("click", function () {
+            state.adminTab = tabBtn.getAttribute("data-tab");
+            renderAdmin();
+          });
+        });
+
+        var searchInput = document.getElementById("recordSearchInput");
+        if (searchInput) {
+          searchInput.addEventListener("input", function (e) {
+            state.searchQuery = e.target.value;
+            var pos = e.target.selectionStart;
+            renderAdmin();
+            var ref = document.getElementById("recordSearchInput");
+            if (ref) {
+              ref.focus();
+              try { ref.setSelectionRange(pos, pos); } catch (err) {}
+            }
+          });
+        }
+
+        appRootEl.querySelectorAll("[data-view-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openRecordDetailModal(btn.getAttribute("data-view-id"));
+          });
+        });
+
+        appRootEl.querySelectorAll("[data-note-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openEditNoteModal(btn.getAttribute("data-note-id"));
+          });
+        });
+
+        appRootEl.querySelectorAll("[data-del-id]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            openDeleteConfirmModal(btn.getAttribute("data-del-id"));
+          });
+        });
+
+        var clearBtn = document.getElementById("clearAllBtn");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", openClearAllConfirmModal);
+        }
+      }
+
+      /* =========================================================
+       * 后台操作弹窗：详情、备注、二次确认删除、清空
+       * ========================================================= */
+      function findRecordById(id) {
+        var list = loadRecords();
+        for (var i = 0; i < list.length; i++) {
+          if (String(list[i].id) === String(id)) return list[i];
+        }
+        return null;
+      }
+
+      function openRecordDetailModal(id) {
+        var r = findRecordById(id);
+        if (!r) return;
+        var html = '<div style="margin-bottom:10px;font-size:0.86rem;color:var(--text-secondary);">' +
+          '填写时间：' + escapeHtml(r.dateTime || r.submittedAt || "") +
+          ' · 填写语言：' + escapeHtml(LANG_NAMES_ZH[r.language] || r.language || "亚美尼亚语") +
+          '</div>';
+
+        QUESTION_KEYS.forEach(function (k) {
+          var qZh = I18N.zh.questions[k];
+          html +=
+            '<div class="detail-row">' +
+              '<div class="detail-q">' + escapeHtml(QUESTION_META[k].num) + '｜' + escapeHtml(qZh.title) + '</div>' +
+              '<div class="detail-a">' + escapeHtml(formatAnswerZh(k, r)) + '</div>' +
+            '</div>';
+        });
+
+        html +=
+          '<div class="detail-row">' +
+            '<div class="detail-q">补充意见（受访者填写）</div>' +
+            '<div class="detail-a">' + escapeHtml((r.comment && r.comment.trim()) ? r.comment : "无") + '</div>' +
+          '</div>';
+
+        html +=
+          '<div style="margin-top:14px;">' +
+            '<label for="detailNoteInput" style="display:block;font-size:0.88rem;font-weight:600;margin-bottom:6px;">调研员中文备注</label>' +
+            '<input type="text" id="detailNoteInput" class="text-input" value="' + escapeHtml(r.note || "") + '" placeholder="例如：社区图书馆工作人员、朋友介绍" maxlength="300" />' +
+          '</div>';
+
+        openModal(
+          "受访者编号 " + r.id + " · 完整答卷",
+          html,
+          [
+            {
+              label: "删除此记录",
+              className: "btn-danger-outline",
+              onClick: function () { openDeleteConfirmModal(r.id); }
+            },
+            { label: "关闭", className: "btn-secondary", onClick: closeModal },
+            {
+              label: "保存备注",
+              className: "btn-primary",
+              onClick: function () {
+                var val = document.getElementById("detailNoteInput").value.trim();
+                updateRecordNote(r.id, val);
+                closeModal();
+                renderAdmin();
+                showToast("已保存编号 " + r.id + " 的备注");
+              }
+            }
+          ],
+          false
+        );
+      }
+
+      function openEditNoteModal(id) {
+        var r = findRecordById(id);
+        if (!r) return;
+        var html =
+          '<label for="editNoteInput" style="display:block;font-size:0.9rem;color:var(--text-secondary);margin-bottom:8px;">' +
+            '为受访者编号 <strong>' + escapeHtml(r.id) + '</strong> 添加或修改中文备注：' +
+          '</label>' +
+          '<input type="text" id="editNoteInput" class="text-input" value="' + escapeHtml(r.note || "") + '" placeholder="例如：社区图书馆工作人员、朋友介绍" maxlength="300" />';
+
+        openModal(
+          "编辑备注 · 编号 " + r.id,
+          html,
+          [
+            { label: "取消", className: "btn-secondary", onClick: closeModal },
+            {
+              label: "保存",
+              className: "btn-primary",
+              onClick: function () {
+                var val = document.getElementById("editNoteInput").value.trim();
+                updateRecordNote(r.id, val);
+                closeModal();
+                renderAdmin();
+                showToast("已更新编号 " + r.id + " 的备注");
+              }
+            }
+          ],
+          true
+        );
+      }
+
+      function updateRecordNote(id, noteText) {
+        var list = loadRecords();
+        for (var i = 0; i < list.length; i++) {
+          if (String(list[i].id) === String(id)) {
+            list[i].note = noteText;
+            break;
+          }
+        }
+        saveRecords(list);
+      }
+
+      function openDeleteConfirmModal(id) {
+        var r = findRecordById(id);
+        if (!r) return;
+        openModal(
+          "确认删除调查记录？",
+          '<p style="margin:0;line-height:1.6;">您正在删除 <strong>受访者编号 ' + escapeHtml(r.id) + '</strong>（' + escapeHtml(r.dateTime || "") + '）的记录。<br /><span style="color:var(--danger);">删除后无法撤销，请确认是否继续。</span></p>',
+          [
+            { label: "取消", className: "btn-secondary", onClick: closeModal },
+            {
+              label: "确认删除",
+              className: "btn-danger",
+              onClick: function () {
+                var list = loadRecords().filter(function (item) {
+                  return String(item.id) !== String(id);
+                });
+                saveRecords(list);
+                closeModal();
+                renderAdmin();
+                showToast("已删除编号 " + id);
+              }
+            }
+          ],
+          true
+        );
+      }
+
+      function openClearAllConfirmModal() {
+        var html =
+          '<p style="margin:0 0 12px;line-height:1.6;">当前共有 <strong>' + loadRecords().length + '</strong> 条调研记录。清空后所有数据将永久消失，建议先导出 JSON 备份。</p>' +
+          '<label for="clearConfirmWord" style="display:block;font-size:0.88rem;color:var(--text-secondary);margin-bottom:6px;">请输入「<strong>确认清空</strong>」四个字以继续：</label>' +
+          '<input type="text" id="clearConfirmWord" class="text-input" placeholder="确认清空" />' +
+          '<div id="clearConfirmErr" style="margin-top:6px;font-size:0.85rem;color:var(--danger);"></div>';
+
+        openModal(
+          "二次确认：清空全部记录",
+          html,
+          [
+            { label: "取消", className: "btn-secondary", onClick: closeModal },
+            {
+              label: "永久清空",
+              className: "btn-danger",
+              onClick: function () {
+                var val = (document.getElementById("clearConfirmWord").value || "").trim();
+                if (val !== "确认清空") {
+                  document.getElementById("clearConfirmErr").textContent = "请准确输入“确认清空”四个字后再操作。";
+                  return;
+                }
+                saveRecords([]);
+                persistSeq(0);
+                state.lastSavedId = null;
+                saveDraft();
+                closeModal();
+                renderAdmin();
+                showToast("已清空全部记录");
+              }
+            }
+          ],
+          true
+        );
+      }
+
+      /* =========================================================
+       * 导出 CSV（UTF-8 BOM Excel 兼容）& 导入/导出 JSON
+       * ========================================================= */
+      function exportCsv() {
+        var list = loadRecords();
+        if (list.length === 0) {
+          showToast("暂无数据可导出");
+          return;
+        }
+        var headers = ["受访者编号", "填写日期时间", "语言"];
+        QUESTION_KEYS.forEach(function (k) {
+          var num = QUESTION_META[k].num;
+          headers.push("Q" + num + "_编码");
+          headers.push("Q" + num + "_中文答案");
+          if (QUESTION_META[k].otherOption) {
+            headers.push("Q" + num + "_其他说明");
+          }
+        });
+        headers.push("补充意见");
+        headers.push("调研员备注");
+
+        var rows = [headers.map(csvEscape).join(",")];
+        list.forEach(function (r) {
+          var line = [r.id, r.dateTime || r.submittedAt || "", LANG_NAMES_ZH[r.language] || r.language || ""];
+          QUESTION_KEYS.forEach(function (k) {
+            var meta = QUESTION_META[k];
+            var val = r.answers ? r.answers[k] : null;
+            if (meta.mode === "multi") {
+              var arr = Array.isArray(val) ? val : [];
+              line.push(arr.join(";"));
+              line.push(arr.length ? arr.map(function (n) { return getOptionTextZh(k, n); }).join("；") : "");
+            } else {
+              line.push(val === null || val === undefined ? "" : String(val));
+              line.push(val === null || val === undefined ? "" : getOptionTextZh(k, val));
+            }
+            if (meta.otherOption) {
+              line.push((r.otherText && r.otherText[k]) ? r.otherText[k] : "");
+            }
+          });
+          line.push(r.comment || "");
+          line.push(r.note || "");
+          rows.push(line.map(csvEscape).join(","));
+        });
+
+        var dateTag = formatLocalDateOnly(new Date());
+        // 加入 \uFEFF UTF-8 BOM，确保 Excel 打开中文、俄语、亚美尼亚语不乱码
+        var csvString = "\uFEFF" + rows.join("\r\n");
+        triggerDownload("yerevan_bidet_survey_" + dateTag + ".csv", csvString, "text/csv;charset=utf-8;");
+        showToast("已导出 Excel 兼容 CSV 文件");
+      }
+
+      function exportJson() {
+        var list = loadRecords();
+        var nextSeqVal = getNextSequenceNumber(list) - 1;
+        var payload = {
+          app: "yerevan_bidet_survey",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          lastSeq: nextSeqVal,
+          recordCount: list.length,
+          records: list
+        };
+        var dateTag = formatLocalDateOnly(new Date());
+        triggerDownload(
+          "yerevan_bidet_survey_backup_" + dateTag + ".json",
+          JSON.stringify(payload, null, 2),
+          "application/json;charset=utf-8;"
+        );
+        showToast("已导出 JSON 备份文件（共 " + list.length + " 条）");
+      }
+
+      function normalizeImportedRecord(item) {
+        if (!item || typeof item !== "object" || !item.answers || typeof item.answers !== "object") {
+          return null;
+        }
+        var cleanAns = {};
+        QUESTION_KEYS.forEach(function (k) {
+          var meta = QUESTION_META[k];
+          var raw = item.answers[k];
+          if (meta.mode === "multi") {
+            cleanAns[k] = Array.isArray(raw)
+              ? raw.map(Number).filter(function (n) { return !isNaN(n) && n >= 1 && n <= meta.count; })
+              : [];
+          } else {
+            var n = (raw === null || raw === undefined || raw === "") ? null : Number(raw);
+            cleanAns[k] = (n !== null && !isNaN(n) && n >= 1 && n <= meta.count) ? n : null;
+          }
+        });
+        var seqNum = parseInt(item.seq != null ? item.seq : item.id, 10);
+        if (isNaN(seqNum) || seqNum < 1) seqNum = 1;
+        return {
+          id: pad3(seqNum),
+          seq: seqNum,
+          dateTime: String(item.dateTime || ""),
+          submittedAt: String(item.submittedAt || ""),
+          language: String(item.language || "hy"),
+          answers: cleanAns,
+          otherText: {
+            q09: item.otherText && item.otherText.q09 ? String(item.otherText.q09) : "",
+            q10: item.otherText && item.otherText.q10 ? String(item.otherText.q10) : ""
+          },
+          comment: String(item.comment || ""),
+          note: String(item.note || "")
+        };
+      }
+
+      jsonImportInput.addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var parsed = JSON.parse(String(ev.target.result || ""));
+            var rawList = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.records) ? parsed.records : null);
+            if (!rawList) {
+              showToast("JSON 格式不正确，未找到记录数组。", 3500);
+              return;
+            }
+            var validImported = [];
+            rawList.forEach(function (item) {
+              var norm = normalizeImportedRecord(item);
+              if (norm) validImported.push(norm);
+            });
+            if (validImported.length === 0) {
+              showToast("文件中没有有效的问卷记录。", 3500);
+              return;
+            }
+
+            var existing = loadRecords();
+            var existingIds = {};
+            existing.forEach(function (r) { existingIds[r.id + "|" + r.submittedAt] = true; });
+            var newCount = 0;
+            validImported.forEach(function (r) {
+              if (!existingIds[r.id + "|" + r.submittedAt]) newCount += 1;
+            });
+
+            openModal(
+              "确认导入 JSON 备份",
+              '<p style="margin:0;line-height:1.65;">' +
+                '从文件读取到 <strong>' + validImported.length + '</strong> 条有效记录（其中新增 ' + newCount + ' 条）。<br />' +
+                '当前设备已有 <strong>' + existing.length + '</strong> 条记录。<br /><br />' +
+                '请选择导入方式（建议优先使用<strong>安全合并导入</strong>，不会丢失现有数据）：' +
+              '</p>',
+              [
+                { label: "取消", className: "btn-secondary", onClick: closeModal },
+                {
+                  label: "覆盖现有数据",
+                  className: "btn-danger-outline",
+                  onClick: function () {
+                    saveRecords(validImported);
+                    var maxSeq = 0;
+                    validImported.forEach(function (r) { if (r.seq > maxSeq) maxSeq = r.seq; });
+                    persistSeq(maxSeq);
+                    closeModal();
+                    renderAdmin();
+                    showToast("已覆盖导入 " + validImported.length + " 条记录");
+                  }
+                },
+                {
+                  label: "安全合并导入",
+                  className: "btn-primary",
+                  onClick: function () {
+                    var merged = existing.slice();
+                    var seen = {};
+                    merged.forEach(function (r) { seen[r.id + "|" + r.submittedAt] = true; });
+                    var usedIds = {};
+                    merged.forEach(function (r) { usedIds[r.id] = true; });
+                    var maxSeq = getNextSequenceNumber(merged) - 1;
+                    var added = 0;
+
+                    validImported.forEach(function (r) {
+                      var sig = r.id + "|" + r.submittedAt;
+                      if (seen[sig]) return;
+                      if (usedIds[r.id]) {
+                        maxSeq += 1;
+                        r.seq = maxSeq;
+                        r.id = pad3(maxSeq);
+                      } else if (r.seq > maxSeq) {
+                        maxSeq = r.seq;
+                      }
+                      usedIds[r.id] = true;
+                      seen[sig] = true;
+                      merged.push(r);
+                      added += 1;
+                    });
+                    saveRecords(merged);
+                    persistSeq(maxSeq);
+                    closeModal();
+                    renderAdmin();
+                    showToast("合并完成，新增 " + added + " 条记录");
+                  }
+                }
+              ],
+              true
+            );
+          } catch (err) {
+            showToast("解析 JSON 文件失败，请确认文件未损坏。", 3500);
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      /* =========================================================
+       * 入口与主渲染调度
+       * ========================================================= */
+      adminToggleBtn.addEventListener("click", function () {
+        if (state.mode === "survey") {
+          saveDraft();
+          state.mode = "admin";
+        } else {
+          state.mode = "survey";
+        }
+        render();
+        window.scrollTo(0, 0);
+      });
+
+      function render() {
+        renderTopbar();
+        if (state.mode === "admin") {
+          renderAdmin();
+        } else {
+          renderSurvey();
+        }
+      }
+
+      // 初始化
+      recordsCache = loadRecords();
+      loadDraft();
+      render();
+    })();
+  </script>
+</body>
+</html>
